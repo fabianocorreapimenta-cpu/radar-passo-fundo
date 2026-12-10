@@ -158,7 +158,13 @@ container.appendChild(searchInput);    if (!data || data.length === 0) {
       container.textContent = 'Nenhum dado orçamentário publicado.';
       return;
     }
+const resultCount = document.createElement('p');
 
+resultCount.style.color = '#64748b';
+resultCount.style.fontSize = '14px';
+resultCount.style.margin = '0 0 12px';
+
+container.appendChild(resultCount);
     const first = data[0];
 
     const period = document.createElement('p');
