@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243b">
+  <title>Administração | Radar Passo Fundo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      color: #10243b;
+      background: #f2f4f8;
+    }
+    .panel {
+      width: 100%;
+      max-width: 430px;
+      padding: 38px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 12px 40px #10243b18;
+    }
+    .brand {
+      color: #10243b;
+      font-size: 23px;
+      font-weight: 800;
+    }
+    .brand b { color: #d94d4b; }
+    .subtitle { color: #718096; margin-bottom: 30px; }
+    label { display: block; margin: 18px 0 7px; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d7dce5;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 24px;
+      border: 0;
+      border-radius: 7px;
+      background: #d94d4b;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    .message { margin-top: 18px; font-size: 14px; line-height: 1.5; }
+    .back { display: block; margin-top: 24px; color: #64748b; text-decoration: none; }
+    .dashboard { max-width: 650px; }
+    .hidden { display: none; }
+    .card {
+      padding: 18px;
+      margin-top: 15px;
+      background: #f2f4f8;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <div class="brand">RADAR <b>PASSO FUNDO</b></div>
+    <p class="subtitle">Painel de administração</p>
+
+    <form id="login-form">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username"
+        placeholder="Seu e-mail" required>
+
+      <label for="password">Senha</label>
+      <input id="password" type="password"
+        autocomplete="current-password"
+        placeholder="Sua senha" required>
+
+      <button id="login-button" type="submit">
+        Entrar no painel
+      </button>
+    </form>
+
+    <div id="message" class="message" role="status"></div>
+
+    <section id="dashboard" class="hidden">
+      <h2>Bem-vindo ao painel!</h2>
+      <p id="user-info"></p>
+      <div class="card">
+        <strong>Acesso autorizado</strong>
+        <p id="user-role"></p>
+      </div>
+      <div class="card">
+        <strong>Gestão do Radar</strong>
+        <p>Os módulos de cadastro serão ativados nas próximas etapas.</p>
+      </div>
+      <button id="logout-button">Sair do painel</button>
+    </section>
+
+    <a class="back" href="/">← Voltar ao portal</a>
+  </main>
+
+  <script type="module">
+    import { createClient } from
+      'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL =
+      'https://wltryzqpyfktvefilfgj.supabase.co';
+
+    const SUPABASE_KEY =
+      'sb_publishable_tP46G-ezYA8SuGezu1pQRA_vwPDhjrA';
+
+    const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const form = document.getElementById('login-form');
+    const message = document.getElementById('message');
+    const button = document.getElementById('login-button');
+    const dashboard = document.getElementById('dashboard');
+
+    function showMessage(text, error = false) {
+      message.textContent = text;
+      message.style.color = error ? '#c0392b' : '#26734d';
+    }
+
+    async function checkAccess() {
+      const { data: { session } } = await db.auth.getSession();
+
+      if (!session) return;
+
+      const { data: role, error } =
+        await db.rpc('current_user_role');
+
+      if (error || !['admin', 'editor'].includes(role)) {
+        await db.auth.signOut();
+        showMessage('Acesso não autorizado.', true);
+        return;
+      }
+
+      form.classList.add('hidden');
+      dashboard.classList.remove('hidden');
+
+      document.getElementById('user-info').textContent =
+        session.user.email;
+
+      document.getElementById('user-role').textContent =
+        'Perfil: ' + role;
+      
+      message.textContent = '';
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      showMessage('Verificando acesso...');
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      const { error } = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        showMessage('Não foi possível entrar. Confira e-mail e senha.', true);
+        button.disabled = false;
+        return;
+      }
+
+      await checkAccess();
+      button.disabled = false;
+    });
+
+    document.getElementById('logout-button')
+      .addEventListener('click', async () => {
+        await db.auth.signOut();
+        dashboard.classList.add('hidden');
+        form.classList.remove('hidden');
+        form.reset();
+        showMessage('Você saiu do painel.');
+      });
+
+    db.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_OUT') {
+        dashboard.classList.add('hidden');
+        form.classList.remove('hidden');
+      }
+    });
+
+    checkAccess();
+  </script>
+</body>
+</html>
