@@ -155,6 +155,65 @@ async function loadBudgetSummary() {
       `Exercício ${first.exercise_year} | Dados até mês ${first.through_month}`;
     container.appendChild(period);
 
+const totals = data.reduce((acc, item) => {
+  acc.budget += Number(item.updated_budget || 0);
+  acc.committed += Number(item.committed || 0);
+  acc.liquidated += Number(item.liquidated || 0);
+  acc.paid += Number(item.paid || 0);
+  return acc;
+}, {
+  budget: 0,
+  committed: 0,
+  liquidated: 0,
+  paid: 0
+});
+
+const cards = document.createElement('div');
+
+cards.style.display = 'grid';
+cards.style.gridTemplateColumns =
+  'repeat(auto-fit, minmax(210px, 1fr))';
+cards.style.gap = '16px';
+cards.style.margin = '24px 0';
+
+const formatIndicatorMoney = value =>
+  new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL'
+  }).format(value);
+
+const indicators = [
+  ['Orçamento atualizado', totals.budget],
+  ['Total empenhado', totals.committed],
+  ['Total liquidado', totals.liquidated],
+  ['Total pago', totals.paid]
+];
+
+indicators.forEach(([label, value]) => {
+  const card = document.createElement('article');
+
+  Object.assign(card.style, {
+    background: '#ffffff',
+    border: '1px solid #e1e5eb',
+    borderRadius: '12px',
+    padding: '20px'
+  });
+
+  const heading = document.createElement('p');
+  heading.textContent = label;
+  heading.style.color = '#64748b';
+
+  const amount = document.createElement('h3');
+  amount.textContent = formatIndicatorMoney(value);
+  amount.style.fontSize = '21px';
+  amount.style.color = '#10243b';
+
+  card.append(heading, amount);
+  cards.appendChild(card);
+});
+
+container.appendChild(cards);
+
     const table = document.createElement('table');
     table.style.width = '100%';
     table.style.borderCollapse = 'collapse';
