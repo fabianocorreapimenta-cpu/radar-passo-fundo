@@ -109,3 +109,128 @@ async function loadSources() {
 }
 
 loadSources();
+
+async function loadBudgetSummary() {
+  const container = document.querySelector('#budget-summary');
+  if (!container) return;
+
+  container.textContent = 'Carregando execução orçamentária...';
+
+  try {
+    const { createClient } = await import(
+      'https://esm.sh/@supabase/supabase-js@2'
+    );
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const { data, error } = await supabase
+      .from('budget_summary_entries')
+      .select(`
+        exercise_year,
+        through_month,
+        organ_label,
+        updated_budget,
+        committed,
+        liquidated,
+        paid,
+        official_url,
+        portal_updated_at
+      `)
+      .eq('is_published', true)
+      .order('organ_label');
+
+    if (error) throw error;
+
+    container.replaceChildren();
+
+    if (!data || data.length === 0) {
+      container.textContent = 'Nenhum dado orçamentário publicado.';
+      return;
+    }
+
+    const first = data[0];
+
+    const period = document.createElement('p');
+    period.textContent =
+      `Exercício ${first.exercise_year} | Dados até mês ${first.through_month}`;
+    container.appendChild(period);
+
+    const table = document.createElement('table');
+    table.style.width = '100%';
+    table.style.borderCollapse = 'collapse';
+
+    const headers = [
+      'Órgão',
+      'Orçamento atualizado',
+      'Empenhado',
+      'Liquidado',
+      'Pago'
+    ];
+
+    const thead = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+
+    headers.forEach(label => {
+      const th = document.createElement('th');
+      th.textContent = label;
+      th.style.padding = '12px';
+      th.style.textAlign = 'left';
+      th.style.borderBottom = '2px solid #e1e5eb';
+      headerRow.appendChild(th);
+    });
+
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+
+    const money = value =>
+      new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      }).format(Number(value || 0));
+
+    data.forEach(item => {
+      const tr = document.createElement('tr');
+
+      [
+        item.organ_label,
+        money(item.updated_budget),
+        money(item.committed),
+        money(item.liquidated),
+        money(item.paid)
+      ].forEach(value => {
+        const td = document.createElement('td');
+        td.textContent = value;
+        td.style.padding = '12px';
+        td.style.borderBottom = '1px solid #e1e5eb';
+        tr.appendChild(td);
+      });
+
+      tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+    container.appendChild(table);
+
+    const source = document.createElement('p');
+    const link = document.createElement('a');
+
+    link.href = first.official_url;
+    link.textContent = 'Consultar Portal da Transparência da Prefeitura';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+
+    source.appendChild(link);
+    container.appendChild(source);
+
+    console.log('Radar: registros orçamentários carregados:', data.length);
+
+  } catch (error) {
+    console.error('Erro ao carregar orçamento:', error);
+    container.textContent =
+      'Não foi possível carregar os dados orçamentários.';
+  }
+}
+
+loadBudgetSummary();
