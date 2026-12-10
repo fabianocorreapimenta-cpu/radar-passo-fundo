@@ -142,8 +142,19 @@ async function loadBudgetSummary() {
     if (error) throw error;
 
     container.replaceChildren();
+const searchInput = document.createElement('input');
 
-    if (!data || data.length === 0) {
+searchInput.type = 'search';
+searchInput.placeholder = 'Pesquisar órgão...';
+searchInput.setAttribute('aria-label', 'Pesquisar órgão');
+
+searchInput.style.width = '100%';
+searchInput.style.padding = '14px';
+searchInput.style.margin = '16px 0';
+searchInput.style.border = '1px solid #d8dee8';
+searchInput.style.borderRadius = '8px';
+
+container.appendChild(searchInput);    if (!data || data.length === 0) {
       container.textContent = 'Nenhum dado orçamentário publicado.';
       return;
     }
@@ -271,7 +282,18 @@ container.appendChild(cards);
 
     table.appendChild(tbody);
     container.appendChild(table);
+searchInput.addEventListener('input', () => {
+  const term = searchInput.value
+    .trim()
+    .toLocaleLowerCase('pt-BR');
 
+  tbody.querySelectorAll('tr').forEach(row => {
+    const orgao = row.cells[0].textContent
+      .toLocaleLowerCase('pt-BR');
+
+    row.style.display = orgao.includes(term) ? '' : 'none';
+  });
+});
     const source = document.createElement('p');
     const link = document.createElement('a');
 
