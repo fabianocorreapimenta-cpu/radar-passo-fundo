@@ -288,18 +288,59 @@ container.appendChild(cards);
 
     table.appendChild(tbody);
     container.appendChild(table);
+
 searchInput.addEventListener('input', () => {
   const term = searchInput.value
     .trim()
     .toLocaleLowerCase('pt-BR');
 
+  const filteredData = data.filter(item =>
+    item.organ_label.toLocaleLowerCase('pt-BR').includes(term)
+  );
+
+  // Filtra as linhas da tabela
   tbody.querySelectorAll('tr').forEach(row => {
     const orgao = row.cells[0].textContent
+      .trim()
       .toLocaleLowerCase('pt-BR');
 
     row.style.display = orgao.includes(term) ? '' : 'none';
   });
+
+  // Recalcula os totais conforme a pesquisa
+  const filteredTotals = filteredData.reduce((acc, item) => {
+    acc.budget += Number(item.updated_budget || 0);
+    acc.committed += Number(item.committed || 0);
+    acc.liquidated += Number(item.liquidated || 0);
+    acc.paid += Number(item.paid || 0);
+    return acc;
+  }, {
+    budget: 0,
+    committed: 0,
+    liquidated: 0,
+    paid: 0
+  });
+
+  // Atualiza os quatro cartões
+  const values = [
+    filteredTotals.budget,
+    filteredTotals.committed,
+    filteredTotals.liquidated,
+    filteredTotals.paid
+  ];
+
+  cards.querySelectorAll('article').forEach((card, index) => {
+    const amount = card.querySelector('h3');
+    if (amount) {
+      amount.textContent = formatIndicatorMoney(values[index]);
+    }
+  });
+
+  // Atualiza a quantidade de órgãos encontrados
+  resultCount.textContent =
+    `Mostrando ${filteredData.length} de ${data.length} órgãos`;
 });
+
     const source = document.createElement('p');
     const link = document.createElement('a');
 
