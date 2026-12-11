@@ -513,3 +513,64 @@ async function loadBudgetSummary() {
 
 
 loadBudgetSummary();
+
+// VEREADORES: carregamento dos perfis públicos
+async function loadCouncilMembers() {
+  const container = document.querySelector('#council-members-list');
+  if (!container) return;
+
+  container.textContent = 'Carregando vereadores...';
+
+  try {
+    const { createClient } = await import(
+      'https://esm.sh/@supabase/supabase-js@2'
+    );
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const { data, error } = await supabase
+      .from('council_members')
+      .select('id, full_name, biography, photo_url')
+      .eq('is_published', true)
+      .order('full_name');
+
+    if (error) throw error;
+
+    container.replaceChildren();
+
+    if (!data || data.length === 0) {
+      container.textContent = 'Nenhum vereador publicado.';
+      return;
+    }
+
+    data.forEach(member => {
+      const card = document.createElement('article');
+      card.className = 'source-card';
+
+      const name = document.createElement('h3');
+      name.textContent = member.full_name;
+
+      const bio = document.createElement('p');
+      bio.textContent = member.biography || 'Biografia não cadastrada.';
+
+      card.append(name, bio);
+
+      if (member.photo_url) {
+        const photo = document.createElement('img');
+        photo.src = member.photo_url;
+        photo.alt = `Foto de ${member.full_name}`;
+        photo.style.maxWidth = '140px';
+        photo.style.borderRadius = '10px';
+        card.prepend(photo);
+      }
+
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error('Erro ao carregar vereadores:', error);
+    container.textContent = 'Não foi possível carregar os vereadores.';
+  }
+}
+
+loadCouncilMembers();
