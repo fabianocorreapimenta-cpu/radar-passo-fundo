@@ -1,4 +1,6 @@
 
+
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -64,6 +66,18 @@
       background: #f2f4f8;
       border-radius: 8px;
     }
+
+    .admin-card { padding: 18px; margin-top: 15px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; }
+    .admin-card input, .admin-card select { width: 100%; padding: 11px; border: 1px solid #d7dce5; border-radius: 7px; font-size: 15px; }
+    .admin-card button.secondary { background: #334e68; }
+    .admin-card button:disabled { opacity: .6; cursor: wait; }
+    .import-help { color: #526477; font-size: 13px; line-height: 1.5; }
+    .import-preview { overflow-x: auto; margin-top: 14px; }
+    .import-preview table { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; }
+    .import-preview th, .import-preview td { padding: 8px; border-bottom: 1px solid #dbe2ea; text-align: right; }
+    .import-preview th:first-child, .import-preview td:first-child { text-align: left; }
+    .status-ok { color: #26734d; font-weight: 700; }
+    .status-error { color: #b42318; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -191,6 +205,34 @@
 
   <h3 style="margin-top:25px">Despesas cadastradas</h3>
   <div id="expenses-list">Carregando despesas...</div>
+</div>
+
+
+<hr style="margin:30px 0;">
+
+<div class="admin-card" id="budget-import-card">
+  <h3>Importação da execução orçamentária</h3>
+  <p class="import-help">Importe o CSV oficial da Prefeitura. O arquivo será validado e ficará em rascunho para conferência antes da publicação. Os relatórios mensais são acumulados no ano (ano até o mês), portanto não some os meses entre si.</p>
+  <form id="budget-import-form">
+    <label for="budget-source">Fonte oficial</label>
+    <select id="budget-source" required><option value="">Carregando fontes...</option></select>
+    <label for="budget-year">Exercício</label>
+    <input id="budget-year" type="number" min="2000" max="2100" value="2026" required>
+    <label for="budget-month">Mês de referência</label>
+    <select id="budget-month" required>
+      <option value="1">Janeiro</option><option value="2">Fevereiro</option><option value="3">Março</option><option value="4">Abril</option><option value="5">Maio</option><option value="6">Junho</option><option value="7">Julho</option><option value="8">Agosto</option><option value="9">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option>
+    </select>
+    <label for="budget-updated-at">Data/hora da atualização no portal oficial</label>
+    <input id="budget-updated-at" type="datetime-local" required>
+    <label for="budget-csv">Arquivo CSV</label>
+    <input id="budget-csv" type="file" accept=".csv,text/csv,application/vnd.ms-excel" required>
+    <p class="import-help">Formato esperado: Órgão, Orçado (R$), Atualizado (R$), Empenhado (R$), Liquidado (R$), Pago (R$) e % Executado. Limite: 10 MB.</p>
+    <button id="budget-preview-button" type="submit">Validar e visualizar arquivo</button>
+  </form>
+  <div id="budget-import-message" class="message" role="status"></div>
+  <div id="budget-import-preview" class="import-preview"></div>
+  <button id="budget-save-button" type="button" class="secondary" disabled>Salvar importação como rascunho</button>
+  <div id="budget-pending-list" class="message"></div>
 </div>
 
 <button id="logout-button">Sair do painel</button>
@@ -668,6 +710,178 @@ if (expenseForm) {
   });
 }
 
+
+// ==========================================
+// IMPORTAÇÃO DA EXECUÇÃO ORÇAMENTÁRIA
+// ==========================================
+const budgetForm = document.getElementById('budget-import-form');
+const budgetSource = document.getElementById('budget-source');
+const budgetFile = document.getElementById('budget-csv');
+const budgetMessage = document.getElementById('budget-import-message');
+const budgetPreview = document.getElementById('budget-import-preview');
+const budgetSave = document.getElementById('budget-save-button');
+const budgetPending = document.getElementById('budget-pending-list');
+let validatedBudget = null;
+
+function parseCsvText(text) {
+  const rows = []; let row = []; let field = ''; let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+    else if (ch !== '\r') field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(r => r.some(v => String(v).trim() !== ''));
+}
+function normalizeHeader(value) {
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9%]/g, '');
+}
+function parseBrazilianNumber(value) {
+  const clean = String(value ?? '').trim().replace(/R\$/gi, '').replace(/\s/g, '');
+  if (!clean || clean === '-' || clean === '—') return null;
+  const normalized = clean.includes(',') ? clean.replace(/\./g, '').replace(',', '.') : clean;
+  const number = Number(normalized);
+  return Number.isFinite(number) ? number : NaN;
+}
+function formatBRL(value) {
+  return value == null ? '—' : Number(value).toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
+}
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+async function loadBudgetSources() {
+  const {data,error} = await db.from('sources').select('id,name,source_url').eq('is_published',true).order('name');
+  if (error) { budgetSource.innerHTML = '<option value="">Erro ao carregar fontes</option>'; return; }
+  budgetSource.replaceChildren();
+  const placeholder = document.createElement('option'); placeholder.value=''; placeholder.textContent='Selecione a fonte oficial'; budgetSource.appendChild(placeholder);
+  (data || []).forEach(s => { const o=document.createElement('option'); o.value=s.id; o.textContent=s.name; o.dataset.url=s.source_url; budgetSource.appendChild(o); });
+  const prefeitura = (data || []).find(s => /prefeitura municipal de passo fundo/i.test(s.name));
+  if (prefeitura) budgetSource.value = prefeitura.id;
+}
+function validateBudgetCsv(file, csvText) {
+  const rows = parseCsvText(csvText.replace(/^\uFEFF/, ''));
+  if (rows.length < 2) throw new Error('O CSV não contém linhas de dados.');
+  const headers = rows[0].map(normalizeHeader);
+  const find = (...names) => headers.findIndex(h => names.includes(h));
+  const idx = {
+    organ: find('orgao','unidadegestora','orgaoentidade'),
+    budgeted: find('orcador','orcado'), updated: find('atualizad or','atualizador','atualizado'),
+    committed: find('empenhad or','empenhado'), liquidated: find('liquidado'), paid: find('pago'),
+    percent: find('executado','executado%','percentualexecutado')
+  };
+  // Fallback for the official CSV's known seven-column order.
+  if (Object.values(idx).some(v => v < 0) && headers.length >= 7) {
+    idx.organ=0; idx.budgeted=1; idx.updated=2; idx.committed=3; idx.liquidated=4; idx.paid=5; idx.percent=6;
+  }
+  if (Object.values(idx).some(v => v < 0)) throw new Error('Não reconheci as colunas do CSV. Confira o cabeçalho do arquivo oficial.');
+  const seen = new Set(); const parsed=[]; const errors=[];
+  rows.slice(1).forEach((cells,i) => {
+    const organ=String(cells[idx.organ] || '').trim();
+    if (!organ) { errors.push(`Linha ${i+2}: órgão não informado.`); return; }
+    const key=organ.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+    if (seen.has(key)) errors.push(`Linha ${i+2}: órgão duplicado (${organ}).`);
+    seen.add(key);
+    const vals = ['budgeted','updated','committed','liquidated','paid','percent'].map(k => parseBrazilianNumber(cells[idx[k]]));
+    if (vals.some(v => Number.isNaN(v) || (v != null && v < 0))) errors.push(`Linha ${i+2}: valor inválido ou negativo (${organ}).`);
+    parsed.push({row_number:i+2,raw_payload:Object.fromEntries(headers.map((h,j)=>[h,cells[j] ?? ''])),organ_label:organ,budgeted:vals[0],updated_budget:vals[1],committed:vals[2],liquidated:vals[3],paid:vals[4],executed_percent:vals[5]});
+  });
+  if (parsed.length !== 24) errors.push(`Esperadas 24 linhas de órgãos; foram encontradas ${parsed.length}.`);
+  if (errors.length) throw new Error(errors.slice(0,8).join(' '));
+  return {file, rows:parsed};
+}
+function renderBudgetPreview(data) {
+  const rows=data.rows;
+  budgetPreview.innerHTML = `<p class="status-ok">Validação concluída: ${rows.length} órgãos, sem duplicidades ou valores inválidos.</p><table><thead><tr><th>Órgão</th><th>Orçado</th><th>Atualizado</th><th>Empenhado</th><th>Liquidado</th><th>Pago</th><th>%</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${escapeHtml(r.organ_label)}</td><td>${formatBRL(r.budgeted)}</td><td>${formatBRL(r.updated_budget)}</td><td>${formatBRL(r.committed)}</td><td>${formatBRL(r.liquidated)}</td><td>${formatBRL(r.paid)}</td><td>${r.executed_percent ?? '—'}</td></tr>`).join('')}</tbody></table>`;
+}
+budgetForm.addEventListener('submit', async event => {
+  event.preventDefault(); validatedBudget=null; budgetSave.disabled=true; budgetPreview.replaceChildren();
+  const file=budgetFile.files[0];
+  if (!file) { budgetMessage.textContent='Selecione um arquivo CSV.'; return; }
+  if (file.size > 10*1024*1024) { budgetMessage.textContent='O arquivo ultrapassa o limite de 10 MB.'; return; }
+  if (!budgetSource.value) { budgetMessage.textContent='Selecione a fonte oficial.'; return; }
+  budgetMessage.textContent='Lendo e validando o CSV...';
+  try {
+    const buffer=await file.arrayBuffer();
+    const decoded=new TextDecoder('windows-1252').decode(buffer);
+    const parsed=validateBudgetCsv(file,decoded);
+    const updatedAt=document.getElementById('budget-updated-at').value;
+    if (!updatedAt) throw new Error('Informe a data/hora da atualização no portal oficial.');
+    parsed.buffer=buffer; parsed.updatedAt=new Date(updatedAt).toISOString();
+    parsed.year=Number(document.getElementById('budget-year').value);
+    parsed.month=Number(document.getElementById('budget-month').value);
+    parsed.sourceId=budgetSource.value;
+    parsed.officialUrl=budgetSource.selectedOptions[0].dataset.url;
+    if (!parsed.officialUrl) throw new Error('A fonte selecionada não possui endereço eletrônico cadastrado.');
+    validatedBudget=parsed; renderBudgetPreview(parsed);
+    budgetMessage.textContent='Confira os dados acima. Nada foi gravado ou publicado ainda.';
+    budgetSave.disabled=false;
+  } catch(err) { budgetMessage.textContent='Falha na validação: '+err.message; budgetMessage.className='message status-error'; }
+});
+budgetSave.addEventListener('click', async () => {
+  if (!validatedBudget) return;
+  const sessionResult=await db.auth.getSession(); const user=sessionResult.data.session?.user;
+  if (!user) { budgetMessage.textContent='Sua sessão expirou. Entre novamente.'; return; }
+  budgetSave.disabled=true; budgetMessage.className='message'; budgetMessage.textContent='Calculando integridade e salvando o arquivo...';
+  let storagePath=null; let importId=null;
+  try {
+    const v=validatedBudget;
+    const digest=await crypto.subtle.digest('SHA-256',v.buffer);
+    const fileHash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    const {data:duplicate}=await db.from('budget_summary_imports').select('id').eq('file_sha256',fileHash).maybeSingle();
+    if (duplicate) throw new Error('Este arquivo já foi importado anteriormente.');
+    const {data:existing,error:existingError}=await db.from('budget_summary_imports').select('id').eq('source_id',v.sourceId).eq('exercise_year',v.year).eq('through_month',v.month).eq('period_type','year_to_date').eq('status','published').limit(1);
+    if (existingError) throw existingError;
+    const status=existing?.length ? 'conflict' : 'ready';
+    storagePath=`${user.id}/${v.year}/${String(v.month).padStart(2,'0')}/${fileHash}-${v.file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+    const {error:uploadError}=await db.storage.from('budget-summary-imports').upload(storagePath,v.file,{contentType:'text/csv',upsert:false});
+    if (uploadError) throw uploadError;
+    const {data:created,error:createError}=await db.from('budget_summary_imports').insert({source_id:v.sourceId,official_url:v.officialUrl,exercise_year:v.year,through_month:v.month,period_type:'year_to_date',portal_updated_at:v.updatedAt,collected_at:new Date().toISOString(),original_filename:v.file.name,file_size:v.file.size,file_sha256:fileHash,storage_path:storagePath,status,row_count:v.rows.length,invalid_row_count:0,created_by:user.id}).select('id').single();
+    if (createError) throw createError;
+    importId=created.id;
+    const rows=[];
+    for (const r of v.rows) {
+      const canonical=JSON.stringify({organ_label:r.organ_label,budgeted:r.budgeted,updated_budget:r.updated_budget,committed:r.committed,liquidated:r.liquidated,paid:r.paid,executed_percent:r.executed_percent});
+      const hashBytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical));
+      const rowHash=Array.from(new Uint8Array(hashBytes)).map(b=>b.toString(16).padStart(2,'0')).join('');
+      rows.push({...r,import_id:importId,row_hash:rowHash,validation_errors:[],status:'valid'});
+    }
+    const {error:rowsError}=await db.from('budget_summary_import_rows').insert(rows);
+    if (rowsError) throw rowsError;
+    const {error:eventError}=await db.from('budget_summary_events').insert({import_id:importId,actor_id:user.id,action:'uploaded',details:{filename:v.file.name,row_count:rows.length,file_sha256:fileHash}});
+    if (eventError) throw eventError;
+    budgetMessage.className='message status-ok';
+    budgetMessage.textContent=status==='conflict'?'Importação salva para revisão. Já existe uma versão publicada para este mês. A substituição exige administrador.':'Importação salva como rascunho validado. Ainda não foi publicada.';
+    budgetPending.innerHTML=`Importação registrada: <strong>${importId}</strong><br>Status: ${status==='conflict'?'conflito, revisão administrativa necessária':'pronta para publicação'}.`;
+    validatedBudget=null; budgetForm.reset(); budgetFile.value='';
+    await loadBudgetPending();
+  } catch(err) {
+    budgetMessage.className='message status-error'; budgetMessage.textContent='Não foi possível salvar: '+(err.message || 'erro desconhecido');
+    if (storagePath && !importId) await db.storage.from('budget-summary-imports').remove([storagePath]);
+  } finally { budgetSave.disabled=true; }
+});
+async function loadBudgetPending() {
+  const {data,error}=await db.from('budget_summary_imports').select('id,exercise_year,through_month,status,row_count,original_filename,created_at').order('created_at',{ascending:false}).limit(10);
+  if (error) { budgetPending.textContent='Não foi possível carregar as importações recentes: '+error.message; return; }
+  if (!data?.length) { budgetPending.textContent='Nenhuma importação registrada ainda.'; return; }
+  budgetPending.innerHTML='<h4>Importações recentes</h4>'+data.map(i=>`<div class="card"><strong>${i.through_month}/${i.exercise_year}</strong> · ${escapeHtml(i.original_filename)}<br>${i.row_count} órgãos · Status: ${escapeHtml(i.status)}<br><small>ID: ${i.id}</small>${['ready','conflict'].includes(i.status)?`<button type="button" class="secondary" data-publish-id="${i.id}" data-publish-status="${i.status}">Publicar no portal</button>`:''}</div>`).join('');
+  budgetPending.querySelectorAll('[data-publish-id]').forEach(btn=>btn.addEventListener('click',async()=>{
+    const isConflict=btn.dataset.publishStatus==='conflict';
+    const confirmText=isConflict?'Já existe uma publicação para este mês. A substituição exige perfil administrador. Deseja solicitar a publicação?':'Publicar estes dados no portal?';
+    if (!confirm(confirmText)) return;
+    btn.disabled=true;
+    const {error:pubError}=await db.rpc('publish_budget_summary_import',{_import_id:btn.dataset.publishId,_confirm_replacement:isConflict});
+    if (pubError) { budgetMessage.className='message status-error'; budgetMessage.textContent='Falha ao publicar: '+pubError.message; btn.disabled=false; return; }
+    budgetMessage.className='message status-ok'; budgetMessage.textContent='Importação publicada com sucesso.';
+    await loadBudgetPending();
+  }));
+}
+
    (async () => {
   const authorized = await checkAccess();
 
@@ -676,6 +890,8 @@ if (expenseForm) {
   await loadSources();
   await loadExpenseSources();
   await loadExpenses();
+  await loadBudgetSources();
+  await loadBudgetPending();
 })();
   </script>
 </body>
