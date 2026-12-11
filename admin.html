@@ -222,30 +222,35 @@
       message.style.color = error ? '#c0392b' : '#26734d';
     }
 
-    async function checkAccess() {
-      const { data: { session } } = await db.auth.getSession();
+   
+async function checkAccess() {
+  const { data: { session } } = await db.auth.getSession();
 
-      if (!session) return;
+  if (!session) return false;
 
-      const { data: role, error } =
-        await db.rpc('current_user_role');
+  const { data: role, error } =
+    await db.rpc('current_user_role');
 
-      if (error || !['admin', 'editor'].includes(role)) {
-        await db.auth.signOut();
-        showMessage('Acesso não autorizado.', true);
-        return;
-      }
+  if (error || !['admin', 'editor'].includes(role)) {
+    await db.auth.signOut();
+    showMessage('Acesso não autorizado.', true);
+    return false;
+  }
 
-      form.classList.add('hidden');
-      dashboard.classList.remove('hidden');
+  form.classList.add('hidden');
+  dashboard.classList.remove('hidden');
 
-      document.getElementById('user-info').textContent =
-        session.user.email;
+  document.getElementById('user-info').textContent =
+    session.user.email;
 
-      document.getElementById('user-role').textContent =
-        'Perfil: ' + role;
-      
-      message.textContent = '';
+  document.getElementById('user-role').textContent =
+    'Perfil: ' + role;
+
+  message.textContent = '';
+
+  return true;
+}
+  message.textContent = '';
     }
 
     form.addEventListener('submit', async (event) => {
@@ -267,9 +272,15 @@
         return;
       }
 
-      await checkAccess();
-      await loadSources();
-      button.disabled = false;
+     const authorized = await checkAccess();
+
+if (authorized) {
+  await loadSources();
+  await loadExpenseSources();
+  await loadExpenses();
+}
+
+button.disabled = false;
     });
 
     document.getElementById('logout-button')
@@ -657,11 +668,15 @@ if (expenseForm) {
   });
 }
 
-    checkAccess().then(async () => {
+   (async () => {
+  const authorized = await checkAccess();
+
+  if (!authorized) return;
+
   await loadSources();
   await loadExpenseSources();
   await loadExpenses();
-});
+})();
   </script>
 </body>
 </html>
