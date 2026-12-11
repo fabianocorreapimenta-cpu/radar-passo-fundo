@@ -474,7 +474,157 @@ sourceForm.addEventListener('submit', async event => {
 
   await loadSources();
 });
- checkAccess().then(loadSources);
+ 
+// ==========================================
+// GESTÃO DE DESPESAS PÚBLICAS
+// ==========================================
+
+const expenseForm = document.getElementById('expense-form');
+const expensesList = document.getElementById('expenses-list');
+const expenseMessage = document.getElementById('expense-message');
+const expenseSave = document.getElementById('expense-save');
+const expenseSource = document.getElementById('expense-source');
+
+async function loadExpenseSources() {
+  if (!expenseSource) return;
+
+  const { data, error } = await db
+    .from('sources')
+    .select('id, name')
+    .eq('is_published', true)
+    .order('name');
+
+  if (error) {
+    console.error('Erro ao carregar fontes:', error);
+    return;
+  }
+
+  expenseSource.replaceChildren();
+
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = 'Selecione uma fonte';
+  expenseSource.appendChild(placeholder);
+
+  (data || []).forEach(source => {
+    const option = document.createElement('option');
+    option.value = source.id;
+    option.textContent = source.name;
+    expenseSource.appendChild(option);
+  });
+}
+
+async function loadExpenses() {
+  if (!expensesList) return;
+
+  expensesList.textContent = 'Carregando despesas...';
+
+  const { data, error } = await db
+    .from('public_expenses')
+    .select('*')
+    .order('expense_date', { ascending: false });
+
+  if (error) {
+    expensesList.textContent = 'Erro ao carregar despesas: ' + error.message;
+    return;
+  }
+
+  expensesList.replaceChildren();
+
+  if (!data || data.length === 0) {
+    expensesList.textContent = 'Nenhuma despesa cadastrada.';
+    return;
+  }
+
+  data.forEach(expense => {
+    const card = document.createElement('article');
+    card.className = 'expense-card';
+
+    const title = document.createElement('h3');
+    title.textContent = expense.expense_type;
+
+    const description = document.createElement('p');
+    description.textContent = expense.description;
+
+    const amount = document.createElement('p');
+    amount.textContent = Number(expense.amount).toLocaleString(
+      'pt-BR',
+      { style: 'currency', currency: 'BRL' }
+    );
+
+    const date = document.createElement('p');
+    date.textContent = expense.expense_date
+      ? new Date(expense.expense_date + 'T12:00:00').toLocaleDateString('pt-BR')
+      : 'Data não informada';
+
+    const beneficiary = document.createElement('p');
+    beneficiary.textContent = 'Beneficiário: ' + (expense.beneficiary || 'Não informado');
+
+    const status = document.createElement('p');
+    status.textContent = expense.is_published
+      ? 'Publicado no portal'
+      : 'Não publicado';
+
+    card.append(title, description, amount, date, beneficiary, status);
+
+    if (expense.official_url) {
+      const link = document.createElement('a');
+      link.href = expense.official_url;
+      link.textContent = 'Consultar documento oficial';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      card.appendChild(link);
+    }
+
+    expensesList.appendChild(card);
+  });
+}
+
+if (expenseForm) {
+  expenseForm.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    expenseSave.disabled = true;
+    expenseMessage.textContent = 'Salvando despesa...';
+
+    const sourceId = expenseSource.value;
+
+    const newExpense = {
+      expense_type: document.getElementById('expense-type').value.trim(),
+      description: document.getElementById('expense-description').value.trim(),
+      amount: Number(document.getElementById('expense-amount').value),
+      expense_date: document.getElementById('expense-date').value || null,
+      beneficiary: document.getElementById('expense-beneficiary').value.trim() || null,
+      official_document: document.getElementById('expense-document').value.trim() || null,
+      official_url: document.getElementById('expense-url').value.trim() || null,
+      source_id: sourceId || null,
+      is_published: document.getElementById('expense-published').checked
+    };
+
+    const { error } = await db
+      .from('public_expenses')
+      .insert(newExpense);
+
+    if (error) {
+      expenseMessage.textContent = 'Erro ao salvar: ' + error.message;
+      expenseSave.disabled = false;
+      return;
+    }
+
+    expenseMessage.textContent = 'Despesa cadastrada com sucesso!';
+    expenseForm.reset();
+
+    await loadExpenses();
+
+    expenseSave.disabled = false;
+  });
+}
+
+    checkAccess().then(async () => {
+  await loadSources();
+  await loadExpenseSources();
+  await loadExpenses();
+});
   </script>
 </body>
 </html>
