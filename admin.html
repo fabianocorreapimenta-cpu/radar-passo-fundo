@@ -133,10 +133,68 @@
   <div id="source-message" class="message" role="status"></div>
 
   <h3 style="margin-top:25px">Fontes cadastradas</h3>
-  <div id="sources-list">Carregando fontes...</div>
+ 
+<div id="sources-list">Carregando fontes...</div>
 </div>
 
-      <button id="logout-button">Sair do painel</button>
+<hr style="margin:30px 0;">
+
+<div class="admin-card">
+  <h3>Gestão de despesas públicas</h3>
+  <p>Cadastre e gerencie despesas públicas do município.</p>
+
+  <form id="expense-form">
+    <label for="expense-type">Tipo de despesa</label>
+    <input id="expense-type" type="text" required
+      placeholder="Ex.: Saúde, Educação, Obras">
+
+    <label for="expense-description">Descrição</label>
+    <input id="expense-description" type="text" required
+      placeholder="Descrição da despesa">
+
+    <label for="expense-amount">Valor (R$)</label>
+    <input id="expense-amount" type="number" min="0"
+      step="0.01" required>
+
+    <label for="expense-date">Data da despesa</label>
+    <input id="expense-date" type="date">
+
+    <label for="expense-beneficiary">Beneficiário</label>
+    <input id="expense-beneficiary" type="text"
+      placeholder="Nome do beneficiário">
+
+    <label for="expense-document">Documento oficial</label>
+    <input id="expense-document" type="text"
+      placeholder="Número do empenho ou documento">
+
+    <label for="expense-url">Link do documento</label>
+    <input id="expense-url" type="url"
+      placeholder="https://">
+
+    <label for="expense-source">Fonte de informação</label>
+    <select id="expense-source">
+      <option value="">Selecione a fonte</option>
+    </select>
+
+    <label>
+      <input id="expense-published" type="checkbox"
+        style="width:auto">
+      Publicar no portal
+    </label>
+
+    <button id="expense-save" type="submit">
+      Salvar despesa
+    </button>
+  </form>
+
+  <div id="expense-message" class="message" role="status"></div>
+
+  <h3 style="margin-top:25px">Despesas cadastradas</h3>
+  <div id="expenses-list">Carregando despesas...</div>
+</div>
+
+<button id="logout-button">Sair do painel</button>
+
     </section>
 
     <a class="back" href="/">← Voltar ao portal</a>
