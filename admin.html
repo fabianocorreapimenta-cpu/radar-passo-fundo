@@ -575,7 +575,44 @@ async function loadExpenses() {
       link.rel = 'noopener noreferrer';
       card.appendChild(link);
     }
+if (!expense.is_published) {
+  const deleteButton = document.createElement('button');
 
+  deleteButton.type = 'button';
+  deleteButton.textContent = 'Excluir';
+  deleteButton.style.marginTop = '12px';
+  deleteButton.style.background = '#c0392b';
+
+  deleteButton.addEventListener('click', async () => {
+    const confirmed = confirm(
+      'Deseja realmente excluir esta despesa de teste?'
+    );
+
+    if (!confirmed) return;
+
+    deleteButton.disabled = true;
+
+    const { error } = await db
+      .from('public_expenses')
+      .delete()
+      .eq('id', expense.id);
+
+    if (error) {
+      expenseMessage.textContent =
+        'Erro ao excluir: ' + error.message;
+
+      deleteButton.disabled = false;
+      return;
+    }
+
+    expenseMessage.textContent =
+      'Despesa excluída com sucesso!';
+
+    await loadExpenses();
+  });
+
+  card.appendChild(deleteButton);
+}
     expensesList.appendChild(card);
   });
 }
