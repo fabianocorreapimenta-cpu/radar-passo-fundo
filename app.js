@@ -110,6 +110,7 @@ async function loadSources() {
 
 loadSources();
 
+
 async function loadBudgetSummary() {
   const container = document.querySelector('#budget-summary');
   if (!container) return;
@@ -143,177 +144,195 @@ async function loadBudgetSummary() {
     if (error) throw error;
 
     container.replaceChildren();
-const searchInput = document.createElement('input');
 
-searchInput.type = 'search';
-searchInput.placeholder = 'Pesquisar órgão...';
-searchInput.setAttribute('aria-label', 'Pesquisar órgão');
-
-searchInput.style.width = '100%';
-searchInput.style.padding = '14px';
-searchInput.style.margin = '16px 0';
-searchInput.style.border = '1px solid #d8dee8';
-searchInput.style.borderRadius = '8px';
-
-container.appendChild(searchInput);    
     if (!data || data.length === 0) {
-      
-  container.textContent = 'Nenhum dado orçamentário publicado.';
+      container.textContent = 'Nenhum dado orçamentário publicado.';
       return;
     }
-const yearSelect = document.createElement('select');
-yearSelect.setAttribute('aria-label', 'Filtrar por exercício');
 
-yearSelect.style.width = '100%';
-yearSelect.style.padding = '12px';
-yearSelect.style.margin = '0 0 16px';
-yearSelect.style.border = '1px solid #d8dee8';
-yearSelect.style.borderRadius = '8px';
+    const monthNames = [
+      'Janeiro', 'Fevereiro', 'Março', 'Abril',
+      'Maio', 'Junho', 'Julho', 'Agosto',
+      'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+    ];
 
-const years = [...new Set(data.map(item => item.exercise_year))]
-  .sort((a, b) => b - a);
+    const formatMoney = value =>
+      new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      }).format(Number(value || 0));
 
-years.forEach(year => {
-  const option = document.createElement('option');
-  option.value = year;
-  option.textContent = `Exercício ${year}`;
-  yearSelect.appendChild(option);
-});
+    // Pesquisa por órgão
+    const searchInput = document.createElement('input');
+    searchInput.type = 'search';
+    searchInput.placeholder = 'Pesquisar órgão...';
+    searchInput.setAttribute('aria-label', 'Pesquisar órgão');
 
-container.appendChild(yearSelect);
+    Object.assign(searchInput.style, {
+      width: '100%',
+      padding: '14px',
+      margin: '16px 0',
+      border: '1px solid #d8dee8',
+      borderRadius: '8px',
+      boxSizing: 'border-box'
+    });
+
+    container.appendChild(searchInput);
+
+    // Filtro de exercício
+    const yearSelect = document.createElement('select');
+    yearSelect.setAttribute('aria-label', 'Filtrar por exercício');
+
+    Object.assign(yearSelect.style, {
+      width: '100%',
+      padding: '12px',
+      margin: '0 0 12px',
+      border: '1px solid #d8dee8',
+      borderRadius: '8px'
+    });
+
+    const years = [...new Set(
+      data.map(item => Number(item.exercise_year))
+    )].sort((a, b) => b - a);
+
+    years.forEach(year => {
+      const option = document.createElement('option');
+      option.value = year;
+      option.textContent = `Exercício ${year}`;
+      yearSelect.appendChild(option);
+    });
+
+    container.appendChild(yearSelect);
+
+    // Filtro de mês
+    const monthSelect = document.createElement('select');
+    monthSelect.setAttribute('aria-label', 'Filtrar por mês');
+
+    Object.assign(monthSelect.style, {
+      width: '100%',
+      padding: '12px',
+      margin: '0 0 16px',
+      border: '1px solid #d8dee8',
+      borderRadius: '8px'
+    });
+
+    container.appendChild(monthSelect);
+
     const resultCount = document.createElement('p');
-
-resultCount.style.color = '#64748b';
-resultCount.style.fontSize = '14px';
-resultCount.style.margin = '0 0 12px';
-
-container.appendChild(resultCount);
-    const first = data[0];
+    Object.assign(resultCount.style, {
+      color: '#64748b',
+      fontSize: '14px',
+      margin: '0 0 12px'
+    });
+    container.appendChild(resultCount);
 
     const period = document.createElement('p');
-    period.textContent =
-      `Exercício ${first.exercise_year} | Dados até mês ${first.through_month}`;
     container.appendChild(period);
 
-const totals = data.reduce((acc, item) => {
-  acc.budget += Number(item.updated_budget || 0);
-  acc.committed += Number(item.committed || 0);
-  acc.liquidated += Number(item.liquidated || 0);
-  acc.paid += Number(item.paid || 0);
-  return acc;
-}, {
-  budget: 0,
-  committed: 0,
-  liquidated: 0,
-  paid: 0
-});
+    // Cria os cartões dos indicadores
+    const cards = document.createElement('div');
 
-const cards = document.createElement('div');
-
-cards.style.display = 'grid';
-cards.style.gridTemplateColumns =
-  'repeat(auto-fit, minmax(210px, 1fr))';
-cards.style.gap = '16px';
-cards.style.margin = '24px 0';
-
-const formatIndicatorMoney = value =>
-  new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL'
-  }).format(value);
-
-const indicators = [
-  ['Orçamento atualizado', totals.budget],
-  ['Total empenhado', totals.committed],
-  ['Total liquidado', totals.liquidated],
-  ['Total pago', totals.paid]
-];
-
-
-const progressBars = [];
-
-indicators.forEach(([label, value], index) => {
-  const card = document.createElement('article');
-
-  Object.assign(card.style, {
-    background: '#ffffff',
-    border: '1px solid #e1e5eb',
-    borderRadius: '12px',
-    padding: '20px'
-  });
-
-  const heading = document.createElement('p');
-  heading.textContent = label;
-  heading.style.color = '#64748b';
-
-  const amount = document.createElement('h3');
-  amount.textContent = formatIndicatorMoney(value);
-  amount.style.fontSize = '21px';
-  amount.style.color = '#10243b';
-
-  card.append(heading, amount);
-
-  if (index > 0) {
-    const percentage = totals.budget > 0
-      ? (value / totals.budget) * 100
-      : 0;
-
-    const percentageText = document.createElement('small');
-    percentageText.textContent =
-      `${percentage.toFixed(1).replace('.', ',')}% do orçamento`;
-    percentageText.style.color = '#64748b';
-
-    const track = document.createElement('div');
-    Object.assign(track.style, {
-      height: '8px',
-      background: '#e8edf3',
-      borderRadius: '8px',
-      overflow: 'hidden',
-      marginTop: '12px'
+    Object.assign(cards.style, {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+      gap: '16px',
+      margin: '24px 0'
     });
 
-    const fill = document.createElement('div');
-    Object.assign(fill.style, {
-      height: '100%',
-      width: `${Math.min(percentage, 100)}%`,
-      background: '#d65b50',
-      borderRadius: '8px',
-      transition: 'width 0.3s ease'
+    const indicators = [
+      'Orçamento atualizado',
+      'Total empenhado',
+      'Total liquidado',
+      'Total pago'
+    ];
+
+    const amountElements = [];
+    const progressBars = [];
+
+    indicators.forEach((label, index) => {
+      const card = document.createElement('article');
+
+      Object.assign(card.style, {
+        background: '#ffffff',
+        border: '1px solid #e1e5eb',
+        borderRadius: '12px',
+        padding: '20px'
+      });
+
+      const heading = document.createElement('p');
+      heading.textContent = label;
+      heading.style.color = '#64748b';
+
+      const amount = document.createElement('h3');
+      amount.textContent = formatMoney(0);
+      amount.style.fontSize = '21px';
+      amount.style.color = '#10243b';
+
+      amountElements.push(amount);
+      card.append(heading, amount);
+
+      if (index > 0) {
+        const percentageText = document.createElement('small');
+        percentageText.style.color = '#64748b';
+
+        const track = document.createElement('div');
+
+        Object.assign(track.style, {
+          height: '8px',
+          background: '#e8edf3',
+          borderRadius: '8px',
+          overflow: 'hidden',
+          marginTop: '12px'
+        });
+
+        const fill = document.createElement('div');
+
+        Object.assign(fill.style, {
+          height: '100%',
+          width: '0%',
+          background: '#d65b50',
+          borderRadius: '8px',
+          transition: 'width 0.3s ease'
+        });
+
+        track.appendChild(fill);
+        card.append(percentageText, track);
+
+        progressBars.push({ percentageText, fill });
+      }
+
+      cards.appendChild(card);
     });
 
-    track.appendChild(fill);
-    card.append(percentageText, track);
+    container.appendChild(cards);
 
-    progressBars.push({ percentageText, fill });
-  }
-
-  cards.appendChild(card);
-});
-
-
-container.appendChild(cards);
-
+    // Cria a tabela
     const table = document.createElement('table');
-    table.style.width = '100%';
-    table.style.borderCollapse = 'collapse';
 
-    const headers = [
+    Object.assign(table.style, {
+      width: '100%',
+      borderCollapse: 'collapse'
+    });
+
+    const thead = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+
+    [
       'Órgão',
       'Orçamento atualizado',
       'Empenhado',
       'Liquidado',
       'Pago'
-    ];
-
-    const thead = document.createElement('thead');
-    const headerRow = document.createElement('tr');
-
-    headers.forEach(label => {
+    ].forEach(label => {
       const th = document.createElement('th');
       th.textContent = label;
-      th.style.padding = '12px';
-      th.style.textAlign = 'left';
-      th.style.borderBottom = '2px solid #e1e5eb';
+
+      Object.assign(th.style, {
+        padding: '12px',
+        textAlign: 'left',
+        borderBottom: '2px solid #e1e5eb'
+      });
+
       headerRow.appendChild(th);
     });
 
@@ -321,117 +340,176 @@ container.appendChild(cards);
     table.appendChild(thead);
 
     const tbody = document.createElement('tbody');
-
-    const money = value =>
-      new Intl.NumberFormat('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-      }).format(Number(value || 0));
-
-    data.forEach(item => {
-      const tr = document.createElement('tr');
-
-      [
-        item.organ_label,
-        money(item.updated_budget),
-        money(item.committed),
-        money(item.liquidated),
-        money(item.paid)
-      ].forEach(value => {
-        const td = document.createElement('td');
-        td.textContent = value;
-        td.style.padding = '12px';
-        td.style.borderBottom = '1px solid #e1e5eb';
-        tr.appendChild(td);
-      });
-
-      tbody.appendChild(tr);
-    });
-
     table.appendChild(tbody);
     container.appendChild(table);
 
-searchInput.addEventListener('input', () => {
-  const term = searchInput.value
-    .trim()
-    .toLocaleLowerCase('pt-BR');
-
-  const filteredData = data.filter(item =>
-    item.organ_label.toLocaleLowerCase('pt-BR').includes(term)
-  );
-
-  // Filtra as linhas da tabela
-  tbody.querySelectorAll('tr').forEach(row => {
-    const orgao = row.cells[0].textContent
-      .trim()
-      .toLocaleLowerCase('pt-BR');
-
-    row.style.display = orgao.includes(term) ? '' : 'none';
-  });
-
-  // Recalcula os totais conforme a pesquisa
-  const filteredTotals = filteredData.reduce((acc, item) => {
-    acc.budget += Number(item.updated_budget || 0);
-    acc.committed += Number(item.committed || 0);
-    acc.liquidated += Number(item.liquidated || 0);
-    acc.paid += Number(item.paid || 0);
-    return acc;
-  }, {
-    budget: 0,
-    committed: 0,
-    liquidated: 0,
-    paid: 0
-  });
-
-  // Atualiza os quatro cartões
-  const values = [
-    filteredTotals.budget,
-    filteredTotals.committed,
-    filteredTotals.liquidated,
-    filteredTotals.paid
-  ];
-
-  cards.querySelectorAll('article').forEach((card, index) => {
-    const amount = card.querySelector('h3');
-    if (amount) {
-      amount.textContent = formatIndicatorMoney(values[index]);
-    }
-  });
-
-progressBars.forEach((bar, index) => {
-  const percentage = filteredTotals.budget > 0
-    ? (values[index + 1] / filteredTotals.budget) * 100
-    : 0;
-
-  bar.percentageText.textContent =
-    `${percentage.toFixed(1).replace('.', ',')}% do orçamento`;
-
-  bar.fill.style.width = `${Math.min(percentage, 100)}%`;
-});
-
-  // Atualiza a quantidade de órgãos encontrados
-  resultCount.textContent =
-    `Mostrando ${filteredData.length} de ${data.length} órgãos`;
-});
-
+    // Fonte oficial
     const source = document.createElement('p');
-    const link = document.createElement('a');
-
-    link.href = first.official_url;
-    link.textContent = 'Consultar Portal da Transparência da Prefeitura';
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-
-    source.appendChild(link);
     container.appendChild(source);
 
-    console.log('Radar: registros orçamentários carregados:', data.length);
+    // Preenche os meses disponíveis para cada exercício
+    function populateMonths(year, preferredMonth) {
+      const months = [...new Set(
+        data
+          .filter(item => Number(item.exercise_year) === Number(year))
+          .map(item => Number(item.through_month))
+      )].sort((a, b) => a - b);
+
+      monthSelect.replaceChildren();
+
+      months.forEach(month => {
+        const option = document.createElement('option');
+        option.value = month;
+        option.textContent = monthNames[month - 1];
+        monthSelect.appendChild(option);
+      });
+
+      const selectedMonth = months.includes(preferredMonth)
+        ? preferredMonth
+        : months[months.length - 1];
+
+      if (selectedMonth !== undefined) {
+        monthSelect.value = String(selectedMonth);
+      }
+    }
+
+    // Atualiza todos os dados conforme os filtros
+    function renderBudget() {
+      const selectedYear = Number(yearSelect.value);
+      const selectedMonth = Number(monthSelect.value);
+
+      const monthData = data.filter(item =>
+        Number(item.exercise_year) === selectedYear &&
+        Number(item.through_month) === selectedMonth
+      );
+
+      const term = searchInput.value
+        .trim()
+        .toLocaleLowerCase('pt-BR');
+
+      const filteredData = monthData.filter(item =>
+        item.organ_label
+          .toLocaleLowerCase('pt-BR')
+          .includes(term)
+      );
+
+      period.textContent =
+        `Exercício ${selectedYear} | Dados até ${monthNames[selectedMonth - 1]}`;
+
+      // Calcula somente os órgãos do mês selecionado
+      const totals = filteredData.reduce((acc, item) => {
+        acc.budget += Number(item.updated_budget || 0);
+        acc.committed += Number(item.committed || 0);
+        acc.liquidated += Number(item.liquidated || 0);
+        acc.paid += Number(item.paid || 0);
+        return acc;
+      }, {
+        budget: 0,
+        committed: 0,
+        liquidated: 0,
+        paid: 0
+      });
+
+      const values = [
+        totals.budget,
+        totals.committed,
+        totals.liquidated,
+        totals.paid
+      ];
+
+      amountElements.forEach((element, index) => {
+        element.textContent = formatMoney(values[index]);
+      });
+
+      progressBars.forEach((bar, index) => {
+        const percentage = totals.budget > 0
+          ? (values[index + 1] / totals.budget) * 100
+          : 0;
+
+        bar.percentageText.textContent =
+          `${percentage.toFixed(1).replace('.', ',')}% do orçamento`;
+
+        bar.fill.style.width =
+          `${Math.min(percentage, 100)}%`;
+      });
+
+      // Atualiza a tabela
+      tbody.replaceChildren();
+
+      filteredData.forEach(item => {
+        const tr = document.createElement('tr');
+
+        [
+          item.organ_label,
+          formatMoney(item.updated_budget),
+          formatMoney(item.committed),
+          formatMoney(item.liquidated),
+          formatMoney(item.paid)
+        ].forEach(value => {
+          const td = document.createElement('td');
+          td.textContent = value;
+
+          Object.assign(td.style, {
+            padding: '12px',
+            borderBottom: '1px solid #e1e5eb'
+          });
+
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+
+      resultCount.textContent =
+        `Mostrando ${filteredData.length} de ${monthData.length} órgãos`;
+
+      source.replaceChildren();
+
+      if (monthData.length > 0 && monthData[0].official_url) {
+        const link = document.createElement('a');
+        link.href = monthData[0].official_url;
+        link.textContent =
+          'Consultar Portal da Transparência da Prefeitura';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        source.appendChild(link);
+      }
+    }
+
+    // Seleciona inicialmente o exercício mais recente
+    yearSelect.value = String(years[0]);
+
+    const latestMonth = Math.max(
+      ...data
+        .filter(item => Number(item.exercise_year) === years[0])
+        .map(item => Number(item.through_month))
+    );
+
+    populateMonths(years[0], latestMonth);
+    renderBudget();
+
+    // Eventos dos filtros
+    yearSelect.addEventListener('change', () => {
+      populateMonths(Number(yearSelect.value));
+      renderBudget();
+    });
+
+    monthSelect.addEventListener('change', renderBudget);
+    searchInput.addEventListener('input', renderBudget);
+
+    console.log(
+      'Radar: execução orçamentária carregada:',
+      data.length,
+      'registros'
+    );
 
   } catch (error) {
     console.error('Erro ao carregar orçamento:', error);
+
     container.textContent =
       'Não foi possível carregar os dados orçamentários.';
   }
 }
+
 
 loadBudgetSummary();
