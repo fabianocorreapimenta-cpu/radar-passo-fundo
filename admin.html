@@ -95,10 +95,47 @@
         <strong>Acesso autorizado</strong>
         <p id="user-role"></p>
       </div>
-      <div class="card">
-        <strong>Gestão do Radar</strong>
-        <p>Os módulos de cadastro serão ativados nas próximas etapas.</p>
-      </div>
+    
+<div class="card">
+  <strong>Gestão de fontes oficiais</strong>
+  <p>Cadastre e gerencie os portais e bases de dados utilizados pelo Radar.</p>
+
+  <form id="source-form">
+    <input type="hidden" id="source-id">
+
+    <label for="source-name">Nome da fonte</label>
+    <input id="source-name" type="text" required
+      placeholder="Ex.: Prefeitura de Passo Fundo">
+
+    <label for="source-url">Endereço eletrônico</label>
+    <input id="source-url" type="url" required
+      placeholder="https://">
+
+    <label for="source-type">Categoria</label>
+    <select id="source-type" required>
+      <option value="official">Fonte oficial</option>
+      <option value="complementary">Fonte complementar</option>
+    </select>
+
+    <label for="source-description">Descrição</label>
+    <textarea id="source-description" rows="3"
+      placeholder="Descreva os dados disponíveis nesta fonte"></textarea>
+
+    <label>
+      <input id="source-published" type="checkbox" checked
+        style="width:auto">
+      Publicar no portal
+    </label>
+
+    <button id="source-save" type="submit">Salvar fonte</button>
+  </form>
+
+  <div id="source-message" class="message" role="status"></div>
+
+  <h3 style="margin-top:25px">Fontes cadastradas</h3>
+  <div id="sources-list">Carregando fontes...</div>
+</div>
+
       <button id="logout-button">Sair do painel</button>
     </section>
 
@@ -173,6 +210,7 @@
       }
 
       await checkAccess();
+      await loadSources();
       button.disabled = false;
     });
 
@@ -192,7 +230,193 @@
       }
     });
 
-    checkAccess();
+   
+// ==========================================
+// GERENCIAMENTO DE FONTES OFICIAIS
+// ==========================================
+
+const sourceForm = document.getElementById('source-form');
+const sourceList = document.getElementById('sources-list');
+const sourceMessage = document.getElementById('source-message');
+
+async function loadSources() {
+  if (!sourceList) return;
+
+  sourceList.textContent = 'Carregando fontes...';
+
+  const { data, error } = await db
+    .from('sources')
+    .select('id, name, source_url, source_type, description, is_published')
+    .order('name');
+
+  if (error) {
+    sourceList.textContent = 'Erro ao carregar fontes: ' + error.message;
+    return;
+  }
+
+  sourceList.replaceChildren();
+
+  if (!data || data.length === 0) {
+    sourceList.textContent = 'Nenhuma fonte cadastrada.';
+    return;
+  }
+
+  data.forEach(source => {
+    const card = document.createElement('article');
+    card.className = 'card';
+
+    const title = document.createElement('h3');
+    title.textContent = source.name;
+
+    const category = document.createElement('p');
+    category.textContent =
+      source.source_type === 'official'
+        ? 'Fonte oficial'
+        : 'Fonte complementar';
+
+    const status = document.createElement('p');
+    status.textContent = source.is_published
+      ? 'Publicado no portal'
+      : 'Não publicado';
+
+    const description = document.createElement('p');
+    description.textContent = source.description || '';
+
+    const link = document.createElement('a');
+    link.href = source.source_url;
+    link.textContent = 'Acessar fonte';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+
+    const editButton = document.createElement('button');
+    editButton.type = 'button';
+    editButton.textContent = 'Editar';
+    editButton.style.marginTop = '12px';
+
+    editButton.addEventListener('click', () => {
+      document.getElementById('source-id').value = source.id;
+      document.getElementById('source-name').value = source.name;
+      document.getElementById('source-url').value = source.source_url;
+      document.getElementById('source-type').value = source.source_type;
+      document.getElementById('source-description').value =
+        source.description || '';
+      document.getElementById('source-published').checked =
+        source.is_published;
+
+      document.getElementById('source-save').textContent =
+        'Atualizar fonte';
+
+      sourceMessage.textContent =
+        'Editando: ' + source.name;
+
+      sourceForm.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    const deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
+    deleteButton.textContent = 'Excluir';
+    deleteButton.style.marginTop = '12px';
+    deleteButton.style.marginLeft = '8px';
+    deleteButton.style.background = '#c0392b';
+
+    deleteButton.addEventListener('click', async () => {
+      const confirmed = confirm(
+        'Deseja realmente excluir a fonte "' + source.name + '"?'
+      );
+
+      if (!confirmed) return;
+
+      const { error } = await db
+        .from('sources')
+        .delete()
+        .eq('id', source.id);
+
+      if (error) {
+        sourceMessage.textContent =
+          'Erro ao excluir: ' + error.message;
+        return;
+      }
+
+      sourceMessage.textContent = 'Fonte excluída com sucesso.';
+      await loadSources();
+    });
+
+    card.append(
+      title,
+      category,
+      status,
+      description,
+      link,
+      document.createElement('br'),
+      editButton,
+      deleteButton
+    );
+
+    sourceList.appendChild(card);
+  });
+}
+
+// Salvar nova fonte ou atualizar fonte existente
+sourceForm.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const saveButton = document.getElementById('source-save');
+  const sourceId = document.getElementById('source-id').value;
+
+  const payload = {
+    name: document.getElementById('source-name').value.trim(),
+    source_url: document.getElementById('source-url').value.trim(),
+    source_type: document.getElementById('source-type').value,
+    description: document.getElementById('source-description').value.trim(),
+    is_published: document.getElementById('source-published').checked
+  };
+
+  if (!payload.name || !payload.source_url) {
+    sourceMessage.textContent = 'Preencha o nome e o endereço da fonte.';
+    return;
+  }
+
+  saveButton.disabled = true;
+  saveButton.textContent = 'Salvando...';
+
+  let result;
+
+  if (sourceId) {
+    result = await db
+      .from('sources')
+      .update(payload)
+      .eq('id', sourceId);
+  } else {
+    result = await db
+      .from('sources')
+      .insert([payload]);
+  }
+
+  saveButton.disabled = false;
+
+  if (result.error) {
+    sourceMessage.textContent =
+      'Erro ao salvar: ' + result.error.message;
+
+    saveButton.textContent = sourceId
+      ? 'Atualizar fonte'
+      : 'Salvar fonte';
+
+    return;
+  }
+
+  sourceMessage.textContent = sourceId
+    ? 'Fonte atualizada com sucesso!'
+    : 'Fonte cadastrada com sucesso!';
+
+  sourceForm.reset();
+  document.getElementById('source-id').value = '';
+  document.getElementById('source-published').checked = true;
+  saveButton.textContent = 'Salvar fonte';
+
+  await loadSources();
+});
+ checkAccess().then(loadSources);
   </script>
 </body>
 </html>
