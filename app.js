@@ -155,11 +155,33 @@ searchInput.style.margin = '16px 0';
 searchInput.style.border = '1px solid #d8dee8';
 searchInput.style.borderRadius = '8px';
 
-container.appendChild(searchInput);    if (!data || data.length === 0) {
-      container.textContent = 'Nenhum dado orçamentário publicado.';
+container.appendChild(searchInput);    
+    if (!data || data.length === 0) {
+      
+  container.textContent = 'Nenhum dado orçamentário publicado.';
       return;
     }
-const resultCount = document.createElement('p');
+const yearSelect = document.createElement('select');
+yearSelect.setAttribute('aria-label', 'Filtrar por exercício');
+
+yearSelect.style.width = '100%';
+yearSelect.style.padding = '12px';
+yearSelect.style.margin = '0 0 16px';
+yearSelect.style.border = '1px solid #d8dee8';
+yearSelect.style.borderRadius = '8px';
+
+const years = [...new Set(data.map(item => item.exercise_year))]
+  .sort((a, b) => b - a);
+
+years.forEach(year => {
+  const option = document.createElement('option');
+  option.value = year;
+  option.textContent = `Exercício ${year}`;
+  yearSelect.appendChild(option);
+});
+
+container.appendChild(yearSelect);
+    const resultCount = document.createElement('p');
 
 resultCount.style.color = '#64748b';
 resultCount.style.fontSize = '14px';
