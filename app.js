@@ -128,6 +128,7 @@ async function loadBudgetSummary() {
       .select(`
         exercise_year,
         through_month,
+        period_type,
         organ_label,
         updated_budget,
         committed,
