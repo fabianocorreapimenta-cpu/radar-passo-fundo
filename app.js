@@ -206,7 +206,10 @@ const indicators = [
   ['Total pago', totals.paid]
 ];
 
-indicators.forEach(([label, value]) => {
+
+const progressBars = [];
+
+indicators.forEach(([label, value], index) => {
   const card = document.createElement('article');
 
   Object.assign(card.style, {
@@ -226,8 +229,44 @@ indicators.forEach(([label, value]) => {
   amount.style.color = '#10243b';
 
   card.append(heading, amount);
+
+  if (index > 0) {
+    const percentage = totals.budget > 0
+      ? (value / totals.budget) * 100
+      : 0;
+
+    const percentageText = document.createElement('small');
+    percentageText.textContent =
+      `${percentage.toFixed(1).replace('.', ',')}% do orçamento`;
+    percentageText.style.color = '#64748b';
+
+    const track = document.createElement('div');
+    Object.assign(track.style, {
+      height: '8px',
+      background: '#e8edf3',
+      borderRadius: '8px',
+      overflow: 'hidden',
+      marginTop: '12px'
+    });
+
+    const fill = document.createElement('div');
+    Object.assign(fill.style, {
+      height: '100%',
+      width: `${Math.min(percentage, 100)}%`,
+      background: '#d65b50',
+      borderRadius: '8px',
+      transition: 'width 0.3s ease'
+    });
+
+    track.appendChild(fill);
+    card.append(percentageText, track);
+
+    progressBars.push({ percentageText, fill });
+  }
+
   cards.appendChild(card);
 });
+
 
 container.appendChild(cards);
 
@@ -335,6 +374,17 @@ searchInput.addEventListener('input', () => {
       amount.textContent = formatIndicatorMoney(values[index]);
     }
   });
+
+progressBars.forEach((bar, index) => {
+  const percentage = filteredTotals.budget > 0
+    ? (values[index + 1] / filteredTotals.budget) * 100
+    : 0;
+
+  bar.percentageText.textContent =
+    `${percentage.toFixed(1).replace('.', ',')}% do orçamento`;
+
+  bar.fill.style.width = `${Math.min(percentage, 100)}%`;
+});
 
   // Atualiza a quantidade de órgãos encontrados
   resultCount.textContent =
