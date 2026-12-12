@@ -1026,7 +1026,15 @@ async function loadBudgetPending() {
     await loadBudgetPending();
   }));
 }
-
+async function loadAdminData() {
+  await loadSources();
+  await loadExpenseSources();
+  await loadExpenses();
+  await loadCouncilSources();
+  await loadCouncilMembers();
+  await loadBudgetSources();
+  await loadBudgetPending();
+}
    (async () => {
   const authorized = await checkAccess();
 
