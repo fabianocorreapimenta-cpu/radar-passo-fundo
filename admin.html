@@ -615,8 +615,44 @@ async function loadCouncilMembers() {
       councilMessage.textContent = 'Editando perfil: ' + member.full_name;
       councilForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    card.append(name, status, bio, edit);
-    councilList.appendChild(card);
+    const deleteButton = document.createElement('button');
+deleteButton.type = 'button';
+deleteButton.textContent = 'Excluir vereador';
+deleteButton.style.background = '#c0392b';
+deleteButton.style.marginTop = '12px';
+
+deleteButton.addEventListener('click', async () => {
+  const confirmed = confirm(
+    'Deseja realmente excluir o vereador "' +
+    member.full_name + '"? Esta ação não poderá ser desfeita.'
+  );
+
+  if (!confirmed) return;
+
+  deleteButton.disabled = true;
+  deleteButton.textContent = 'Excluindo...';
+
+  const { error } = await db
+    .from('council_members')
+    .delete()
+    .eq('id', member.id);
+
+  if (error) {
+    councilMessage.textContent =
+      'Erro ao excluir vereador: ' + error.message;
+    deleteButton.disabled = false;
+    deleteButton.textContent = 'Excluir vereador';
+    return;
+  }
+
+  councilMessage.textContent =
+    'Vereador excluído com sucesso!';
+
+  await loadCouncilMembers();
+});
+
+card.append(name, status, bio, edit, deleteButton);
+councilList.appendChild(card);
   });
 }
 
