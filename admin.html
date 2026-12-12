@@ -1035,11 +1035,7 @@ async function loadAdminData() {
 
   if (!authorized) return;
 
-  await loadSources();
-  await loadExpenseSources();
-  await loadExpenses();
-  await loadBudgetSources();
-  await loadBudgetPending();
+  await loadAdminData();
 })();
   </script>
 </body>
