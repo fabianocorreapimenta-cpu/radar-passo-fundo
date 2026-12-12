@@ -336,13 +336,8 @@ async function checkAccess() {
      const authorized = await checkAccess();
 
 if (authorized) {
-  await loadSources();
-  await loadExpenseSources();
-  await loadExpenses();
-  await loadCouncilSources();
-  await loadCouncilMembers();
+  await loadAdminData();
 }
-
 button.disabled = false;
     });
 
