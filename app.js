@@ -176,6 +176,39 @@ async function loadBudgetSummary() {
 
     if (error) throw error;
 
+    // Busca a filiação partidária mais recente publicada para cada vereador.
+    const { data: terms, error: termsError } = await supabase
+      .from('council_member_terms')
+      .select('council_member_id, party, start_date, created_at')
+      .eq('is_published', true)
+      .not('party', 'is', null)
+      .order('start_date', { ascending: false, nullsFirst: false })
+      .order('created_at', { ascending: false });
+
+    if (termsError) throw termsError;
+
+    const partyByMember = new Map();
+    (terms || []).forEach(term => {
+      if (!partyByMember.has(term.council_member_id) && term.party) {
+        partyByMember.set(term.council_member_id, term.party);
+      }
+    });
+
+    const partyLabels = {
+      'Progressistas': 'PP',
+      'União Brasil': 'UNIÃO',
+      'Cidadania': 'CIDADANIA',
+      'Podemos': 'PODE',
+      'NOVO': 'NOVO',
+      'PSD': 'PSD',
+      'PSDB': 'PSDB',
+      'PL': 'PL',
+      'PT': 'PT',
+      'MDB': 'MDB',
+      'PSB': 'PSB',
+      'PDT': 'PDT'
+    };
+
     container.replaceChildren();
 
     if (!data || data.length === 0) {
