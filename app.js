@@ -574,3 +574,287 @@ async function loadCouncilMembers() {
 }
 
 loadCouncilMembers();
+
+
+// BUSCA TERRITORIAL: bairros oficiais e demandas publicadas
+async function loadNeighborhoodSearch() {
+  const input = document.querySelector('#neighborhood-search');
+  const quickContainer = document.querySelector('.quick-neighborhoods');
+  const results = document.querySelector('#neighborhood-results');
+
+  if (!input || !quickContainer || !results) return;
+
+  const { createClient } = await import(
+    'https://esm.sh/@supabase/supabase-js@2'
+  );
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  try {
+    results.textContent = 'Carregando bairros oficiais...';
+
+    const { data: neighborhoods, error } = await supabase
+      .from('neighborhoods')
+      .select('id, name, description')
+      .eq('is_published', true)
+      .order('name');
+
+    if (error) throw error;
+
+    const sectorNumber = neighborhood => {
+      const match = (neighborhood.description || '').match(/Setor urbano (\d+)/i);
+      return match ? Number(match[1]) : 999;
+    };
+
+    const ordered = [...(neighborhoods || [])].sort(
+      (a, b) => sectorNumber(a) - sectorNumber(b)
+    );
+
+    quickContainer.replaceChildren();
+    const caption = document.createElement('span');
+    caption.className = 'quick-caption';
+    caption.textContent = 'Atalhos por setor';
+    quickContainer.appendChild(caption);
+
+    ordered.slice(0, 7).forEach(neighborhood => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'quick-chip';
+      button.textContent = neighborhood.name;
+      button.addEventListener('click', () => {
+        input.value = neighborhood.name;
+        showNeighborhoodDemands(neighborhood);
+      });
+      quickContainer.appendChild(button);
+    });
+
+    const emptyPanel = (title, message) => {
+      const panel = document.createElement('div');
+      panel.className = 'results-empty';
+      const heading = document.createElement('strong');
+      heading.textContent = title;
+      const copy = document.createElement('span');
+      copy.textContent = message;
+      panel.append(heading, copy);
+      results.replaceChildren(panel);
+    };
+
+    function appendDemandCard(demand) {
+      const card = document.createElement('article');
+      card.className = 'demand-result';
+
+      const heading = document.createElement('h3');
+      heading.textContent = demand.title || 'Pedido sem título cadastrado';
+      card.appendChild(heading);
+
+      if (demand.category || demand.requested_at || demand.official_protocol) {
+        const meta = document.createElement('p');
+        meta.className = 'demand-meta';
+        const parts = [
+          demand.category,
+          demand.requested_at
+            ? new Date(demand.requested_at + 'T12:00:00').toLocaleDateString('pt-BR')
+            : null,
+          demand.official_protocol
+        ].filter(Boolean);
+        meta.textContent = parts.join(' · ');
+        card.appendChild(meta);
+      }
+
+      if (demand.description) {
+        const description = document.createElement('p');
+        description.textContent = demand.description;
+        card.appendChild(description);
+      }
+
+      if (demand.evidence_url) {
+        const link = document.createElement('a');
+        link.href = demand.evidence_url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Consultar documento ou evidência oficial ↗';
+        card.appendChild(link);
+      }
+
+      results.appendChild(card);
+    }
+
+    async function showNeighborhoodDemands(neighborhood) {
+      results.textContent = 'Consultando demandas publicadas...';
+
+      const { data, error } = await supabase
+        .from('demands')
+        .select('id, title, description, category, status, requested_at, official_protocol, evidence_url')
+        .eq('neighborhood_id', neighborhood.id)
+        .eq('is_published', true)
+        .order('requested_at', { ascending: false })
+        .limit(30);
+
+      if (error) throw error;
+
+      results.replaceChildren();
+
+      const heading = document.createElement('h3');
+      heading.className = 'results-heading';
+      heading.textContent = 'Demandas registradas em ' + neighborhood.name;
+      results.appendChild(heading);
+
+      if (!data || data.length === 0) {
+        const panel = document.createElement('div');
+        panel.className = 'results-empty';
+        const title = document.createElement('strong');
+        title.textContent = 'Ainda não há demandas validadas publicadas para este setor.';
+        const note = document.createElement('span');
+        note.textContent = 'Isso não significa que não existam pedidos na Câmara. Significa apenas que o Radar ainda não importou e validou registros associados a esta localidade.';
+        panel.append(title, note);
+        results.appendChild(panel);
+        return;
+      }
+
+      const count = document.createElement('p');
+      count.className = 'results-count';
+      count.textContent = data.length + ' registro(s) publicado(s)';
+      results.appendChild(count);
+      data.forEach(appendDemandCard);
+    }
+
+    async function searchStreetDemands(term) {
+      const escapedTerm = term.replace(/[\\%_]/g, '\\$&');
+      const pattern = '%' + escapedTerm + '%';
+      results.textContent = 'Procurando o texto nos pedidos publicados...';
+
+      const fields = 'id, title, description, category, status, requested_at, official_protocol, evidence_url';
+      const [titleResult, descriptionResult] = await Promise.all([
+        supabase.from('demands').select(fields)
+          .eq('is_published', true).ilike('title', pattern)
+          .order('requested_at', { ascending: false }).limit(30),
+        supabase.from('demands').select(fields)
+          .eq('is_published', true).ilike('description', pattern)
+          .order('requested_at', { ascending: false }).limit(30)
+      ]);
+
+      if (titleResult.error) throw titleResult.error;
+      if (descriptionResult.error) throw descriptionResult.error;
+
+      const unique = new Map();
+      [...(titleResult.data || []), ...(descriptionResult.data || [])]
+        .forEach(item => unique.set(item.id, item));
+      const matches = [...unique.values()];
+
+      results.replaceChildren();
+      const heading = document.createElement('h3');
+      heading.className = 'results-heading';
+      heading.textContent = 'Busca por "' + term + '"';
+      results.appendChild(heading);
+
+      if (matches.length === 0) {
+        const panel = document.createElement('div');
+        panel.className = 'results-empty';
+        const title = document.createElement('strong');
+        title.textContent = 'Nenhum pedido publicado correspondeu à busca.';
+        const note = document.createElement('span');
+        note.textContent = 'A busca por rua depende de os documentos importados trazerem o endereço no título ou na descrição. A ausência de resultado no Radar não prova que a Câmara não recebeu pedidos.';
+        panel.append(title, note);
+        results.appendChild(panel);
+        return;
+      }
+
+      const count = document.createElement('p');
+      count.className = 'results-count';
+      count.textContent = matches.length + ' registro(s) encontrado(s)';
+      results.appendChild(count);
+      matches.forEach(appendDemandCard);
+    }
+
+    function renderSuggestions() {
+      const term = input.value.trim().toLocaleLowerCase('pt-BR');
+      results.replaceChildren();
+
+      if (!term) {
+        emptyPanel(
+          ordered.length + ' setores/bairros oficiais disponíveis',
+          'Digite para filtrar a lista ou escolha um dos atalhos. Os pedidos aparecerão quando forem importados e validados.'
+        );
+        return;
+      }
+
+      const matches = ordered.filter(item =>
+        item.name.toLocaleLowerCase('pt-BR').includes(term)
+      );
+
+      if (matches.length === 0) {
+        emptyPanel(
+          'Nenhum bairro com esse nome na lista oficial.',
+          'Pressione Enter para procurar o texto nos títulos e descrições dos pedidos já publicados.'
+        );
+        return;
+      }
+
+      const list = document.createElement('div');
+      list.className = 'neighborhood-match-list';
+
+      matches.forEach(neighborhood => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'neighborhood-match';
+
+        const name = document.createElement('strong');
+        name.textContent = neighborhood.name;
+        const detail = document.createElement('span');
+        detail.textContent = neighborhood.description || 'Setor urbano oficial';
+        button.append(name, detail);
+        button.addEventListener('click', () => {
+          showNeighborhoodDemands(neighborhood)
+            .catch(error => {
+              console.error('Erro ao consultar demandas:', error);
+              emptyPanel('Não foi possível consultar as demandas.', 'Tente novamente mais tarde.');
+            });
+        });
+        list.appendChild(button);
+      });
+
+      results.appendChild(list);
+    }
+
+    input.addEventListener('input', renderSuggestions);
+    input.addEventListener('keydown', event => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+
+      const term = input.value.trim();
+      if (!term) return;
+
+      const exact = ordered.find(item =>
+        item.name.toLocaleLowerCase('pt-BR') === term.toLocaleLowerCase('pt-BR')
+      );
+
+      const action = exact
+        ? showNeighborhoodDemands(exact)
+        : searchStreetDemands(term);
+
+      action.catch(error => {
+        console.error('Erro na busca territorial:', error);
+        emptyPanel('Não foi possível realizar a busca.', 'Verifique a conexão e tente novamente.');
+      });
+    });
+
+    emptyPanel(
+      ordered.length + ' setores/bairros oficiais disponíveis',
+      'Digite para filtrar a lista ou escolha um dos atalhos. Os pedidos aparecerão quando forem importados e validados.'
+    );
+
+    console.log('Radar: lista territorial carregada:', ordered.length);
+
+  } catch (error) {
+    console.error('Erro ao carregar bairros oficiais:', error);
+    const panel = document.createElement('div');
+    panel.className = 'results-empty';
+    const title = document.createElement('strong');
+    title.textContent = 'Não foi possível carregar a lista de bairros.';
+    const note = document.createElement('span');
+    note.textContent = 'Tente novamente mais tarde.';
+    panel.append(title, note);
+    results.replaceChildren(panel);
+  }
+}
+
+loadNeighborhoodSearch();
