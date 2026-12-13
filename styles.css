@@ -11,7 +11,7 @@
 .council-search { width:min(100%,360px); padding:12px 15px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); font:inherit; font-size:13px; outline:none; }
 .council-search:focus { border-color:#9aaabd; box-shadow:0 0 0 3px #10243b10; }
 .council-count { margin:0; color:var(--muted); font-size:12px; }
-.council-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+.council-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; align-items:start; }
 .council-card { min-width:0; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:10px; transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease; }
 .council-card:hover { border-color:#cbd4df; box-shadow:0 10px 26px #1723330b; transform:translateY(-2px); }
 .council-portrait { aspect-ratio:4/3; overflow:hidden; background:#e9eef3; }
