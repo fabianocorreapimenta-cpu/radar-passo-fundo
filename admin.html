@@ -126,6 +126,10 @@
         </form>
         <div id="council-message" class="message" role="status"></div>
         <h3 style="margin-top:25px">Vereadores cadastrados</h3>
+        <label style="display:flex;align-items:center;gap:8px;font-weight:normal">
+          <input id="show-archived-council" type="checkbox" style="width:auto">
+          Mostrar vereadores arquivados
+        </label>
         <div id="council-list">Carregando vereadores...</div>
       </section>
     
@@ -589,32 +593,49 @@ async function loadCouncilSources() {
 
 async function loadCouncilMembers() {
   if (!councilList) return;
+  const showArchived = document.getElementById('show-archived-council')?.checked || false;
   councilList.textContent = 'Carregando vereadores...';
-  const { data, error } = await db
+
+  let query = db
     .from('council_members')
-    .select('id, full_name, biography, photo_url, source_id, is_published')
+    .select('id, full_name, biography, photo_url, source_id, is_published, is_archived')
     .order('full_name');
+
+  query = query.eq('is_archived', showArchived);
+  const { data, error } = await query;
+
   if (error) {
     councilList.textContent = 'Erro ao carregar vereadores: ' + error.message;
     return;
   }
+
   councilList.replaceChildren();
   if (!data?.length) {
-    councilList.textContent = 'Nenhum vereador cadastrado.';
+    councilList.textContent = showArchived
+      ? 'Nenhum vereador arquivado.'
+      : 'Nenhum vereador cadastrado.';
     return;
   }
+
   data.forEach(member => {
     const card = document.createElement('article');
     card.className = 'card';
+
     const name = document.createElement('h4');
     name.textContent = member.full_name;
+
     const status = document.createElement('p');
-    status.textContent = member.is_published ? 'Publicado no portal' : 'Rascunho / não publicado';
+    status.textContent = member.is_archived
+      ? 'Arquivado'
+      : (member.is_published ? 'Publicado no portal' : 'Rascunho / não publicado');
+
     const bio = document.createElement('p');
     bio.textContent = member.biography || 'Biografia ainda não cadastrada.';
+
     const edit = document.createElement('button');
     edit.type = 'button';
     edit.textContent = 'Editar perfil';
+    edit.disabled = Boolean(member.is_archived);
     edit.addEventListener('click', () => {
       document.getElementById('council-id').value = member.id;
       document.getElementById('council-name').value = member.full_name || '';
@@ -626,59 +647,58 @@ async function loadCouncilMembers() {
       councilMessage.textContent = 'Editando perfil: ' + member.full_name;
       councilForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    const deleteButton = document.createElement('button');
-deleteButton.type = 'button';
-deleteButton.textContent = 'Excluir vereador';
-deleteButton.style.background = '#c0392b';
-deleteButton.style.marginTop = '12px';
 
-deleteButton.addEventListener('click', async () => {
-  const confirmed = confirm(
-    'Deseja realmente excluir "' +
-    member.full_name + '"?'
-  );
+    const archiveButton = document.createElement('button');
+    archiveButton.type = 'button';
+    archiveButton.textContent = member.is_archived ? 'Restaurar vereador' : 'Arquivar vereador';
+    archiveButton.style.background = member.is_archived ? '#26734d' : '#c0392b';
+    archiveButton.style.marginTop = '12px';
 
-  if (!confirmed) return;
+    archiveButton.addEventListener('click', async () => {
+      const willArchive = !member.is_archived;
+      const confirmed = confirm(
+        willArchive
+          ? 'Arquivar "' + member.full_name + '"? O perfil deixará de aparecer no portal, mas o cadastro e todo o histórico serão preservados.'
+          : 'Restaurar "' + member.full_name + '"? O cadastro voltará à lista de vereadores ativos.'
+      );
+      if (!confirmed) return;
 
-  deleteButton.disabled = true;
-  deleteButton.textContent = 'Excluindo...';
+      archiveButton.disabled = true;
+      archiveButton.textContent = willArchive ? 'Arquivando...' : 'Restaurando...';
+      councilMessage.textContent = willArchive ? 'Arquivando vereador...' : 'Restaurando vereador...';
 
-  try {
-    const { data, error } = await db
-      .from('council_members')
-      .delete()
-      .eq('id', member.id)
-      .select('id');
+      try {
+        const { data: updated, error: updateError } = await db
+          .from('council_members')
+          .update({ is_archived: willArchive })
+          .eq('id', member.id)
+          .select('id');
 
-    if (error) {
-      throw error;
-    }
+        if (updateError) throw updateError;
+        if (!updated || updated.length === 0) {
+          throw new Error('O banco não confirmou a alteração. Verifique as permissões RLS.');
+        }
 
-    if (!data || data.length === 0) {
-      councilMessage.textContent =
-        'O banco não confirmou a exclusão. Verifique as permissões RLS.';
-      deleteButton.disabled = false;
-      deleteButton.textContent = 'Excluir vereador';
-      return;
-    }
+        councilMessage.textContent = willArchive
+          ? 'Vereador arquivado. O histórico foi preservado.'
+          : 'Vereador restaurado com sucesso.';
+        await loadCouncilMembers();
+      } catch (error) {
+        councilMessage.textContent =
+          'Erro ao ' + (willArchive ? 'arquivar' : 'restaurar') + ': ' + error.message;
+        archiveButton.disabled = false;
+        archiveButton.textContent = member.is_archived ? 'Restaurar vereador' : 'Arquivar vereador';
+      }
+    });
 
-    councilMessage.textContent =
-      'Vereador excluído com sucesso!';
-
-    await loadCouncilMembers();
-
-  } catch (error) {
-    councilMessage.textContent =
-      'Erro ao excluir: ' + error.message;
-
-    deleteButton.disabled = false;
-    deleteButton.textContent = 'Excluir vereador';
-  }
-});
-
-card.append(name, status, bio, edit, deleteButton);
-councilList.appendChild(card);
+    card.append(name, status, bio, edit, archiveButton);
+    councilList.appendChild(card);
   });
+}
+
+const showArchivedCouncil = document.getElementById('show-archived-council');
+if (showArchivedCouncil) {
+  showArchivedCouncil.addEventListener('change', loadCouncilMembers);
 }
 
 if (councilForm) {
