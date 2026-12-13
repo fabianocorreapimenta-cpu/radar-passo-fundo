@@ -30,6 +30,61 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
+
+async function loadHomeDashboard() {
+  const root = document.querySelector('#home-metrics');
+  if (!root) return;
+  const setMetric = (name, value) => {
+    const target = root.querySelector('[data-metric="' + name + '"]');
+    if (target) target.textContent = value;
+  };
+  try {
+    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+    const [members, proposals, votes, latestBudget] = await Promise.all([
+      supabase.from('council_members').select('id', { count: 'exact', head: true }).eq('is_published', true),
+      supabase.from('legislative_items').select('id', { count: 'exact', head: true }).eq('is_published', true),
+      supabase.from('votes').select('id', { count: 'exact', head: true }).eq('is_published', true),
+      supabase.from('budget_summary_entries').select('exercise_year, through_month, period_type, organ_label, paid, official_url, portal_updated_at').eq('is_published', true).order('exercise_year', { ascending: false }).order('through_month', { ascending: false }).limit(100)
+    ]);
+    if (members.error) throw members.error;
+    if (proposals.error) throw proposals.error;
+    if (votes.error) throw votes.error;
+    if (latestBudget.error) throw latestBudget.error;
+
+    setMetric('members', Number(members.count || 0).toLocaleString('pt-BR'));
+    setMetric('proposals', Number(proposals.count || 0).toLocaleString('pt-BR'));
+    setMetric('votes', Number(votes.count || 0).toLocaleString('pt-BR'));
+
+    const budgetRows = latestBudget.data || [];
+    if (budgetRows.length) {
+      const newest = budgetRows[0];
+      const snapshot = budgetRows.filter(row =>
+        row.exercise_year === newest.exercise_year &&
+        row.through_month === newest.through_month &&
+        row.period_type === newest.period_type
+      );
+      const paid = snapshot.reduce((sum, row) => sum + Number(row.paid || 0), 0);
+      setMetric('paid', new Intl.NumberFormat('pt-BR', {
+        style: 'currency', currency: 'BRL', maximumFractionDigits: 0,
+        notation: paid >= 1000000000 ? 'compact' : 'standard'
+      }).format(paid));
+      const monthNames = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+      const period = root.querySelector('[data-metric="paid-period"]');
+      if (period) period.textContent = 'Acumulado até ' + monthNames[newest.through_month - 1] + '/' + newest.exercise_year;
+    } else {
+      setMetric('paid', 'Sem dados');
+      const period = root.querySelector('[data-metric="paid-period"]');
+      if (period) period.textContent = 'Nenhum período publicado';
+    }
+  } catch (error) {
+    console.error('Erro ao carregar indicadores iniciais:', error);
+    const note = document.querySelector('#home-data-note');
+    if (note) note.textContent = 'Não foi possível atualizar os indicadores agora. Consulte as fontes oficiais para verificar os dados.';
+  }
+}
+loadHomeDashboard();
+
 // Conexão e carregamento das fontes oficiais
 async function loadSources() {
   const container = document.querySelector('#sources-list');
