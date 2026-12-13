@@ -59,3 +59,38 @@
   box-shadow:0 2px 8px #0002;
   backdrop-filter:blur(5px);
 }
+
+
+/* Página inicial: vereadores em primeiro plano */
+#vereadores { padding-top:72px; padding-bottom:78px; }
+.council-intro-strip {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin:0 0 28px;
+  padding:18px 20px;
+  border:1px solid #dce4ec;
+  border-radius:10px;
+  background:#fff;
+}
+.council-intro-mark {
+  display:grid;
+  place-items:center;
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#eef3f7;
+  color:var(--red);
+  font-size:22px;
+}
+.council-intro-strip strong { display:block; color:var(--navy); font:800 14px Manrope,sans-serif; }
+.council-intro-strip p { margin:5px 0 0; color:var(--muted); font-size:12px; line-height:1.55; }
+.council-intro-strip a { margin-left:auto; white-space:nowrap; color:var(--red); font-size:11px; font-weight:800; }
+.council-intro-strip a span { margin-left:5px; }
+#legislativo .band-grid { gap:40px; }
+@media(max-width:760px) {
+  #vereadores { padding-top:54px; padding-bottom:58px; }
+  .council-intro-strip { align-items:flex-start; flex-wrap:wrap; padding:16px; }
+  .council-intro-strip a { margin-left:58px; white-space:normal; }
+}
