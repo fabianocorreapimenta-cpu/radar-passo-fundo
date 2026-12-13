@@ -114,6 +114,19 @@
           <input type="hidden" id="council-id">
           <label for="council-name">Nome completo</label>
           <input id="council-name" type="text" maxlength="180" required placeholder="Nome do vereador">
+          <label for="council-status">Situação parlamentar</label>
+          <select id="council-status">
+            <option value="">Não informada</option>
+            <option value="em_exercicio">Em exercício</option>
+            <option value="licenciado">Licenciado</option>
+            <option value="fora_exercicio">Fora do exercício</option>
+          </select>
+          <label for="council-representation">Vínculo com a cadeira</label>
+          <select id="council-representation">
+            <option value="">Não confirmado</option>
+            <option value="titular">Titular</option>
+            <option value="suplente">Suplente</option>
+          </select>
           <label for="council-photo">Endereço da foto</label>
           <input id="council-photo" type="url" placeholder="https://">
           <label for="council-bio">Biografia / apresentação</label>
@@ -598,7 +611,7 @@ async function loadCouncilMembers() {
 
   let query = db
     .from('council_members')
-    .select('id, full_name, biography, photo_url, source_id, is_published, is_archived')
+    .select('id, full_name, biography, photo_url, source_id, is_published, is_archived, status, representation_type')
     .order('full_name');
 
   query = query.eq('is_archived', showArchived);
@@ -629,6 +642,11 @@ async function loadCouncilMembers() {
       ? 'Arquivado'
       : (member.is_published ? 'Publicado no portal' : 'Rascunho / não publicado');
 
+    const parliamentaryStatus = document.createElement('p');
+    const statusLabels = { em_exercicio: 'Em exercício', licenciado: 'Licenciado', fora_exercicio: 'Fora do exercício' };
+    const representationLabels = { titular: 'Titular', suplente: 'Suplente' };
+    parliamentaryStatus.textContent = 'Situação parlamentar: ' + (statusLabels[member.status] || 'Não informada') + ' · Vínculo: ' + (representationLabels[member.representation_type] || 'Não confirmado');
+
     const bio = document.createElement('p');
     bio.textContent = member.biography || 'Biografia ainda não cadastrada.';
 
@@ -641,6 +659,8 @@ async function loadCouncilMembers() {
       document.getElementById('council-name').value = member.full_name || '';
       document.getElementById('council-photo').value = member.photo_url || '';
       document.getElementById('council-bio').value = member.biography || '';
+      document.getElementById('council-status').value = member.status || '';
+      document.getElementById('council-representation').value = member.representation_type || '';
       councilSource.value = member.source_id || '';
       document.getElementById('council-published').checked = Boolean(member.is_published);
       councilSave.textContent = 'Atualizar vereador';
@@ -691,7 +711,7 @@ async function loadCouncilMembers() {
       }
     });
 
-    card.append(name, status, bio, edit, archiveButton);
+    card.append(name, status, parliamentaryStatus, bio, edit, archiveButton);
     councilList.appendChild(card);
   });
 }
@@ -715,7 +735,9 @@ if (councilForm) {
       photo_url: photoUrl || null,
       biography: document.getElementById('council-bio').value.trim() || null,
       source_id: councilSource.value || null,
-      is_published: document.getElementById('council-published').checked
+      is_published: document.getElementById('council-published').checked,
+      status: document.getElementById('council-status').value || null,
+      representation_type: document.getElementById('council-representation').value || null
     };
     if (!payload.full_name) {
       councilMessage.textContent = 'Informe o nome completo.';

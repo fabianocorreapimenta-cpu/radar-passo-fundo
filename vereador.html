@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243b">
+  <meta name="description" content="Perfil público e atuação parlamentar no Radar Passo Fundo.">
+  <title>Perfil parlamentar | Radar Passo Fundo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline"><div class="wrap top-inner"><span>PASSO FUNDO • RIO GRANDE DO SUL</span><span>INFORMAÇÃO PÚBLICA, CLARA E ACESSÍVEL</span></div></div>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Radar Passo Fundo - início"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">RADAR <b>PASSO FUNDO</b><small>TRANSPARÊNCIA E CIDADANIA</small></span></a>
+    <nav class="main-nav profile-nav"><a href="index.html#vereadores">Vereadores</a><a href="index.html#legislativo">Propostas e votações</a><a href="index.html#fontes">Fontes oficiais</a></nav>
+  </div></header>
+  <main class="profile-page">
+    <div class="wrap">
+      <a class="profile-back" href="index.html#vereadores">← Voltar aos vereadores</a>
+      <div id="profile-state" class="profile-state" role="status">Carregando perfil parlamentar...</div>
+      <div id="profile-content" hidden>
+        <section class="profile-hero">
+          <div class="profile-photo-wrap"><img id="profile-photo" alt="" hidden><div id="profile-photo-empty">Foto não cadastrada</div></div>
+          <div class="profile-main">
+            <p class="eyebrow">REPRESENTANTE MUNICIPAL</p>
+            <h1 id="profile-name"></h1>
+            <div id="profile-badges" class="council-meta"></div>
+            <p id="profile-party-period" class="profile-muted"></p>
+            <p id="profile-bio" class="profile-bio"></p>
+          </div>
+        </section>
+        <section class="profile-section">
+          <div class="profile-section-heading"><div><p class="eyebrow">PAINEL DE ATUAÇÃO</p><h2>Atividade parlamentar em números</h2></div></div>
+          <p class="profile-chart-note">Os gráficos são calculados exclusivamente a partir dos registros oficiais publicados no Radar.</p>
+          <div id="profile-chart-summary" class="profile-chart-grid">
+            <article class="profile-chart-card"><h3>Projetos por situação</h3><div class="profile-chart-empty">Aguardando dados oficiais.</div></article>
+            <article class="profile-chart-card"><h3>Votos registrados</h3><div class="profile-chart-empty">Aguardando dados oficiais.</div></article>
+            <article class="profile-chart-card profile-chart-wide"><h3>Projetos ao longo do tempo</h3><div class="profile-chart-empty">Aguardando dados oficiais.</div></article>
+          </div>
+        </section>
+        <section class="profile-section">
+          <div class="profile-section-heading"><div><p class="eyebrow">ATUAÇÃO LEGISLATIVA</p><h2>Projetos e propostas</h2></div></div>
+          <div id="profile-items" class="profile-list"><p class="profile-empty">Carregando propostas...</p></div>
+        </section>
+        <section class="profile-section">
+          <div class="profile-section-heading"><div><p class="eyebrow">POSICIONAMENTOS REGISTRADOS</p><h2>Votações</h2></div></div>
+          <div id="profile-vote-summary" class="profile-stats"></div>
+          <div id="profile-votes" class="profile-list"></div>
+        </section>
+        <section class="profile-section">
+          <div class="profile-section-heading"><div><p class="eyebrow">PARTICIPAÇÃO</p><h2>Comissões</h2></div></div>
+          <div id="profile-commissions" class="profile-list"></div>
+        </section>
+        <section class="profile-sources"><h2>Fontes e referências</h2><div id="profile-sources"></div></section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>RADAR PASSO FUNDO</span><span>Informação pública, clara e acessível.</span></div></footer>
+  <script type="module" src="vereador.js"></script>
+</body>
+</html>

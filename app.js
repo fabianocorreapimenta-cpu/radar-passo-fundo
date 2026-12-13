@@ -30,6 +30,61 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
+
+async function loadHomeDashboard() {
+  const root = document.querySelector('#home-metrics');
+  if (!root) return;
+  const setMetric = (name, value) => {
+    const target = root.querySelector('[data-metric="' + name + '"]');
+    if (target) target.textContent = value;
+  };
+  try {
+    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+    const [members, proposals, votes, latestBudget] = await Promise.all([
+      supabase.from('council_members').select('id', { count: 'exact', head: true }).eq('is_published', true),
+      supabase.from('legislative_items').select('id', { count: 'exact', head: true }).eq('is_published', true),
+      supabase.from('votes').select('id', { count: 'exact', head: true }).eq('is_published', true),
+      supabase.from('budget_summary_entries').select('exercise_year, through_month, period_type, organ_label, paid, official_url, portal_updated_at').eq('is_published', true).order('exercise_year', { ascending: false }).order('through_month', { ascending: false }).limit(100)
+    ]);
+    if (members.error) throw members.error;
+    if (proposals.error) throw proposals.error;
+    if (votes.error) throw votes.error;
+    if (latestBudget.error) throw latestBudget.error;
+
+    setMetric('members', Number(members.count || 0).toLocaleString('pt-BR'));
+    setMetric('proposals', Number(proposals.count || 0).toLocaleString('pt-BR'));
+    setMetric('votes', Number(votes.count || 0).toLocaleString('pt-BR'));
+
+    const budgetRows = latestBudget.data || [];
+    if (budgetRows.length) {
+      const newest = budgetRows[0];
+      const snapshot = budgetRows.filter(row =>
+        row.exercise_year === newest.exercise_year &&
+        row.through_month === newest.through_month &&
+        row.period_type === newest.period_type
+      );
+      const paid = snapshot.reduce((sum, row) => sum + Number(row.paid || 0), 0);
+      setMetric('paid', new Intl.NumberFormat('pt-BR', {
+        style: 'currency', currency: 'BRL', maximumFractionDigits: 0,
+        notation: paid >= 1000000000 ? 'compact' : 'standard'
+      }).format(paid));
+      const monthNames = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+      const period = root.querySelector('[data-metric="paid-period"]');
+      if (period) period.textContent = 'Acumulado até ' + monthNames[newest.through_month - 1] + '/' + newest.exercise_year;
+    } else {
+      setMetric('paid', 'Sem dados');
+      const period = root.querySelector('[data-metric="paid-period"]');
+      if (period) period.textContent = 'Nenhum período publicado';
+    }
+  } catch (error) {
+    console.error('Erro ao carregar indicadores iniciais:', error);
+    const note = document.querySelector('#home-data-note');
+    if (note) note.textContent = 'Não foi possível atualizar os indicadores agora. Consulte as fontes oficiais para verificar os dados.';
+  }
+}
+loadHomeDashboard();
+
 // Conexão e carregamento das fontes oficiais
 async function loadSources() {
   const container = document.querySelector('#sources-list');
@@ -55,6 +110,39 @@ async function loadSources() {
       .order('name');
 
     if (error) throw error;
+
+    // Recupera a sigla partidária do registro público mais recente de cada vereador.
+    const { data: terms, error: termsError } = await supabase
+      .from('council_member_terms')
+      .select('council_member_id, party, start_date, created_at')
+      .eq('is_published', true)
+      .not('party', 'is', null)
+      .order('start_date', { ascending: false, nullsFirst: false })
+      .order('created_at', { ascending: false });
+
+    if (termsError) throw termsError;
+
+    const partyByMember = new Map();
+    (terms || []).forEach(term => {
+      if (!partyByMember.has(term.council_member_id) && term.party) {
+        partyByMember.set(term.council_member_id, term.party);
+      }
+    });
+
+    const partyLabels = {
+      'Progressistas': 'PP',
+      'União Brasil': 'UNIÃO',
+      'Cidadania': 'CIDADANIA',
+      'Podemos': 'PODE',
+      'NOVO': 'NOVO',
+      'PSD': 'PSD',
+      'PSDB': 'PSDB',
+      'PL': 'PL',
+      'PT': 'PT',
+      'MDB': 'MDB',
+      'PSB': 'PSB',
+      'PDT': 'PDT'
+    };
 
     container.replaceChildren();
 
@@ -142,6 +230,39 @@ async function loadBudgetSummary() {
       .order('organ_label');
 
     if (error) throw error;
+
+    // Busca a filiação partidária mais recente publicada para cada vereador.
+    const { data: terms, error: termsError } = await supabase
+      .from('council_member_terms')
+      .select('council_member_id, party, start_date, created_at')
+      .eq('is_published', true)
+      .not('party', 'is', null)
+      .order('start_date', { ascending: false, nullsFirst: false })
+      .order('created_at', { ascending: false });
+
+    if (termsError) throw termsError;
+
+    const partyByMember = new Map();
+    (terms || []).forEach(term => {
+      if (!partyByMember.has(term.council_member_id) && term.party) {
+        partyByMember.set(term.council_member_id, term.party);
+      }
+    });
+
+    const partyLabels = {
+      'Progressistas': 'PP',
+      'União Brasil': 'UNIÃO',
+      'Cidadania': 'CIDADANIA',
+      'Podemos': 'PODE',
+      'NOVO': 'NOVO',
+      'PSD': 'PSD',
+      'PSDB': 'PSDB',
+      'PL': 'PL',
+      'PT': 'PT',
+      'MDB': 'MDB',
+      'PSB': 'PSB',
+      'PDT': 'PDT'
+    };
 
     container.replaceChildren();
 
@@ -514,7 +635,7 @@ async function loadBudgetSummary() {
 
 loadBudgetSummary();
 
-// VEREADORES: carregamento dos perfis públicos
+// VEREADORES: cartões compactos e acessíveis
 async function loadCouncilMembers() {
   const container = document.querySelector('#council-members-list');
   if (!container) return;
@@ -522,19 +643,49 @@ async function loadCouncilMembers() {
   container.textContent = 'Carregando vereadores...';
 
   try {
-    const { createClient } = await import(
-      'https://esm.sh/@supabase/supabase-js@2'
-    );
-
+    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
     const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const { data, error } = await supabase
       .from('council_members')
-      .select('id, full_name, biography, photo_url')
+      .select('id, full_name, biography, photo_url, status, representation_type')
       .eq('is_published', true)
       .order('full_name');
 
     if (error) throw error;
+
+    // Carrega o partido mais recente publicado para cada vereador.
+    const { data: terms, error: termsError } = await supabase
+      .from('council_member_terms')
+      .select('council_member_id, party, start_date, created_at')
+      .eq('is_published', true)
+      .not('party', 'is', null)
+      .order('start_date', { ascending: false, nullsFirst: false })
+      .order('created_at', { ascending: false });
+
+    if (termsError) throw termsError;
+
+    const partyByMember = new Map();
+    (terms || []).forEach(term => {
+      if (!partyByMember.has(term.council_member_id) && term.party) {
+        partyByMember.set(term.council_member_id, term.party);
+      }
+    });
+
+    const partyLabels = {
+      'Progressistas': 'PP',
+      'União Brasil': 'UNIÃO',
+      'Cidadania': 'CIDADANIA',
+      'Podemos': 'PODE',
+      'NOVO': 'NOVO',
+      'PSD': 'PSD',
+      'PSDB': 'PSDB',
+      'PL': 'PL',
+      'PT': 'PT',
+      'MDB': 'MDB',
+      'PSB': 'PSB',
+      'PDT': 'PDT'
+    };
 
     container.replaceChildren();
 
@@ -543,30 +694,131 @@ async function loadCouncilMembers() {
       return;
     }
 
-    data.forEach(member => {
+    const toolbar = document.createElement('div');
+    toolbar.className = 'council-toolbar';
+    const search = document.createElement('input');
+    search.type = 'search';
+    search.className = 'council-search';
+    search.placeholder = 'Buscar vereador pelo nome...';
+    search.setAttribute('aria-label', 'Buscar vereador pelo nome');
+    const count = document.createElement('p');
+    count.className = 'council-count';
+    toolbar.append(search, count);
+
+    const grid = document.createElement('div');
+    grid.className = 'council-grid';
+    container.append(toolbar, grid);
+
+    const statusLabels = {
+      em_exercicio: 'Em exercício',
+      licenciado: 'Licenciado',
+      fora_exercicio: 'Fora do exercício'
+    };
+    const representationLabels = { titular: 'Titular', suplente: 'Suplente' };
+
+    const cards = data.map(member => {
       const card = document.createElement('article');
-      card.className = 'source-card';
+      card.className = 'council-card';
 
-      const name = document.createElement('h3');
-      name.textContent = member.full_name;
+      const portrait = document.createElement('div');
+      portrait.className = 'council-portrait';
 
-      const bio = document.createElement('p');
-      bio.textContent = member.biography || 'Biografia não cadastrada.';
-
-      card.append(name, bio);
+      const partyName = partyByMember.get(member.id);
+      const partyLabel = partyName ? (partyLabels[partyName] || partyName.toLocaleUpperCase('pt-BR')) : '';
+      if (partyLabel) {
+        const partyBadge = document.createElement('span');
+        partyBadge.className = 'council-party-badge';
+        partyBadge.textContent = partyLabel;
+        portrait.appendChild(partyBadge);
+      }
 
       if (member.photo_url) {
         const photo = document.createElement('img');
         photo.src = member.photo_url;
-        photo.alt = `Foto de ${member.full_name}`;
-        photo.style.maxWidth = '140px';
-        photo.style.borderRadius = '10px';
-        card.prepend(photo);
+        photo.alt = `Retrato de ${member.full_name}`;
+        photo.loading = 'lazy';
+        photo.decoding = 'async';
+        photo.onerror = () => {
+          photo.remove();
+          portrait.classList.add('no-photo');
+          portrait.textContent = 'Foto indisponível';
+        };
+        portrait.appendChild(photo);
+      } else {
+        portrait.classList.add('no-photo');
+        portrait.textContent = 'Foto não cadastrada';
       }
 
-      container.appendChild(card);
+      const content = document.createElement('div');
+      content.className = 'council-card-content';
+
+      const name = document.createElement('h3');
+      name.textContent = member.full_name;
+
+      const metadata = document.createElement('div');
+      metadata.className = 'council-meta';
+
+      const status = document.createElement('span');
+      status.className = 'council-status';
+      status.textContent = statusLabels[member.status] || 'Situação não informada';
+      status.classList.add(member.status || 'unknown');
+
+      const representation = document.createElement('span');
+      representation.className = 'council-representation';
+      representation.textContent = representationLabels[member.representation_type] || 'Vínculo não confirmado';
+
+      metadata.append(status, representation);
+      content.append(name, metadata);
+
+      if (member.biography && member.biography.trim()) {
+        const details = document.createElement('details');
+        details.className = 'council-details';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Ver informações';
+        const bio = document.createElement('p');
+        bio.textContent = member.biography;
+        details.append(summary, bio);
+        content.appendChild(details);
+      }
+
+      card.append(portrait, content);
+      card.classList.add('council-card-link');
+      card.tabIndex = 0;
+      card.setAttribute('role', 'link');
+      card.setAttribute('aria-label', `Ver perfil de ${member.full_name}`);
+      const openProfile = () => {
+        window.location.href = `vereador.html?id=${encodeURIComponent(member.id)}`;
+      };
+      card.addEventListener('click', event => {
+        if (event.target.closest('details, summary')) return;
+        openProfile();
+      });
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openProfile();
+        }
+      });
+      card.dataset.searchName = member.full_name.toLocaleLowerCase('pt-BR');
+      return card;
     });
 
+    function renderCards() {
+      const term = search.value.trim().toLocaleLowerCase('pt-BR');
+      const visible = cards.filter(card => card.dataset.searchName.includes(term));
+      grid.replaceChildren(...visible);
+      count.textContent = `${visible.length} de ${data.length} vereadores`;
+      if (!visible.length) {
+        const empty = document.createElement('p');
+        empty.className = 'council-empty';
+        empty.textContent = 'Nenhum vereador encontrado.';
+        grid.appendChild(empty);
+      }
+    }
+
+    search.addEventListener('input', renderCards);
+    renderCards();
+    console.log('Radar: vereadores carregados:', data.length);
   } catch (error) {
     console.error('Erro ao carregar vereadores:', error);
     container.textContent = 'Não foi possível carregar os vereadores.';
