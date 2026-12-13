@@ -3,89 +3,144 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Radar Passo Fundo: acompanhe o que os vereadores propõem, como votam e o que acontece nos bairros.">
-  <meta name="theme-color" content="#10243b">
+  <meta name="description" content="Radar Passo Fundo: acompanhe propostas, votações, demandas dos bairros e informações públicas da Câmara Municipal.">
+  <meta name="theme-color" content="#0757a6">
   <title>Radar Passo Fundo | O que acontece na sua cidade</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="topline"><div class="wrap top-inner"><span>PASSO FUNDO • RIO GRANDE DO SUL</span><span>INFORMAÇÃO PÚBLICA, CLARA E ACESSÍVEL</span></div></div>
+  <div class="topline"><div class="wrap top-inner"><span>PASSO FUNDO · RIO GRANDE DO SUL</span><span>PROJETO INDEPENDENTE DE TRANSPARÊNCIA CIDADÃ</span></div></div>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#inicio" aria-label="Radar Passo Fundo - início">
-        <span class="brand-mark"><span></span><span></span><span></span></span>
-        <span class="brand-name">RADAR <b>PASSO FUNDO</b><small>TRANSPARÊNCIA E CIDADANIA</small></span>
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span class="brand-name">RADAR <b>PASSO FUNDO</b><small>INFORMAÇÃO PÚBLICA, CIDADANIA</small></span>
       </a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ <span>Menu</span></button>
       <nav id="main-nav" class="main-nav">
-        <a href="#bairro">Seu bairro</a><a href="#vereadores">Vereadores</a><a href="#legislativo">Propostas e votos</a><a href="#transparencia">Transparência</a>
+        <a href="#bairro">Seu bairro</a><a href="#recorrencias">Problemas recorrentes</a><a href="#legislativo">Propostas</a><a href="#vereadores">Vereadores</a><a href="#transparencia">Transparência</a>
       </nav>
     </div>
   </header>
   <main>
     <section class="hero" id="inicio">
-      <div class="wrap hero-grid">
+      <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="live-dot"></span> O RAIO-X DA POLÍTICA LOCAL</p>
-          <h1>O que fazem<br>por <em>Passo Fundo?</em></h1>
-          <p class="hero-lead">Acompanhe o trabalho dos vereadores, as propostas apresentadas, as votações e os pedidos que chegam dos bairros. Informação pública organizada para todo cidadão.</p>
-          <div class="hero-actions"><a class="btn btn-red" href="#vereadores">Conheça os vereadores <span>→</span></a><a class="text-link" href="#transparencia">Como os dados são obtidos</a></div>
+          <p class="live-label"><span class="live-dot"></span> RADAR CIDADÃO · PASSO FUNDO/RS</p>
+          <div class="radar-wordmark"><span class="signal">((•))</span><span>RADAR<br><b>PASSO FUNDO</b></span></div>
+          <p class="hero-lead"><strong>Raio-X da política de Passo Fundo.</strong> O que os vereadores propõem, como votam e quais demandas chegam dos bairros. Informação pública organizada para você acompanhar.</p>
+          <p class="freshness">Dados apresentados conforme os registros oficiais disponíveis. Indicadores em implantação.</p>
         </div>
-        <aside class="hero-panel">
-          <div class="panel-kicker">RADAR CIDADÃO <span>PASSO FUNDO / RS</span></div>
-          <div class="radar-graphic"><div class="radar-ring ring-one"></div><div class="radar-ring ring-two"></div><div class="radar-ring ring-three"></div><div class="radar-sweep"></div><div class="radar-center">PF</div><i class="point p1"></i><i class="point p2"></i><i class="point p3"></i></div>
-          <p class="panel-caption">Acompanhar. Entender. Participar.</p>
+        <aside class="hero-stats" aria-label="Indicadores gerais">
+          <div class="salary-panel">
+            <p>TRANSPARÊNCIA EM NÚMEROS</p>
+            <strong>Dados oficiais, sem estimativas inventadas</strong>
+            <small>Os indicadores serão exibidos após validação da coleta e dos critérios de cálculo.</small>
+          </div>
+          <div class="metric-grid">
+            <article class="metric"><strong>—</strong><span>propostas registradas</span></article>
+            <article class="metric"><strong>—</strong><span>pedidos nos bairros</span></article>
+            <article class="metric"><strong>—</strong><span>homenagens</span></article>
+            <article class="metric"><strong>—</strong><span>projetos de lei</span></article>
+          </div>
+          <p class="update-note">Painel em implantação · números serão publicados após conferência.</p>
         </aside>
       </div>
     </section>
 
-    <section class="intro-strip"><div class="wrap intro-inner"><span class="intro-icon">◎</span><div><strong>Política municipal sem complicação.</strong><p>Encontre informações por assunto, representante ou região da cidade, sempre com acesso à fonte original.</p></div><a href="#vereadores">Comece por aqui <b>→</b></a></div></section>
-
-    <section class="section wrap" id="bairro">
-      <div class="section-heading"><div><p class="eyebrow red">OLHAR SOBRE A CIDADE</p><h2>O que acontece no seu bairro?</h2></div><p>Pedidos de melhorias, indicações e demandas locais ajudam a entender quais problemas chegam ao Legislativo.</p></div>
-      <div class="feature-grid two">
-        <article class="feature-card feature-search"><span class="card-icon">⌕</span><h3>Consulte as demandas por região</h3><p>O Radar organizará pedidos por bairro e rua quando houver endereço identificado nos registros oficiais.</p><span class="status-note">CONSULTA POR LOCALIDADE EM PREPARAÇÃO</span></article>
-        <article class="feature-card"><span class="card-icon">↻</span><h3>Problemas que se repetem</h3><p>Quando solicitações semelhantes aparecem mais de uma vez, vale olhar o histórico e conferir cada documento.</p><span class="status-note">ANÁLISE DEPENDE DOS REGISTROS PUBLICADOS</span></article>
+    <section class="section wrap neighborhood" id="bairro">
+      <div class="section-heading">
+        <div><p class="eyebrow">OLHAR SOBRE A CIDADE</p><h2>O que pediram pelo seu bairro?</h2></div>
+        <p>Pesquise por bairro ou rua. Sem uma localidade selecionada, a consulta poderá considerar toda a cidade.</p>
       </div>
-      <p class="disclaimer">Um pedido ou indicação não significa que a obra foi executada. O Radar diferencia solicitação, aprovação e atendimento sempre que a fonte permitir.</p>
+      <div class="search-panel">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="neighborhood-search" type="search" placeholder="Digite seu bairro ou sua rua" autocomplete="off"><span class="search-caret">⌄</span></label>
+        <div class="quick-neighborhoods" aria-label="Bairros populares"><span class="quick-chip">Petrópolis</span><span class="quick-chip">Vera Cruz</span><span class="quick-chip">São Cristóvão</span><span class="quick-chip">Centro</span><span class="quick-chip">Boqueirão</span></div>
+        <div class="neighborhood-results" id="neighborhood-results">
+          <div class="results-empty"><strong>Consulta por localidade em preparação</strong><span>Os bairros e as ruas serão exibidos quando os registros oficiais estiverem identificados e relacionados no banco de dados.</span></div>
+        </div>
+      </div>
+      <p class="disclaimer">Uma indicação ou pedido não comprova que o serviço foi executado. O Radar apresentará o documento original sempre que disponível.</p>
     </section>
 
-    <section class="work-band" id="legislativo"><div class="wrap work-grid"><div><p class="eyebrow">O TRABALHO DA CÂMARA</p><h2>Proposta apresentada<br>não é proposta aprovada.</h2><p>Entenda o caminho de cada matéria: quem apresentou, qual é o assunto, em que etapa está e como ocorreu a votação, quando houver registro nominal.</p></div><div class="work-stamp"><span>§</span><small>PROPOSTAS<br>VOTOS • TRAMITAÇÃO</small></div></div></section>
+    <section class="section wrap recurring" id="recorrencias">
+      <div class="section-heading">
+        <div><p class="eyebrow">SÓ AQUI · HISTÓRICO DOS PEDIDOS</p><h2>O problema que não some</h2></div>
+        <p>Quando pedidos semelhantes aparecem repetidamente na mesma rua ou região, vale consultar o histórico e ler cada documento.</p>
+      </div>
+      <div id="recurring-demands" class="recurring-grid">
+        <div class="placeholder-card"><strong>Análise de recorrência em preparação</strong><span>Esta área depende da extração e padronização de endereços nos documentos legislativos.</span></div>
+      </div>
+      <p class="disclaimer">Pedido repetido não prova que a Prefeitura ignorou a solicitação. Pode se referir a outro trecho, período ou serviço. Consulte os registros individuais.</p>
+    </section>
 
-    <section class="section wrap" id="classificacao">
-      <div class="section-heading"><div><p class="eyebrow red">ANÁLISE DAS PROPOSTAS</p><h2>Homenagem ou trabalho?</h2></div><p>Uma leitura organizada das matérias legislativas para ajudar a diferenciar homenagens, ações administrativas e propostas com impacto direto na cidade.</p></div>
-      <div class="feature-grid three">
-        <article class="feature-card"><span class="card-icon">01</span><h3>Leia a proposta</h3><p>Consulte o texto e a autoria da matéria, sem depender apenas de resumos.</p></article>
-        <article class="feature-card"><span class="card-icon">02</span><h3>Acompanhe a tramitação</h3><p>Veja o andamento registrado e diferencie apresentação, parecer e votação.</p></article>
-        <article class="feature-card"><span class="card-icon">03</span><h3>Confira o voto</h3><p>Quando a votação nominal estiver disponível, consulte o posicionamento individual e a ata oficial.</p></article>
+    <section class="section proposals-section" id="legislativo">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">ATIVIDADE LEGISLATIVA</p><h2>As propostas mais recentes da cidade</h2></div>
+          <p>Consulte autoria, assunto, data, situação e documento original. Apresentação, aprovação e execução são etapas diferentes.</p>
+        </div>
+        <div id="legislative-items-list" class="proposal-list">
+          <div class="placeholder-card"><strong>Consulta de proposições em preparação</strong><span>Os documentos serão exibidos após validação da fonte legislativa e da rotina de importação.</span></div>
+        </div>
+        <div class="list-actions"><button class="load-more" id="load-more-items" type="button" disabled>Mais propostas serão disponibilizadas aqui</button></div>
       </div>
     </section>
 
-    <section class="section council-section" id="vereadores"><div class="wrap">
-      <div class="section-heading"><div><p class="eyebrow red">REPRESENTAÇÃO POLÍTICA</p><h2>Quem representa você?</h2></div><p>Conheça os vereadores de Passo Fundo e acompanhe informações públicas sobre seus mandatos e atividades.</p></div>
-      <div id="council-members-list" class="council-grid"><p>Carregando vereadores...</p></div>
-    </div></section>
+    <section class="section wrap classification" id="classificacao">
+      <div class="section-heading">
+        <div><p class="eyebrow">O TRABALHO DA CÂMARA</p><h2>Homenagem ou trabalho?</h2></div>
+        <p>Separar os tipos de matéria ajuda a entender a produção legislativa sem tratar atividades diferentes como se fossem iguais.</p>
+      </div>
+      <div class="category-grid">
+        <article class="category-card category-blue"><span class="category-icon">⌖</span><strong>Pedidos de melhoria</strong><p>Indicações e solicitações relacionadas a serviços e infraestrutura nos bairros.</p><a href="#legislativo">Consultar registros →</a></article>
+        <article class="category-card category-orange"><span class="category-icon">?</span><strong>Perguntas e cobranças</strong><p>Requerimentos de informação, fiscalização e questionamentos a órgãos públicos.</p><a href="#legislativo">Consultar registros →</a></article>
+        <article class="category-card category-pink"><span class="category-icon">☆</span><strong>Homenagens</strong><p>Moções, títulos, congratulações e reconhecimentos públicos.</p><a href="#legislativo">Consultar registros →</a></article>
+        <article class="category-card category-green"><span class="category-icon">§</span><strong>Projetos de lei</strong><p>Propostas que podem criar, alterar ou revogar regras no município.</p><a href="#legislativo">Consultar registros →</a></article>
+      </div>
+      <p class="disclaimer">A classificação será feita a partir do tipo e do conteúdo oficial de cada matéria. Casos duvidosos serão identificados, não classificados à força.</p>
+    </section>
 
-    <section class="section wrap" id="despesas">
-      <div class="section-heading"><div><p class="eyebrow red">TRANSPARÊNCIA FINANCEIRA</p><h2>Orçamento público</h2></div><p>Consulte os dados orçamentários publicados e compare valores previstos e executados.</p></div>
+    <section class="section council-section" id="vereadores">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">UM POR UM</p><h2>Quem representa você?</h2></div>
+          <p>Consulte os perfis dos parlamentares e acompanhe dados de mandato, produção e votações conforme a documentação disponível.</p>
+        </div>
+        <div class="council-tools"><label>Buscar por nome <input id="council-search" type="search" placeholder="Ex.: nome do vereador"></label><label>Partido <select id="council-party"><option value="">Todos os partidos</option></select></label><label>Ordenar por <select id="council-sort"><option value="name">Nome (A–Z)</option></select></label></div>
+        <div id="council-members-list" class="council-grid"><p>Carregando vereadores...</p></div>
+      </div>
+    </section>
+
+    <section class="section wrap budget-section" id="despesas">
+      <div class="section-heading"><div><p class="eyebrow">TRANSPARÊNCIA FINANCEIRA</p><h2>Orçamento público</h2></div><p>Consulte valores previstos e executados, com período, órgão responsável e link para a fonte oficial.</p></div>
       <div id="budget-summary" class="budget-panel"><p>Carregando dados orçamentários...</p></div>
     </section>
 
-    <section class="section wrap sources" id="transparencia">
-      <div class="section-heading"><div><p class="eyebrow red">TRANSPARÊNCIA E MÉTODO</p><h2>De onde vêm os números?</h2></div><p>O Radar é um projeto independente. Cada informação deve permitir que o cidadão chegue ao registro original e confira o contexto.</p></div>
+    <section class="section wrap transparency" id="transparencia">
+      <div class="section-heading"><div><p class="eyebrow">TRANSPARÊNCIA</p><h2>De onde vêm os números?</h2></div><p>O Radar é um projeto independente. Cada informação deve permitir que o cidadão chegue ao registro original e confira o contexto.</p></div>
       <div class="principles-grid">
-        <article><h3>Fonte identificada</h3><p>Prioridade para documentos, sistemas e páginas oficiais da Câmara e da Prefeitura.</p></article>
+        <article><h3>Fonte identificada</h3><p>Prioridade para documentos, sistemas e páginas oficiais da Câmara e da Prefeitura. A data da consulta será informada.</p></article>
         <article><h3>Pedido não é obra feita</h3><p>Uma indicação ou solicitação não comprova que a Prefeitura executou o serviço.</p></article>
-        <article><h3>Voto só com registro</h3><p>Não atribuímos posicionamento individual sem votação nominal ou documento que o comprove.</p></article>
+        <article><h3>Voto só com registro</h3><p>Não atribuiremos posicionamento individual sem votação nominal ou documento que o comprove.</p></article>
+        <article><h3>Critério igual para todos</h3><p>Os mesmos critérios de classificação e contagem serão aplicados a todos os mandatos.</p></article>
+        <article><h3>Dados ausentes ficam ausentes</h3><p>Não estimamos presença, salário, votos ou produção quando a fonte não oferece informação suficiente.</p></article>
+        <article><h3>Encontrou um erro?</h3><p>Consulte a ficha oficial e compare os registros. Correções serão documentadas e refletidas após verificação.</p></article>
       </div>
       <div id="sources-list" class="sources-list"><p>Carregando fontes oficiais...</p></div>
-      <p class="disclaimer">Os dados são apresentados conforme os registros disponíveis nas fontes consultadas. O Radar não substitui os portais oficiais nem presume informações ausentes.</p>
+      <p class="disclaimer">Projeto independente, sem vínculo institucional com a Câmara Municipal, a Prefeitura ou partidos políticos. O Radar não substitui os portais oficiais.</p>
     </section>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand brand-footer" href="#inicio"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">RADAR <b>PASSO FUNDO</b><small>TRANSPARÊNCIA E CIDADANIA</small></span></a><p>Informação pública para fortalecer a cidadania.</p><span>© <span id="year"></span> Radar Passo Fundo</span></div></footer>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand brand-footer" href="#inicio"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">RADAR <b>PASSO FUNDO</b><small>INFORMAÇÃO PÚBLICA, CIDADANIA</small></span></a>
+      <p>Informação pública para fortalecer a cidadania.</p>
+      <div class="footer-source"><span>Fontes: sistemas e documentos públicos oficiais</span><span>Coleta e atualização: informadas conforme disponibilidade</span><span>© <span id="year"></span> Radar Passo Fundo</span></div>
+    </div>
+  </footer>
   <script src="app.js"></script>
 </body>
 </html>
