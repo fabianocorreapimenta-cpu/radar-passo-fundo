@@ -530,7 +530,7 @@ async function loadCouncilMembers() {
 
     const { data, error } = await supabase
       .from('council_members')
-      .select('id, full_name, biography, photo_url')
+      .select('id, full_name, biography, photo_url, status, representation_type')
       .eq('is_published', true)
       .order('full_name');
 
@@ -550,10 +550,19 @@ async function loadCouncilMembers() {
       const name = document.createElement('h3');
       name.textContent = member.full_name;
 
+      const parliamentaryStatus = document.createElement('p');
+      const statusLabels = { em_exercicio: 'Em exercício', licenciado: 'Licenciado', fora_exercicio: 'Fora do exercício' };
+      const representationLabels = { titular: 'Titular', suplente: 'Suplente' };
+      const statusText = statusLabels[member.status];
+      const representationText = representationLabels[member.representation_type];
+      if (statusText || representationText) parliamentaryStatus.textContent = [statusText, representationText].filter(Boolean).join(' · ');
+
       const bio = document.createElement('p');
       bio.textContent = member.biography || 'Biografia não cadastrada.';
 
-      card.append(name, bio);
+      card.append(name);
+      if (parliamentaryStatus.textContent) card.append(parliamentaryStatus);
+      card.append(bio);
 
       if (member.photo_url) {
         const photo = document.createElement('img');
