@@ -584,12 +584,12 @@ async function loadNeighborhoodSearch() {
 
   if (!input || !quickContainer || !results) return;
 
-  const { createClient } = await import(
-    'https://esm.sh/@supabase/supabase-js@2'
-  );
-  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
   try {
+    const { createClient } = await import(
+      'https://esm.sh/@supabase/supabase-js@2'
+    );
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
     results.textContent = 'Carregando bairros oficiais...';
 
     const { data: neighborhoods, error } = await supabase
@@ -622,7 +622,10 @@ async function loadNeighborhoodSearch() {
       button.textContent = neighborhood.name;
       button.addEventListener('click', () => {
         input.value = neighborhood.name;
-        showNeighborhoodDemands(neighborhood);
+        showNeighborhoodDemands(neighborhood).catch(error => {
+          console.error('Erro ao consultar demandas:', error);
+          emptyPanel('Não foi possível consultar as demandas.', 'Tente novamente mais tarde.');
+        });
       });
       quickContainer.appendChild(button);
     });
