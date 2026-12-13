@@ -14,3 +14,81 @@
 @media(max-width:900px){.council-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.main-nav{gap:16px}.work-stamp{margin-right:20px}}
 @media(max-width:700px){.top-inner span:last-child{display:none}.header-inner{height:72px}.brand{font-size:17px}.menu-toggle{display:block}.main-nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:18px 24px;flex-direction:column;gap:20px}.main-nav.open{display:flex}.hero-grid{grid-template-columns:1fr;gap:32px;padding:52px 0}.hero-panel{height:290px}.radar-graphic{width:210px;height:210px}.hero h1{font-size:46px}.hero-actions{align-items:flex-start;flex-direction:column;gap:17px}.intro-inner{padding:18px 0;align-items:flex-start}.intro-inner>a{display:none}.section{padding-top:58px;padding-bottom:58px}.section-heading{display:block}.section-heading>p{margin-top:14px}.feature-grid.two,.feature-grid.three,.principles-grid,.sources-list{grid-template-columns:1fr}.feature-card{min-height:0}.work-grid{min-height:0}.work-stamp{display:none}.council-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.council-grid .source-card img{height:190px}.footer-inner{padding:24px 0;align-items:flex-start;flex-direction:column}.footer p{margin:0}}
 @media(max-width:390px){.council-grid{grid-template-columns:1fr}.council-grid .source-card img{height:260px}}
+
+
+/* IDENTIDADE VISUAL MUNICIPAL - BANDEIRA DE PASSO FUNDO */
+:root {
+  --navy: #0757a6;
+  --navy2: #0066cc;
+  --red: #16833b;
+  --ink: #172b3c;
+  --muted: #657386;
+  --paper: #f5f8f5;
+  --line: #dfe8e1;
+  --white: #fff;
+  --flag-blue: #0066cc;
+  --flag-green: #008000;
+  --flag-gold: #ffd700;
+}
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(247, 250, 247, .94), rgba(247, 250, 247, .94)),
+    url("https://upload.wikimedia.org/wikipedia/commons/6/63/Bandeira-passofundo.png");
+  background-position: center, center 150px;
+  background-size: cover, min(760px, 72vw) auto;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.topline, .footer { background: #06458a; }
+.site-header { border-bottom: 3px solid var(--flag-green); }
+.brand { color: var(--flag-blue); }
+.brand-name b { color: var(--flag-green); }
+.brand-name small { color: #647b70; }
+.brand-mark { border-color: var(--flag-green); }
+.brand-mark span { background: var(--flag-blue); }
+.brand-mark span:nth-child(3) { background: var(--flag-green); }
+.main-nav a:hover { color: var(--flag-green); }
+.hero {
+  background: linear-gradient(112deg, #06458a 0%, #0066cc 62%, #087cba 100%);
+  position: relative;
+  isolation: isolate;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: max(3vw, calc((100vw - 1160px) / 2));
+  width: min(42vw, 490px);
+  aspect-ratio: 352 / 216;
+  transform: translateY(-50%);
+  background: url("https://upload.wikimedia.org/wikipedia/commons/6/63/Bandeira-passofundo.png") center / contain no-repeat;
+  opacity: .16;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.hero h1 em { color: #ffe16b; }
+.live-dot { background: #ffd700; box-shadow: 0 0 0 4px #ffffff22; }
+.btn-red { background: #16833b; }
+.btn-red:hover { background: #0f6e30; }
+.intro-icon, .card-icon { background: #e9f4ec; color: var(--flag-green); }
+.intro-inner>a, .sources-list .source-card a { color: var(--flag-green); }
+.eyebrow.red, .work-band .eyebrow { color: var(--flag-green); }
+.section h2, .feature-card h3, .principles-grid h3,
+.council-grid .source-card h3, .sources-list .source-card h3 { color: #0757a6; }
+.feature-card:hover { border-color: #8ab99a; }
+.work-band { background: #eaf3ec; border-color: #d5e6d8; }
+.work-stamp span { color: var(--flag-green); }
+.council-section { background: rgba(255,255,255,.94); }
+.budget-panel, .feature-card, .principles-grid article,
+.sources-list .source-card { background: rgba(255,255,255,.96); }
+.budget-panel a { color: var(--flag-green); }
+.brand-footer { color: #fff; }
+.brand-footer .brand-mark { border-color: #fff; }
+.brand-footer .brand-mark span { background: #fff; }
+.brand-footer .brand-mark span:nth-child(3) { background: #ffd700; }
+@media (max-width: 700px) {
+  body { background-size: cover, min(92vw, 520px) auto; background-position: center, center 190px; }
+  .hero::after { width: 78vw; right: -22vw; opacity: .12; }
+}
