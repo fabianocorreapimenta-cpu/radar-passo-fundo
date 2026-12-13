@@ -180,3 +180,14 @@
  .home-metric { padding:14px; }
  .home-metric strong { font-size:22px; }
 }
+
+/* Ajuste da abertura para priorizar informação, inspirado no fluxo do Radar de referência */
+.hero-grid { min-height:390px; padding-top:38px; padding-bottom:38px; gap:44px; }
+.hero h1 { font-size:clamp(40px,5vw,58px); }
+.hero-panel { height:292px; }
+.radar-graphic { width:210px; height:210px; }
+@media(max-width:760px) {
+ .hero-grid { min-height:0; padding-top:48px; padding-bottom:42px; }
+ .hero-panel { height:260px; }
+ .radar-graphic { width:190px; height:190px; }
+}
