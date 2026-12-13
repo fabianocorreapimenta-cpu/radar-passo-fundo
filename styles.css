@@ -127,3 +127,22 @@ button,input,select{font:inherit}
  .radar-wordmark{font-size:45px}.metric-grid{gap:7px}.metric{min-height:82px}.metric strong{font-size:27px}
  .category-grid{grid-template-columns:1fr}.council-grid{grid-template-columns:1fr}.council-grid .source-card img{height:250px}
 }
+
+/* BUSCA DE BAIRROS E DEMANDAS */
+.quick-neighborhoods{align-items:center}
+.quick-caption{width:100%;color:#647386;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.quick-chip{font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.quick-chip:hover{border-color:var(--blue);background:var(--soft-blue);color:var(--blue)}
+.neighborhood-match-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.neighborhood-match{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:14px 16px;text-align:left;border:1px solid var(--line);border-radius:11px;background:#fff;cursor:pointer}
+.neighborhood-match:hover{border-color:var(--blue);background:#f7faff}
+.neighborhood-match strong{color:var(--blue);font:800 13px Manrope,sans-serif}
+.neighborhood-match span{color:var(--muted);font-size:10px;line-height:1.45}
+.results-heading{margin:0 0 10px;color:var(--ink);font:800 17px Manrope,sans-serif}
+.results-count{margin:0 0 12px;color:var(--muted);font-size:11px}
+.demand-result{margin-top:10px;padding:17px 18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.demand-result h3{margin:0 0 7px;color:var(--ink);font:800 14px Manrope,sans-serif}
+.demand-result p{margin:7px 0;color:var(--muted);font-size:12px;line-height:1.6}
+.demand-result .demand-meta{color:var(--blue);font-size:10px;font-weight:800}
+.demand-result a{display:inline-block;margin-top:6px;color:var(--blue);font-size:11px;font-weight:800}
+@media(max-width:700px){.neighborhood-match-list{grid-template-columns:1fr}.quick-chip{font-size:10px}}
