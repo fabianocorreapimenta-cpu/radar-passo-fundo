@@ -30,6 +30,106 @@ function showEmpty(id, message) {
   if (el) el.textContent = message;
 }
 
+function renderBarChart(container, title, entries) {
+  const values = entries.filter(entry => entry.value > 0);
+  container.replaceChildren();
+  if (!values.length) {
+    addText(container, 'p', 'profile-chart-empty', 'Ainda não há registros publicados suficientes para este gráfico.');
+    return;
+  }
+  const max = Math.max(...values.map(entry => entry.value));
+  values.forEach(entry => {
+    const row = document.createElement('div'); row.className = 'profile-bar-row';
+    const label = addText(row, 'span', 'profile-bar-label', entry.label);
+    const track = document.createElement('div'); track.className = 'profile-bar-track';
+    const fill = document.createElement('span'); fill.className = 'profile-bar-fill'; fill.style.width = Math.max(4, entry.value / max * 100) + '%';
+    track.appendChild(fill);
+    addText(row, 'strong', 'profile-bar-value', String(entry.value));
+    row.append(label, track);
+    container.appendChild(row);
+  });
+}
+function renderMonthlyChart(container, items) {
+  container.replaceChildren();
+  const dated = items.filter(item => item.filed_at);
+  if (!dated.length) {
+    addText(container, 'p', 'profile-chart-empty', 'Ainda não há datas de apresentação publicadas para montar a evolução mensal.');
+    return;
+  }
+  const counts = new Map();
+  dated.forEach(item => {
+    const date = new Date(item.filed_at + (item.filed_at.length === 10 ? 'T12:00:00' : ''));
+    if (Number.isNaN(date.getTime())) return;
+    const key = date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0');
+    counts.set(key, (counts.get(key) || 0) + 1);
+  });
+  const months = [...counts.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(-12);
+  if (!months.length) {
+    addText(container, 'p', 'profile-chart-empty', 'Não há datas válidas nos registros publicados.');
+    return;
+  }
+  const max = Math.max(...months.map(([, value]) => value));
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', '0 0 640 190');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Projetos apresentados por mês, com base nos registros publicados');
+  const baseline = document.createElementNS(svgNS, 'line');
+  baseline.setAttribute('x1','32'); baseline.setAttribute('x2','620'); baseline.setAttribute('y1','145'); baseline.setAttribute('y2','145'); baseline.setAttribute('class','profile-chart-axis'); svg.appendChild(baseline);
+  const slot = 588 / months.length;
+  months.forEach(([key, value], index) => {
+    const height = Math.max(4, value / max * 105);
+    const rect = document.createElementNS(svgNS, 'rect');
+    rect.setAttribute('x', String(36 + index * slot + slot * .2));
+    rect.setAttribute('y', String(145 - height));
+    rect.setAttribute('width', String(Math.max(8, slot * .58)));
+    rect.setAttribute('height', String(height));
+    rect.setAttribute('rx','4'); rect.setAttribute('class','profile-chart-column');
+    rect.appendChild(document.createElementNS(svgNS,'title')).textContent = value + ' projeto(s)';
+    svg.appendChild(rect);
+    const label = document.createElementNS(svgNS, 'text');
+    label.setAttribute('x', String(36 + index * slot + slot * .5));
+    label.setAttribute('y','166'); label.setAttribute('text-anchor','middle'); label.setAttribute('class','profile-chart-month');
+    label.textContent = key.slice(5) + '/' + key.slice(2,4); svg.appendChild(label);
+  });
+  container.appendChild(svg);
+}
+function renderActivityCharts(items, votes) {
+  const root = document.querySelector('#profile-chart-summary');
+  root.replaceChildren();
+  const projectCard = document.createElement('article'); projectCard.className = 'profile-chart-card';
+  addText(projectCard, 'h3', '', 'Projetos por situação');
+  const projectChart = document.createElement('div'); projectChart.className = 'profile-chart-bars';
+  if (items.length) {
+    const statuses = new Map();
+    items.forEach(item => {
+      const label = item.status || 'Situação não informada';
+      statuses.set(label, (statuses.get(label) || 0) + 1);
+    });
+    renderBarChart(projectChart, '', [...statuses].map(([label,value])=>({label,value})));
+  } else addText(projectChart, 'p', 'profile-chart-empty', 'Nenhum projeto publicado para este vereador.');
+  projectCard.appendChild(projectChart); root.appendChild(projectCard);
+
+  const voteCard = document.createElement('article'); voteCard.className = 'profile-chart-card';
+  addText(voteCard, 'h3', '', 'Votos registrados');
+  const voteChart = document.createElement('div'); voteChart.className = 'profile-chart-bars';
+  if (votes.length) {
+    const counts = new Map();
+    votes.forEach(vote => {
+      const label = vote.vote || 'Não informado';
+      counts.set(label, (counts.get(label) || 0) + 1);
+    });
+    renderBarChart(voteChart, '', [...counts].map(([label,value])=>({label,value})));
+  } else addText(voteChart, 'p', 'profile-chart-empty', 'Nenhum voto individual publicado para este vereador.');
+  voteCard.appendChild(voteChart); root.appendChild(voteCard);
+
+  const monthlyCard = document.createElement('article'); monthlyCard.className = 'profile-chart-card profile-chart-wide';
+  addText(monthlyCard, 'h3', '', 'Projetos ao longo do tempo');
+  const monthlyChart = document.createElement('div'); monthlyChart.className = 'profile-monthly-chart';
+  renderMonthlyChart(monthlyChart, items);
+  monthlyCard.appendChild(monthlyChart); root.appendChild(monthlyCard);
+}
+
 async function initProfile() {
   if (!memberId) {
     state.textContent = 'Selecione um vereador na página inicial para consultar seu perfil.';
@@ -114,6 +214,8 @@ async function initProfile() {
       .eq('is_published', true)
       .order('voted_at', { ascending: false, nullsFirst: false });
     if (votesError) throw votesError;
+    renderActivityCharts(items || [], votes || []);
+
     const voteBox = document.querySelector('#profile-votes');
     const summaryBox = document.querySelector('#profile-vote-summary');
     voteBox.replaceChildren(); summaryBox.replaceChildren();
