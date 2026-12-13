@@ -634,8 +634,8 @@ deleteButton.style.marginTop = '12px';
 
 deleteButton.addEventListener('click', async () => {
   const confirmed = confirm(
-    'Deseja realmente excluir o vereador "' +
-    member.full_name + '"? Esta ação não poderá ser desfeita.'
+    'Deseja realmente excluir "' +
+    member.full_name + '"?'
   );
 
   if (!confirmed) return;
@@ -643,23 +643,37 @@ deleteButton.addEventListener('click', async () => {
   deleteButton.disabled = true;
   deleteButton.textContent = 'Excluindo...';
 
-  const { error } = await db
-    .from('council_members')
-    .delete()
-    .eq('id', member.id);
+  try {
+    const { data, error } = await db
+      .from('council_members')
+      .delete()
+      .eq('id', member.id)
+      .select('id');
 
-  if (error) {
+    if (error) {
+      throw error;
+    }
+
+    if (!data || data.length === 0) {
+      councilMessage.textContent =
+        'O banco não confirmou a exclusão. Verifique as permissões RLS.';
+      deleteButton.disabled = false;
+      deleteButton.textContent = 'Excluir vereador';
+      return;
+    }
+
     councilMessage.textContent =
-      'Erro ao excluir vereador: ' + error.message;
+      'Vereador excluído com sucesso!';
+
+    await loadCouncilMembers();
+
+  } catch (error) {
+    councilMessage.textContent =
+      'Erro ao excluir: ' + error.message;
+
     deleteButton.disabled = false;
     deleteButton.textContent = 'Excluir vereador';
-    return;
   }
-
-  councilMessage.textContent =
-    'Vereador excluído com sucesso!';
-
-  await loadCouncilMembers();
 });
 
 card.append(name, status, bio, edit, deleteButton);
