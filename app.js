@@ -514,7 +514,7 @@ async function loadBudgetSummary() {
 
 loadBudgetSummary();
 
-// VEREADORES: carregamento dos perfis públicos
+// VEREADORES: cartões compactos e acessíveis
 async function loadCouncilMembers() {
   const container = document.querySelector('#council-members-list');
   if (!container) return;
@@ -522,10 +522,7 @@ async function loadCouncilMembers() {
   container.textContent = 'Carregando vereadores...';
 
   try {
-    const { createClient } = await import(
-      'https://esm.sh/@supabase/supabase-js@2'
-    );
-
+    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
     const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const { data, error } = await supabase
@@ -543,39 +540,105 @@ async function loadCouncilMembers() {
       return;
     }
 
-    data.forEach(member => {
+    const toolbar = document.createElement('div');
+    toolbar.className = 'council-toolbar';
+    const search = document.createElement('input');
+    search.type = 'search';
+    search.className = 'council-search';
+    search.placeholder = 'Buscar vereador pelo nome...';
+    search.setAttribute('aria-label', 'Buscar vereador pelo nome');
+    const count = document.createElement('p');
+    count.className = 'council-count';
+    toolbar.append(search, count);
+
+    const grid = document.createElement('div');
+    grid.className = 'council-grid';
+    container.append(toolbar, grid);
+
+    const statusLabels = {
+      em_exercicio: 'Em exercício',
+      licenciado: 'Licenciado',
+      fora_exercicio: 'Fora do exercício'
+    };
+    const representationLabels = { titular: 'Titular', suplente: 'Suplente' };
+
+    const cards = data.map(member => {
       const card = document.createElement('article');
-      card.className = 'source-card';
+      card.className = 'council-card';
 
-      const name = document.createElement('h3');
-      name.textContent = member.full_name;
-
-      const parliamentaryStatus = document.createElement('p');
-      const statusLabels = { em_exercicio: 'Em exercício', licenciado: 'Licenciado', fora_exercicio: 'Fora do exercício' };
-      const representationLabels = { titular: 'Titular', suplente: 'Suplente' };
-      const statusText = statusLabels[member.status];
-      const representationText = representationLabels[member.representation_type];
-      if (statusText || representationText) parliamentaryStatus.textContent = [statusText, representationText].filter(Boolean).join(' · ');
-
-      const bio = document.createElement('p');
-      bio.textContent = member.biography || 'Biografia não cadastrada.';
-
-      card.append(name);
-      if (parliamentaryStatus.textContent) card.append(parliamentaryStatus);
-      card.append(bio);
+      const portrait = document.createElement('div');
+      portrait.className = 'council-portrait';
 
       if (member.photo_url) {
         const photo = document.createElement('img');
         photo.src = member.photo_url;
-        photo.alt = `Foto de ${member.full_name}`;
-        photo.style.maxWidth = '140px';
-        photo.style.borderRadius = '10px';
-        card.prepend(photo);
+        photo.alt = `Retrato de ${member.full_name}`;
+        photo.loading = 'lazy';
+        photo.decoding = 'async';
+        photo.onerror = () => {
+          photo.remove();
+          portrait.classList.add('no-photo');
+          portrait.textContent = 'Foto indisponível';
+        };
+        portrait.appendChild(photo);
+      } else {
+        portrait.classList.add('no-photo');
+        portrait.textContent = 'Foto não cadastrada';
       }
 
-      container.appendChild(card);
+      const content = document.createElement('div');
+      content.className = 'council-card-content';
+
+      const name = document.createElement('h3');
+      name.textContent = member.full_name;
+
+      const metadata = document.createElement('div');
+      metadata.className = 'council-meta';
+
+      const status = document.createElement('span');
+      status.className = 'council-status';
+      status.textContent = statusLabels[member.status] || 'Situação não informada';
+      status.classList.add(member.status || 'unknown');
+
+      const representation = document.createElement('span');
+      representation.className = 'council-representation';
+      representation.textContent = representationLabels[member.representation_type] || 'Vínculo não confirmado';
+
+      metadata.append(status, representation);
+      content.append(name, metadata);
+
+      if (member.biography && member.biography.trim()) {
+        const details = document.createElement('details');
+        details.className = 'council-details';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Ver informações';
+        const bio = document.createElement('p');
+        bio.textContent = member.biography;
+        details.append(summary, bio);
+        content.appendChild(details);
+      }
+
+      card.append(portrait, content);
+      card.dataset.searchName = member.full_name.toLocaleLowerCase('pt-BR');
+      return card;
     });
 
+    function renderCards() {
+      const term = search.value.trim().toLocaleLowerCase('pt-BR');
+      const visible = cards.filter(card => card.dataset.searchName.includes(term));
+      grid.replaceChildren(...visible);
+      count.textContent = `${visible.length} de ${data.length} vereadores`;
+      if (!visible.length) {
+        const empty = document.createElement('p');
+        empty.className = 'council-empty';
+        empty.textContent = 'Nenhum vereador encontrado.';
+        grid.appendChild(empty);
+      }
+    }
+
+    search.addEventListener('input', renderCards);
+    renderCards();
+    console.log('Radar: vereadores carregados:', data.length);
   } catch (error) {
     console.error('Erro ao carregar vereadores:', error);
     container.textContent = 'Não foi possível carregar os vereadores.';
