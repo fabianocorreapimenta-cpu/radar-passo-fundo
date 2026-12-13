@@ -727,6 +727,23 @@ async function loadCouncilMembers() {
       }
 
       card.append(portrait, content);
+      card.classList.add('council-card-link');
+      card.tabIndex = 0;
+      card.setAttribute('role', 'link');
+      card.setAttribute('aria-label', `Ver perfil de ${member.full_name}`);
+      const openProfile = () => {
+        window.location.href = `vereador.html?id=${encodeURIComponent(member.id)}`;
+      };
+      card.addEventListener('click', event => {
+        if (event.target.closest('details, summary')) return;
+        openProfile();
+      });
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openProfile();
+        }
+      });
       card.dataset.searchName = member.full_name.toLocaleLowerCase('pt-BR');
       return card;
     });
