@@ -453,10 +453,21 @@ async function loadSources() {
 
       if (!confirmed) return;
 
-      const { error } = await db
-        .from('sources')
-        .delete()
-        .eq('id', source.id);
+      const { data, error } = await db
+  .from('council_members')
+  .delete()
+  .eq('id', member.id)
+  .select('id');
+
+if (error || !data || data.length === 0) {
+  councilMessage.textContent = error
+    ? 'Erro ao excluir: ' + error.message
+    : 'Exclusão não realizada. Verifique as permissões no Supabase.';
+
+  deleteButton.disabled = false;
+  deleteButton.textContent = 'Excluir vereador';
+  return;
+}
 
       if (error) {
         sourceMessage.textContent =
