@@ -40,6 +40,23 @@ jobs:
       - name: Instalar leitor das páginas oficiais
         run: python -m pip install --upgrade requests beautifulsoup4
 
+      - name: Diagnosticar acesso ao espelho de leitura
+        run: |
+          python - <<'PY'
+          import requests
+          urls = [
+              "https://r.jina.ai/http://camarapf.rs.gov.br/vereador",
+              "https://r.jina.ai/https://www.camarapf.rs.gov.br/vereador",
+          ]
+          for url in urls:
+              try:
+                  r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+                  print(f"URL={url} STATUS={r.status_code} FINAL={r.url} BYTES={len(r.text)}")
+                  print(r.text[:250].replace("\\n", " "))
+              except Exception as exc:
+                  print(f"URL={url} ERROR={exc}")
+          PY
+
       - name: Coletar e validar antes de tocar nos arquivos
         run: python scripts/atualizar_camara.py
 
