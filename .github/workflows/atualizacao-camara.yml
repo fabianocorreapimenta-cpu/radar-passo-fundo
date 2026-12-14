@@ -201,6 +201,25 @@ jobs:
               print("SNIPPET",js[max(0,m.start()-450):min(len(js),m.end()+900)])
           PY
 
+      - name: Conferir endpoints públicos de bootstrap e autenticação
+        run: |
+          python - <<'PY'
+          import re, requests
+          base="https://cmpf.cittatec.com.br/citta/"
+          h={"User-Agent":"Mozilla/5.0","Accept":"application/json,text/html,*/*"}
+          for name in ["scripts-HKKJTRR5.js","main-7TCWTISN.js"]:
+            url=base+name
+            r=requests.get(url,headers=h,timeout=25)
+            print("FILE",name,"STATUS",r.status_code,"SIZE",len(r.content))
+            if r.status_code!=200: continue
+            text=r.text
+            for pattern in [r"registerTenant",r"getClientId",r"URL_TOKEN",r"oauth/token/anonimo",r"api/conecta/[^\"'` ]{0,100}",r"recaptcha"]:
+              matches=list(re.finditer(pattern,text,re.I))
+              print("MATCH_COUNT",name,pattern,len(matches))
+              for m in matches[:10]:
+                print("CODE",text[max(0,m.start()-650):min(len(text),m.end()+1000)])
+          PY
+
       - name: Coletar e validar antes de tocar nos arquivos
         run: python scripts/atualizar_camara.py
 
