@@ -6,8 +6,8 @@
   if (!catalog || !input || !results || !repeated) return;
 
   const normalize = value => (value || "")
-    .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
-    .toLocaleLowerCase("pt-BR").replace(/[^a-z0-9]+/g, " ").trim().replace(/\\s+/g, " ");
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("pt-BR").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 
   function node(tag, className, value) {
     const element = document.createElement(tag);
