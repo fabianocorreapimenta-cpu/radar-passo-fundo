@@ -183,6 +183,24 @@ jobs:
               print("BUNDLE_ERROR",url,str(e))
           PY
 
+      - name: Inspecionar bootstrap público do tenant e token anônimo
+        run: |
+          python - <<'PY'
+          import re, requests
+          base="https://cmpf.cittatec.com.br"
+          h={"User-Agent":"Mozilla/5.0","Accept":"application/json,text/html,*/*"}
+          r=requests.get(base+"/citta/main-7TCWTISN.js",headers=h,timeout=25)
+          r.raise_for_status()
+          js=r.text
+          print("MAIN_BUNDLE_BYTES",len(r.content))
+          patterns=[r"registerTenant",r"carregaTokenAnonimo",r"carregaToken\(",r"tenant.{0,20}(register|public|resolve)",r"tenantId",r"idTenant",r"X-Tenant",r"/tenant",r"oauth/token"]
+          for pat in patterns:
+            matches=list(re.finditer(pat,js,re.I))
+            print("PATTERN",pat,"COUNT",len(matches))
+            for m in matches[:12]:
+              print("SNIPPET",js[max(0,m.start()-450):min(len(js),m.end()+900)])
+          PY
+
       - name: Coletar e validar antes de tocar nos arquivos
         run: python scripts/atualizar_camara.py
 
