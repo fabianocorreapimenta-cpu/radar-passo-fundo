@@ -240,3 +240,15 @@ h2 { margin: 0; font: 800 clamp(29px, 3.8vw, 43px)/1.08 Manrope, sans-serif; let
   .hero-primary, .hero-secondary { width: 100%; }
   .hero-stats strong { font-size: 24px; }
 }
+
+
+.composition-note {
+  max-width: 920px;
+  margin: 15px 0 0;
+  padding: 12px 15px;
+  border-left: 3px solid #9aa9a3;
+  background: #f0f4f1;
+  color: #53625c;
+  font-size: 10px;
+  line-height: 1.65;
+}
