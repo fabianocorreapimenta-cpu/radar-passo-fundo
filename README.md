@@ -24,3 +24,10 @@ A Câmara publica páginas de sessões, atas e documentos. Nesta versão, ainda 
 - `site.js`: busca e filtros
 
 O projeto é independente e não substitui os portais oficiais.
+
+## Atualização automática e proteção da versão publicada
+- GitHub Actions consulta diariamente a composição e as reuniões plenárias oficiais.
+- A coleta só atualiza os arquivos públicos se encontrar 21 titulares, cadastro coerente e uma lista recente de presentes válida em página oficial.
+- Quando a Câmara não disponibiliza a lista ou a coleta falha, o processo é interrompido sem gravar arquivos. O site continua com a última versão aprovada.
+- Horário programado: aproximadamente 03h15 (horário de Brasília).
+- A automação não calcula faltas injustificadas nem percentuais individuais; publica apenas nomes explicitamente listados como presentes em uma reunião específica.
