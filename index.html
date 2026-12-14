@@ -15,55 +15,56 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="Radar Passo Fundo, início">
-        <span class="brand-symbol" aria-hidden="true">R</span>
-        <span class="brand-copy"><strong>Radar Passo Fundo</strong><small>Dados públicos da Câmara Municipal</small></span>
+        <span class="brand-symbol" aria-hidden="true"><span></span></span>
+        <span class="brand-copy"><strong>Radar Passo Fundo</strong><small>Transparência cidadã, com fonte oficial</small></span>
       </a>
       <nav class="top-nav" aria-label="Navegação principal">
+        <a href="#pedidos-bairros">Seu bairro</a>
+        <a href="#propostas">O trabalho da Câmara</a>
         <a href="#vereadores">Vereadores</a>
-        <a href="#propostas">Propostas</a>
-        <a href="#pedidos-bairros">Pedidos nos bairros</a>
-        <a href="#como-consultar">Como consultar</a>
-        <a href="#fontes">Fontes oficiais</a>
+        <a href="#fontes">De onde vêm os dados</a>
       </nav>
     </div>
   </header>
-
-  <main id="inicio">
-    <section class="intro">
-      <div class="container">
-        <p class="eyebrow">PASSO FUNDO · RIO GRANDE DO SUL</p>
-        <h1>O que os vereadores fazem?</h1>
-        <p class="lead">Veja quem está na Câmara e consulte os registros de presença nas sessões, propostas apresentadas e votações.</p>
-        <p class="plain-note">Aqui não há notas, rankings ou opiniões. Cada consulta leva à fonte oficial.</p>
-
-        <div class="summary" aria-label="Composição oficial da Câmara">
-          <a class="summary-item" href="https://www.camarapf.rs.gov.br/vereador" target="_blank" rel="noopener noreferrer">
-            <strong>21</strong><span>vereadores titulares</span><small>Ver composição oficial ↗</small>
-          </a>
-          <a class="summary-item" href="https://www.camarapf.rs.gov.br/vereador" target="_blank" rel="noopener noreferrer">
-            <strong>1</strong><span>vereador licenciado</span><small>Ver composição oficial ↗</small>
-          </a>
-          <a class="summary-item" href="https://www.camarapf.rs.gov.br/vereador" target="_blank" rel="noopener noreferrer">
-            <strong>22</strong><span>nomes listados</span><small>Abrir lista da Câmara ↗</small>
-          </a>
+<main id="inicio">
+  <section class="intro" id="inicio">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">PASSO FUNDO · RIO GRANDE DO SUL</p>
+        <p class="hero-label"><span class="hero-dot"></span> RADAR INDEPENDENTE</p>
+        <h1>O que a Câmara faz pela nossa cidade?</h1>
+        <p class="lead">Encontre pedidos feitos nos bairros, conheça as propostas e consulte os registros de cada vereador.</p>
+        <p class="plain-note">Informação pública, organizada para você conferir. Cada registro aponta para a fonte oficial.</p>
+        <div class="hero-actions">
+          <a class="hero-primary" href="#pedidos-bairros">Buscar meu bairro <span aria-hidden="true">↓</span></a>
+          <a class="hero-secondary" href="#vereadores">Conhecer os vereadores <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="updated">Composição consultada em <a href="https://www.camarapf.rs.gov.br/vereador" target="_blank" rel="noopener noreferrer">14/12/2026, na página oficial da Câmara ↗</a>.</p>
       </div>
-    </section>
-
-    
-    <section class="container section locality-section" id="pedidos-bairros">
+      <aside class="hero-aside" aria-label="O que há no Radar">
+        <p class="aside-kicker">COMECE POR AQUI</p>
+        <h2>Um raio-X dos registros públicos.</h2>
+        <p>Consulte o que já está catalogado e abra os documentos originais para conferir.</p>
+        <div class="hero-stats">
+          <div><strong id="stat-demands">—</strong><span>pedidos nos bairros</span><small>no catálogo atual</small></div>
+          <div><strong id="stat-proposals">—</strong><span>matérias organizadas</span><small>nas agendas consultadas</small></div>
+          <div><strong id="stat-members">—</strong><span>nomes listados</span><small>na composição consultada</small></div>
+        </div>
+        <p class="aside-note">A base está em construção. Os números representam apenas os registros já conferidos pelo Radar.</p>
+      </aside>
+    </div>
+  </section>
+<section class="container section locality-section" id="pedidos-bairros">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">PEDIDOS NOS BAIRROS E NAS RUAS</p>
-          <h2>O que já foi pedido por aqui?</h2>
+          <p class="eyebrow">COMECE PELO SEU BAIRRO</p>
+          <h2>O que pediram perto de você?</h2>
         </div>
-        <p class="section-description">Digite o nome de um bairro, rua ou praça para encontrar pedidos registrados e saber quem aparece como autor na documentação.</p>
+        <p class="section-description">Pesquise uma rua ou bairro e veja os pedidos que aparecem nos documentos oficiais da Câmara.</p>
       </div>
 
       <label class="locality-search">
-        <span>Buscar por bairro ou rua</span>
-        <input id="locality-search" type="search" placeholder="Ex.: Vera Cruz, Rua Tranquilo Grazziotin…" autocomplete="off">
+        <span>Qual é o seu bairro ou sua rua?</span>
+        <input id="locality-search" type="search" placeholder="Ex.: Vera Cruz, São José, Rua Morom…" autocomplete="off">
       </label>
       <p class="locality-hint">A busca consulta os 30 pedidos já catalogados e seus documentos oficiais.</p>
       <div id="locality-results" aria-live="polite">
@@ -73,8 +74,8 @@
       <div class="repeat-section">
         <div class="section-heading compact-heading">
           <div>
-            <p class="eyebrow">PEDIDOS SEMELHANTES NA MESMA RUA</p>
-            <h2>Quando o mesmo tipo aparece mais de uma vez</h2>
+            <p class="eyebrow">O PROBLEMA QUE VOLTA</p>
+            <h2>Pedidos parecidos, lado a lado</h2>
           </div>
         </div>
         <div class="repeat-warning">
@@ -85,60 +86,14 @@
       </div>
       <p class="locality-scope">Os pedidos desta primeira consulta foram identificados na agenda da 78ª Reunião Plenária Ordinária, realizada em 01/12/2025. A base atual não informa a data individual de apresentação de cada protocolo; por isso, a data exibida é a data da agenda consultada. Este catálogo ainda não representa todo o histórico da Câmara.</p>
     </section>
-
-    <section class="container section" id="vereadores">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">CONSULTA POR VEREADOR</p>
-          <h2>Quem você procura?</h2>
-        </div>
-        <p class="section-description">Abra o perfil oficial ou escolha o assunto que deseja consultar.</p>
-      </div>
-
-      <div class="filters">
-        <label class="search-field">
-          <span>Buscar vereador</span>
-          <input id="search" type="search" placeholder="Digite um nome ou partido" autocomplete="off">
-        </label>
-        <label class="status-field">
-          <span>Situação</span>
-          <select id="status-filter">
-            <option value="todos">Todos</option>
-            <option value="titular">Titulares</option>
-            <option value="licenciado">Licenciado</option>
-          </select>
-        </label>
-      </div>
-
-      <p id="result-count" class="result-count" aria-live="polite">Carregando lista oficial…</p>
-      <div id="council-list" class="council-list">
-        <p class="loading">Carregando vereadores…</p>
-      </div>
-      <div id="empty-state" class="empty-state" hidden>Nenhum vereador encontrado com esse filtro.</div>
-    </section>
-
-    
-    <section class="container section attendance-section" id="presencas">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">REGISTRO OFICIAL DE PRESENÇA</p>
-          <h2>Quem consta na lista da Câmara?</h2>
-        </div>
-        <p class="section-description">Exibimos somente uma lista nominal publicada na página oficial de uma reunião específica. Não calculamos percentuais nem transformamos dados ausentes em faltas.</p>
-      </div>
-      <div id="attendance-latest" class="attendance-panel" aria-live="polite">
-        <div class="attendance-empty"><strong>Carregando o último registro validado…</strong></div>
-      </div>
-    </section>
-
-    <section class="proposal-catalog section" id="propostas">
+<section class="proposal-catalog section" id="propostas">
       <div class="container">
-        <p class="eyebrow">MATÉRIAS REGISTRADAS NAS AGENDAS OFICIAIS</p>
-        <h2>O que foi apresentado à Câmara?</h2>
-        <p class="catalog-lead">As matérias estão separadas por assunto. Abra um grupo e depois abra cada registro para ler o resumo, conferir a autoria e acessar o documento oficial.</p>
+        <p class="eyebrow">O TRABALHO DA CÂMARA</p>
+        <h2>Homenagem ou trabalho?</h2>
+        <p class="catalog-lead">Pedidos, projetos, homenagens e cobranças aparecem organizados por assunto. Abra cada grupo, leia os registros e confira a autoria no documento original.</p>
 
         <div class="catalog-rule">
-          <strong>Como classificamos</strong>
+          <strong>Como ler esta seção</strong>
           <p>Aplicamos a mesma regra a todos: primeiro consideramos o tipo oficial da matéria; quando o objetivo deixa isso mais claro, consideramos também seu conteúdo. O nome original do documento é mantido e a categoria simples serve apenas para facilitar a consulta.</p>
           <ul>
             <li><b>Pedidos de melhorias e serviços:</b> indicações e pedidos de providências.</li>
@@ -160,36 +115,76 @@
         <p class="catalog-scope">Este catálogo reúne 60 registros que já constam na base atual do Radar: matérias listadas na agenda da 78ª Reunião Plenária Ordinária, de 01/12/2025, e um projeto listado na agenda da 48ª Reunião Plenária Ordinária, de 17/08/2026. Não representa, por enquanto, todo o histórico de matérias da Câmara.</p>
       </div>
     </section>
+<section class="container section" id="vereadores">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">UM POR UM</p>
+          <h2>Os vereadores</h2>
+        </div>
+        <p class="section-description">Busque por nome ou partido, veja a situação parlamentar e abra os registros oficiais.</p>
+      </div>
 
-    <section class="how-section" id="como-consultar">
+      <div class="filters">
+        <label class="search-field">
+          <span>Buscar por nome</span>
+          <input id="search" type="search" placeholder="Ex.: nome ou partido" autocomplete="off">
+        </label>
+        <label class="status-field">
+          <span>Situação</span>
+          <select id="status-filter">
+            <option value="todos">Todos</option>
+            <option value="titular">Titulares</option>
+            <option value="licenciado">Licenciado</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="result-count" class="result-count" aria-live="polite">Carregando lista oficial…</p>
+      <div id="council-list" class="council-list">
+        <p class="loading">Carregando vereadores…</p>
+      </div>
+      <div id="empty-state" class="empty-state" hidden>Nenhum vereador encontrado com esse filtro.</div>
+    </section>
+<section class="container section attendance-section" id="presencas">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PRESENÇA NAS SESSÕES</p>
+          <h2>O que está confirmado até agora?</h2>
+        </div>
+        <p class="section-description">Exibimos somente uma lista nominal publicada na página oficial de uma reunião específica. Não calculamos percentuais nem transformamos dados ausentes em faltas.</p>
+      </div>
+      <div id="attendance-latest" class="attendance-panel" aria-live="polite">
+        <div class="attendance-empty"><strong>Carregando o último registro validado…</strong></div>
+      </div>
+    </section>
+<section class="how-section" id="como-consultar">
       <div class="container section">
-        <p class="eyebrow">ENTENDA OS REGISTROS</p>
-        <h2>O que você encontra em cada consulta</h2>
+        <p class="eyebrow">TRANSPARÊNCIA</p>
+        <h2>De onde vêm os números</h2>
         <div class="explain-grid">
           <article>
             
-            <h3>Presença nas sessões</h3>
+            <h3>Presença</h3>
             <p>Mostra quem participou de cada reunião da Câmara. Consulte as páginas das sessões e suas atas.</p>
             <a href="https://www.camarapf.rs.gov.br/plenaria" target="_blank" rel="noopener noreferrer">Ver reuniões e atas oficiais ↗</a>
           </article>
           <article>
             
-            <h3>Propostas apresentadas</h3>
+            <h3>Propostas</h3>
             <p>São pedidos, projetos e outras matérias registrados pelo vereador. Consulte o sistema legislativo oficial.</p>
             <a href="https://cmpf.cittatec.com.br/portal-legislativo/" target="_blank" rel="noopener noreferrer">Abrir Portal Legislativo ↗</a>
           </article>
           <article>
             
-            <h3>Como votou</h3>
+            <h3>Votos</h3>
             <p>Quando a votação é nominal, o documento pode mostrar o voto de cada parlamentar. Consulte a ata da sessão.</p>
             <a href="https://www.camarapf.rs.gov.br/plenaria" target="_blank" rel="noopener noreferrer">Consultar atas oficiais ↗</a>
           </article>
         </div>
-        <p class="data-limit">A Câmara publica páginas de sessões, atas e documentos. Nesta primeira versão, ainda não há totais individuais consolidados de presença, propostas e votos para todos os vereadores. Por isso, esses campos não recebem números estimados nem zero automático.</p>
+        <p class="data-limit">O Radar não inventa totais. Quando não há uma base oficial consolidada ou uma confirmação suficiente, mostramos a limitação e encaminhamos você ao documento original.</p>
       </div>
     </section>
-
-    <section class="container section sources-section" id="fontes">
+<section class="container section sources-section" id="fontes">
       <p class="eyebrow">ORIGEM DAS INFORMAÇÕES</p>
       <h2>Fontes oficiais</h2>
       <div class="source-list">
@@ -200,15 +195,14 @@
       </div>
       <p class="disclaimer">O Radar Passo Fundo é um projeto independente. A Câmara Municipal é a fonte dos registros. A ausência de um dado nesta página não significa que a atividade não ocorreu; significa que o Radar ainda não dispõe de um registro oficial consolidado para exibi-lo.</p>
     </section>
-  </main>
-
+</main>
   <footer class="footer">
     <div class="container footer-inner">
       <strong>Radar Passo Fundo</strong>
       <span>Informações públicas, com links para os documentos oficiais.</span>
       <a href="#inicio">Voltar ao início ↑</a>
     </div>
-  </footer>
+    <script src="vereadores.js"></script>\n  <script src="presencas.js"></script>\n  <script src="presencas-ui.js"></script>\n  <script src="site.js"></script>\n  <script src="localidades.js"></script>\n  <script src="localidades-ui.js"></script>\n  <script src="propostas.js"></script>\n  <script src="propostas-ui.js"></script>\n  <script src="layout-ui.js"></script>\n</footer>
 
   <script src="vereadores.js"></script>
   <script src="presencas.js"></script>
@@ -219,4 +213,5 @@
   <script src="propostas.js"></script>
   <script src="propostas-ui.js"></script>
 </body>
+</html>
 </html>
