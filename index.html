@@ -20,6 +20,7 @@
       </a>
       <nav class="top-nav" aria-label="Navegação principal">
         <a href="#vereadores">Vereadores</a>
+        <a href="#propostas">Propostas</a>
         <a href="#como-consultar">Como consultar</a>
         <a href="#fontes">Fontes oficiais</a>
       </nav>
@@ -80,6 +81,37 @@
       <div id="empty-state" class="empty-state" hidden>Nenhum vereador encontrado com esse filtro.</div>
     </section>
 
+    
+    <section class="proposal-catalog section" id="propostas">
+      <div class="container">
+        <p class="eyebrow">MATÉRIAS REGISTRADAS NAS AGENDAS OFICIAIS</p>
+        <h2>O que foi apresentado à Câmara?</h2>
+        <p class="catalog-lead">As matérias estão separadas por assunto. Abra um grupo e depois abra cada registro para ler o resumo, conferir a autoria e acessar o documento oficial.</p>
+
+        <div class="catalog-rule">
+          <strong>Como classificamos</strong>
+          <p>Aplicamos a mesma regra a todos: primeiro consideramos o tipo oficial da matéria; quando o objetivo deixa isso mais claro, consideramos também seu conteúdo. O nome original do documento é mantido e a categoria simples serve apenas para facilitar a consulta.</p>
+          <ul>
+            <li><b>Pedidos de melhorias e serviços:</b> indicações e pedidos de providências.</li>
+            <li><b>Perguntas e cobranças:</b> pedidos de informação.</li>
+            <li><b>Homenagens:</b> pesar, reconhecimento, medalhas e honrarias.</li>
+            <li><b>Propostas de lei:</b> projetos de lei, de lei complementar e de resolução.</li>
+            <li><b>Outros assuntos:</b> moções de apoio e justificativas administrativas.</li>
+          </ul>
+        </div>
+
+        <label class="catalog-search">
+          <span>Buscar por assunto, número ou autoria</span>
+          <input id="proposal-search" type="search" placeholder="Ex.: iluminação, Rua Morom, Ada, 2449/2025" autocomplete="off">
+        </label>
+        <p id="proposal-result-count" class="result-count" aria-live="polite">Carregando matérias…</p>
+        <div id="proposal-groups" class="proposal-groups">
+          <p class="loading">Carregando matérias…</p>
+        </div>
+        <p class="catalog-scope">Este catálogo reúne 60 registros que já constam na base atual do Radar: matérias listadas na agenda da 78ª Reunião Plenária Ordinária, de 01/12/2025, e um projeto listado na agenda da 48ª Reunião Plenária Ordinária, de 17/08/2026. Não representa, por enquanto, todo o histórico de matérias da Câmara.</p>
+      </div>
+    </section>
+
     <section class="how-section" id="como-consultar">
       <div class="container section">
         <p class="eyebrow">ENTENDA OS REGISTROS</p>
@@ -131,5 +163,7 @@
 
   <script src="vereadores.js"></script>
   <script src="site.js"></script>
+  <script src="propostas.js"></script>
+  <script src="propostas-ui.js"></script>
 </body>
 </html>
