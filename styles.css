@@ -203,3 +203,55 @@ h2 { margin: 0; font: 800 clamp(26px, 3.6vw, 38px)/1.12 Manrope, sans-serif; let
   .repeat-card { padding: 14px; }
   .repeat-section { margin-top: 32px; }
 }
+
+
+/* Lista de presença: somente transcrição de registro oficial validado. */
+.attendance-panel {
+  border: 1px solid var(--line, #e5e7eb);
+  border-radius: 16px;
+  padding: 22px;
+  background: #fff;
+}
+.attendance-empty {
+  color: var(--muted, #60656f);
+}
+.attendance-empty strong,
+.attendance-meta strong {
+  color: var(--ink, #17191c);
+  display: block;
+  margin-bottom: 8px;
+}
+.attendance-empty p,
+.attendance-meta p,
+.attendance-caveat {
+  margin: 8px 0 12px;
+  line-height: 1.55;
+}
+.attendance-list {
+  columns: 2;
+  padding-left: 22px;
+  margin: 12px 0 18px;
+}
+.attendance-list li {
+  break-inside: avoid;
+  margin: 0 0 8px;
+}
+.attendance-list a {
+  color: var(--ink, #17191c);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.attendance-meta a,
+.attendance-empty a {
+  font-weight: 700;
+}
+.attendance-caveat {
+  color: var(--muted, #60656f);
+  font-size: .92rem;
+  border-top: 1px solid var(--line, #e5e7eb);
+  padding-top: 14px;
+}
+@media (max-width: 620px) {
+  .attendance-panel { padding: 16px; }
+  .attendance-list { columns: 1; }
+}
