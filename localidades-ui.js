@@ -83,6 +83,9 @@
         node("p","repeat-count",group.count+" pedidos do mesmo grupo: "+group.issue),
         node("p","","Datas na fonte: "+group.dates.join(", ")+". A data é da agenda da sessão, não a data individual de apresentação.")
       );
+      if (group.dates.length === 1) {
+        card.appendChild(node("p","", "Os registros aparecem na mesma agenda e se referem a números diferentes da rua. A base atual não mostra repetição em sessões ou datas distintas."));
+      }
       const records=node("div","repeat-records");
       group.items.forEach(item=>{
         const record=node("div","repeat-record");
