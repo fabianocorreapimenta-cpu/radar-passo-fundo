@@ -93,7 +93,7 @@
 
     list.replaceChildren();
     members.forEach(member => list.appendChild(makeCard(member)));
-    resultCount.textContent = members.length + " de " + data.members.length + " nomes na composição consultada.";
+    resultCount.textContent = members.length + " de " + data.members.length + " nomes no cadastro local do Radar.";
     emptyState.hidden = members.length !== 0;
   }
 
