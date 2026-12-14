@@ -71,6 +71,66 @@ jobs:
                   print(f"PROBE error={type(exc).__name__}:{exc} url={url}")
           PY
 
+      - name: Ler documentação OpenAPI e configuração do Portal Legislativo
+        run: |
+          python - <<'PY'
+          import json, re, requests
+          from bs4 import BeautifulSoup
+          base = "https://cmpf.cittatec.com.br"
+          headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/json,text/html,*/*"}
+          spec = requests.get(base + "/v3/api-docs/open-data-leg", headers=headers, timeout=20)
+          spec.raise_for_status()
+          data = spec.json()
+          print("OPENAPI servers=", data.get("servers"))
+          for path, methods in data.get("paths", {}).items():
+              for method, op in methods.items():
+                  if method.lower() not in {"get","post","put","delete","patch"}:
+                      continue
+                  params = []
+                  for p in op.get("parameters", []):
+                      params.append({
+                          "name": p.get("name"),
+                          "in": p.get("in"),
+                          "required": p.get("required"),
+                          "description": p.get("description"),
+                          "schema": p.get("schema")
+                      })
+                  print("ROUTE", method.upper(), path, "operationId=", op.get("operationId"),
+                        "summary=", op.get("summary"), "params=", json.dumps(params, ensure_ascii=False))
+                  if op.get("requestBody"):
+                      print("REQUEST_BODY", method.upper(), path,
+                            json.dumps(op["requestBody"].get("content", {}), ensure_ascii=False)[:1200])
+          print("SCHEMAS")
+          for name, schema in data.get("components", {}).get("schemas", {}).items():
+              props = schema.get("properties", {})
+              print("SCHEMA", name, json.dumps({k:v.get("type",v.get("$ref")) for k,v in props.items()}, ensure_ascii=False))
+          portal = requests.get(base + "/portal-legislativo/", headers=headers, timeout=20)
+          portal.raise_for_status()
+          soup = BeautifulSoup(portal.text, "html.parser")
+          scripts = [s.get("src") for s in soup.find_all("script") if s.get("src")]
+          print("PORTAL_FINAL_URL", portal.url)
+          print("SCRIPT_FILES", scripts)
+          patterns = [
+              r"tenant.{0,100}",
+              r"idTenant.{0,100}",
+              r"tenantId.{0,100}",
+              r"X-Tenant.{0,100}",
+              r"open-data-leg.{0,100}",
+          ]
+          for src in scripts:
+              url = src if src.startswith("http") else requests.compat.urljoin(portal.url, src)
+              try:
+                  response = requests.get(url, headers=headers, timeout=20)
+                  if response.status_code != 200 or len(response.text) > 8000000:
+                      continue
+                  for pattern in patterns:
+                      matches = list(re.finditer(pattern, response.text, re.I))
+                      for match in matches[:8]:
+                          print("JS_MATCH", url, pattern, response.text[max(0,match.start()-130):match.end()+220])
+              except Exception as exc:
+                  print("JS_ERROR", url, str(exc))
+          PY
+
       - name: Coletar e validar antes de tocar nos arquivos
         run: python scripts/atualizar_camara.py
 
