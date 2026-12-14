@@ -21,6 +21,7 @@
       <nav class="top-nav" aria-label="Navegação principal">
         <a href="#vereadores">Vereadores</a>
         <a href="#propostas">Propostas</a>
+        <a href="#pedidos-bairros">Pedidos nos bairros</a>
         <a href="#como-consultar">Como consultar</a>
         <a href="#fontes">Fontes oficiais</a>
       </nav>
@@ -48,6 +49,41 @@
         </div>
         <p class="updated">Composição consultada em <a href="https://www.camarapf.rs.gov.br/vereador" target="_blank" rel="noopener noreferrer">14/12/2026, na página oficial da Câmara ↗</a>.</p>
       </div>
+    </section>
+
+    
+    <section class="container section locality-section" id="pedidos-bairros">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PEDIDOS NOS BAIRROS E NAS RUAS</p>
+          <h2>O que já foi pedido por aqui?</h2>
+        </div>
+        <p class="section-description">Digite o nome de um bairro, rua ou praça para encontrar pedidos registrados e saber quem aparece como autor na documentação.</p>
+      </div>
+
+      <label class="locality-search">
+        <span>Buscar por bairro ou rua</span>
+        <input id="locality-search" type="search" placeholder="Ex.: Vera Cruz, Rua Tranquilo Grazziotin…" autocomplete="off">
+      </label>
+      <p class="locality-hint">A busca consulta os 30 pedidos já catalogados e seus documentos oficiais.</p>
+      <div id="locality-results" aria-live="polite">
+        <div class="locality-empty"><strong>Comece digitando um bairro ou uma rua.</strong><span>Os pedidos encontrados aparecerão aqui com autoria, local, data da agenda e link para o documento original.</span></div>
+      </div>
+
+      <div class="repeat-section">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow">PEDIDOS SEMELHANTES NA MESMA RUA</p>
+            <h2>Quando o mesmo tipo aparece mais de uma vez</h2>
+          </div>
+        </div>
+        <div class="repeat-warning">
+          <strong>Importante</strong>
+          <p>Um pedido repetido não prova que a Prefeitura ignorou a solicitação. Os registros podem tratar de números diferentes da mesma rua, trechos, períodos ou serviços distintos. Esta consulta mostra pedidos apresentados, não comprova se foram atendidos ou executados.</p>
+        </div>
+        <div id="repeat-results" class="repeat-list"></div>
+      </div>
+      <p class="locality-scope">Os pedidos desta primeira consulta foram identificados na agenda da 78ª Reunião Plenária Ordinária, realizada em 01/12/2025. A base atual não informa a data individual de apresentação de cada protocolo; por isso, a data exibida é a data da agenda consultada. Este catálogo ainda não representa todo o histórico da Câmara.</p>
     </section>
 
     <section class="container section" id="vereadores">
@@ -163,6 +199,8 @@
 
   <script src="vereadores.js"></script>
   <script src="site.js"></script>
+  <script src="localidades.js"></script>
+  <script src="localidades-ui.js"></script>
   <script src="propostas.js"></script>
   <script src="propostas-ui.js"></script>
 </body>
