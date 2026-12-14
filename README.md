@@ -1,14 +1,26 @@
 # Radar Passo Fundo
 
-Portal público de transparência e fiscalização cidadã de Passo Fundo, RS.
+Primeira versão pública para consulta cidadã sobre a composição da Câmara Municipal de Passo Fundo.
 
-## Versão inicial
-Esta primeira entrega contém a página institucional responsiva e a estrutura visual do portal. Os módulos de dados serão conectados ao Supabase em etapas posteriores.
+## O que esta versão mostra
+- Lista dos vereadores titulares e do vereador licenciado conforme a página oficial da Câmara consultada em 14/12/2026.
+- Busca por nome ou partido e filtro por situação.
+- Acesso ao perfil oficial individual de cada vereador.
+- Links para consultar sessões e atas, propostas e registros de votação nas fontes oficiais.
+
+## Limites dos dados
+A Câmara publica páginas de sessões, atas e documentos. Nesta versão, ainda não foi validada uma base oficial consolidada com totais individuais de presença, propostas e votos para todos os parlamentares. Esses campos, portanto, não recebem números, estimativas ou zeros.
+
+## Fontes
+- Composição e perfis: https://www.camarapf.rs.gov.br/vereador
+- Reuniões plenárias: https://www.camarapf.rs.gov.br/plenaria
+- Portal Legislativo: https://cmpf.cittatec.com.br/portal-legislativo/
+- Legislatura 2025/2028: https://www.camarapf.rs.gov.br/legislatura/view/79/legislatura-20252028-6
 
 ## Arquivos
-- `index.html`: estrutura da página
-- `styles.css`: identidade visual e layout responsivo
-- `app.js`: menu móvel e ano automático
+- `index.html`: página pública
+- `styles.css`: layout responsivo branco
+- `vereadores.js`: composição oficial consultada
+- `site.js`: busca e filtros
 
-## Observação editorial
-Não apresentar dados demonstrativos como fatos oficiais. Toda informação publicada deverá indicar fonte e data de consulta.
+O projeto é independente e não substitui os portais oficiais.
