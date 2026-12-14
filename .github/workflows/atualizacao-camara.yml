@@ -40,6 +40,37 @@ jobs:
       - name: Instalar leitor das páginas oficiais
         run: python -m pip install --upgrade requests beautifulsoup4
 
+      - name: Verificar endpoints públicos Cittatec de Passo Fundo
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import requests
+          from urllib.parse import urlparse
+          base = "https://cmpf.cittatec.com.br"
+          paths = [
+              "/portal-legislativo/",
+              "/api/open-data-leg/public",
+              "/api/open-data-leg/public/",
+              "/v3/api-docs",
+              "/v3/api-docs/open-data-leg",
+              "/v3/api-docs/swagger-config",
+              "/v2/api-docs?group=open-data-leg",
+              "/webjars/swagger-ui/index.html?urls.primaryName=open-data-leg",
+              "/swagger-ui/index.html?urls.primaryName=open-data-leg",
+              "/api/open-data-leg/public/swagger-ui/index.html",
+          ]
+          headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/json,text/html,*/*"}
+          for path in paths:
+              url = base + path
+              try:
+                  response = requests.get(url, headers=headers, timeout=18, allow_redirects=True)
+                  snippet = " ".join(response.text[:350].split())
+                  print(f"PROBE status={response.status_code} type={response.headers.get('content-type','')} bytes={len(response.content)} url={url} final={response.url}")
+                  print(f"BODY {snippet}")
+              except Exception as exc:
+                  print(f"PROBE error={type(exc).__name__}:{exc} url={url}")
+          PY
+
       - name: Coletar e validar antes de tocar nos arquivos
         run: python scripts/atualizar_camara.py
 
