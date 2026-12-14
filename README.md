@@ -26,8 +26,16 @@ A Câmara publica páginas de sessões, atas e documentos. Nesta versão, ainda 
 O projeto é independente e não substitui os portais oficiais.
 
 ## Atualização automática e proteção da versão publicada
-- GitHub Actions consulta diariamente a composição e as reuniões plenárias oficiais.
+- Quando ativada na branch principal, a GitHub Actions consulta diariamente a composição e as reuniões plenárias oficiais.
 - A coleta só atualiza os arquivos públicos se encontrar 21 titulares, cadastro coerente e uma lista recente de presentes válida em página oficial.
 - Quando a Câmara não disponibiliza a lista ou a coleta falha, o processo é interrompido sem gravar arquivos. O site continua com a última versão aprovada.
 - Horário programado: aproximadamente 03h15 (horário de Brasília).
 - A automação não calcula faltas injustificadas nem percentuais individuais; publica apenas nomes explicitamente listados como presentes em uma reunião específica.
+
+
+### Situação operacional verificada em 14/12/2026
+- A prévia do Cloudflare Pages foi publicada com sucesso.
+- Os testes executados no GitHub Actions receberam HTTP 403 tanto no domínio oficial com `www` quanto sem `www`.
+- O leitor intermediário de contingência também informou que a Câmara bloqueou o acesso (403).
+- A coleta terminou bloqueada e a etapa de gravação foi ignorada. Nenhum dado foi substituído.
+- Por segurança, a PR segue em rascunho e a automação ainda não foi ativada em produção. Ela só deve ser promovida quando o ambiente conseguir ler as fontes oficiais e passar pela validação.
