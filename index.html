@@ -3,144 +3,133 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Radar Passo Fundo: acompanhe propostas, votações, demandas dos bairros e informações públicas da Câmara Municipal.">
-  <meta name="theme-color" content="#0757a6">
-  <title>Radar Passo Fundo | O que acontece na sua cidade</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Consulte os registros oficiais dos vereadores de Passo Fundo: presença nas sessões, propostas apresentadas e votações.">
+  <title>Radar Passo Fundo | Vereadores e registros oficiais</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="topline"><div class="wrap top-inner"><span>PASSO FUNDO · RIO GRANDE DO SUL</span><span>PROJETO INDEPENDENTE DE TRANSPARÊNCIA CIDADÃ</span></div></div>
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#inicio" aria-label="Radar Passo Fundo - início">
-        <span class="brand-mark"><i></i><i></i><i></i></span>
-        <span class="brand-name">RADAR <b>PASSO FUNDO</b><small>INFORMAÇÃO PÚBLICA, CIDADANIA</small></span>
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Radar Passo Fundo, início">
+        <span class="brand-symbol" aria-hidden="true">R</span>
+        <span class="brand-copy"><strong>Radar Passo Fundo</strong><small>Dados públicos da Câmara Municipal</small></span>
       </a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ <span>Menu</span></button>
-      <nav id="main-nav" class="main-nav">
-        <a href="#bairro">Seu bairro</a><a href="#recorrencias">Problemas recorrentes</a><a href="#legislativo">Propostas</a><a href="#vereadores">Vereadores</a><a href="#transparencia">Transparência</a>
+      <nav class="top-nav" aria-label="Navegação principal">
+        <a href="#vereadores">Vereadores</a>
+        <a href="#como-consultar">Como consultar</a>
+        <a href="#fontes">Fontes oficiais</a>
       </nav>
     </div>
   </header>
-  <main>
-    <section class="hero" id="inicio">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="live-label"><span class="live-dot"></span> RADAR CIDADÃO · PASSO FUNDO/RS</p>
-          <div class="radar-wordmark"><span class="signal">((•))</span><span>RADAR<br><b>PASSO FUNDO</b></span></div>
-          <p class="hero-lead"><strong>Raio-X da política de Passo Fundo.</strong> O que os vereadores propõem, como votam e quais demandas chegam dos bairros. Informação pública organizada para você acompanhar.</p>
-          <p class="freshness">Dados apresentados conforme os registros oficiais disponíveis. Indicadores em implantação.</p>
+
+  <main id="inicio">
+    <section class="intro">
+      <div class="container">
+        <p class="eyebrow">PASSO FUNDO · RIO GRANDE DO SUL</p>
+        <h1>O que os vereadores fazem?</h1>
+        <p class="lead">Veja quem está na Câmara e consulte os registros de presença nas sessões, propostas apresentadas e votações.</p>
+        <p class="plain-note">Aqui não há notas, rankings ou opiniões. Cada consulta leva à fonte oficial.</p>
+
+        <div class="summary" aria-label="Composição oficial da Câmara">
+          <a class="summary-item" href="https://www.camarapf.rs.gov.br/vereador" target="_blank" rel="noopener noreferrer">
+            <strong>21</strong><span>vereadores titulares</span><small>Ver composição oficial ↗</small>
+          </a>
+          <a class="summary-item" href="https://www.camarapf.rs.gov.br/vereador" target="_blank" rel="noopener noreferrer">
+            <strong>1</strong><span>vereador licenciado</span><small>Ver composição oficial ↗</small>
+          </a>
+          <a class="summary-item" href="https://www.camarapf.rs.gov.br/vereador" target="_blank" rel="noopener noreferrer">
+            <strong>22</strong><span>nomes listados</span><small>Abrir lista da Câmara ↗</small>
+          </a>
         </div>
-        <aside class="hero-stats" aria-label="Indicadores gerais">
-          <div class="salary-panel">
-            <p>TRANSPARÊNCIA EM NÚMEROS</p>
-            <strong>Dados oficiais, sem estimativas inventadas</strong>
-            <small>Os indicadores serão exibidos após validação da coleta e dos critérios de cálculo.</small>
-          </div>
-          <div class="metric-grid">
-            <article class="metric"><strong>—</strong><span>propostas registradas</span></article>
-            <article class="metric"><strong>—</strong><span>pedidos nos bairros</span></article>
-            <article class="metric"><strong>—</strong><span>homenagens</span></article>
-            <article class="metric"><strong>—</strong><span>projetos de lei</span></article>
-          </div>
-          <p class="update-note">Painel em implantação · números serão publicados após conferência.</p>
-        </aside>
+        <p class="updated">Composição consultada em <a href="https://www.camarapf.rs.gov.br/vereador" target="_blank" rel="noopener noreferrer">14/12/2026, na página oficial da Câmara ↗</a>.</p>
       </div>
     </section>
 
-    <section class="section wrap neighborhood" id="bairro">
+    <section class="container section" id="vereadores">
       <div class="section-heading">
-        <div><p class="eyebrow">OLHAR SOBRE A CIDADE</p><h2>O que pediram pelo seu bairro?</h2></div>
-        <p>Pesquise pelo nome do bairro ou por uma rua mencionada nos pedidos legislativos já importados.</p>
-      </div>
-      <div class="search-panel">
-        <label class="search-box"><span aria-hidden="true">⌕</span><input id="neighborhood-search" type="search" placeholder="Digite seu bairro ou sua rua e pressione Enter" autocomplete="off"><span class="search-caret">⌄</span></label>
-        <div class="quick-neighborhoods" aria-label="Atalhos de bairros oficiais"><span class="quick-caption">Atalhos por setor</span></div>
-        <div class="neighborhood-results" id="neighborhood-results">
-          <div class="results-empty"><strong>Consulta por localidade em preparação</strong><span>Os bairros e as ruas serão exibidos quando os registros oficiais estiverem identificados e relacionados no banco de dados.</span></div>
+        <div>
+          <p class="eyebrow">CONSULTA POR VEREADOR</p>
+          <h2>Quem você procura?</h2>
         </div>
+        <p class="section-description">Abra o perfil oficial ou escolha o assunto que deseja consultar.</p>
       </div>
-      <p class="disclaimer">Uma indicação ou pedido não comprova que o serviço foi executado. O Radar apresentará o documento original sempre que disponível.</p>
+
+      <div class="filters">
+        <label class="search-field">
+          <span>Buscar vereador</span>
+          <input id="search" type="search" placeholder="Digite um nome ou partido" autocomplete="off">
+        </label>
+        <label class="status-field">
+          <span>Situação</span>
+          <select id="status-filter">
+            <option value="todos">Todos</option>
+            <option value="titular">Titulares</option>
+            <option value="licenciado">Licenciado</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="result-count" class="result-count" aria-live="polite">Carregando lista oficial…</p>
+      <div id="council-list" class="council-list">
+        <p class="loading">Carregando vereadores…</p>
+      </div>
+      <div id="empty-state" class="empty-state" hidden>Nenhum vereador encontrado com esse filtro.</div>
     </section>
 
-    <section class="section wrap recurring" id="recorrencias">
-      <div class="section-heading">
-        <div><p class="eyebrow">SÓ AQUI · HISTÓRICO DOS PEDIDOS</p><h2>O problema que não some</h2></div>
-        <p>Quando pedidos semelhantes aparecem repetidamente na mesma rua ou região, vale consultar o histórico e ler cada documento.</p>
-      </div>
-      <div id="recurring-demands" class="recurring-grid">
-        <div class="placeholder-card"><strong>Análise de recorrência em preparação</strong><span>Esta área depende da extração e padronização de endereços nos documentos legislativos.</span></div>
-      </div>
-      <p class="disclaimer">Pedido repetido não prova que a Prefeitura ignorou a solicitação. Pode se referir a outro trecho, período ou serviço. Consulte os registros individuais.</p>
-    </section>
-
-    <section class="section proposals-section" id="legislativo">
-      <div class="wrap">
-        <div class="section-heading">
-          <div><p class="eyebrow">ATIVIDADE LEGISLATIVA</p><h2>As propostas mais recentes da cidade</h2></div>
-          <p>Consulte autoria, assunto, data, situação e documento original. Apresentação, aprovação e execução são etapas diferentes.</p>
+    <section class="how-section" id="como-consultar">
+      <div class="container section">
+        <p class="eyebrow">ENTENDA OS REGISTROS</p>
+        <h2>O que você encontra em cada consulta</h2>
+        <div class="explain-grid">
+          <article>
+            <span class="explain-number">01</span>
+            <h3>Presença nas sessões</h3>
+            <p>Mostra quem participou de cada reunião da Câmara. Consulte as páginas das sessões e suas atas.</p>
+            <a href="https://www.camarapf.rs.gov.br/plenaria" target="_blank" rel="noopener noreferrer">Ver reuniões e atas oficiais ↗</a>
+          </article>
+          <article>
+            <span class="explain-number">02</span>
+            <h3>Propostas apresentadas</h3>
+            <p>São pedidos, projetos e outras matérias registrados pelo vereador. Consulte o sistema legislativo oficial.</p>
+            <a href="https://cmpf.cittatec.com.br/portal-legislativo/" target="_blank" rel="noopener noreferrer">Abrir Portal Legislativo ↗</a>
+          </article>
+          <article>
+            <span class="explain-number">03</span>
+            <h3>Como votou</h3>
+            <p>Quando a votação é nominal, o documento pode mostrar o voto de cada parlamentar. Consulte a ata da sessão.</p>
+            <a href="https://www.camarapf.rs.gov.br/plenaria" target="_blank" rel="noopener noreferrer">Consultar atas oficiais ↗</a>
+          </article>
         </div>
-        <div id="legislative-items-list" class="proposal-list">
-          <div class="placeholder-card"><strong>Consulta de proposições em preparação</strong><span>Os documentos serão exibidos após validação da fonte legislativa e da rotina de importação.</span></div>
-        </div>
-        <div class="list-actions"><button class="load-more" id="load-more-items" type="button" disabled>Mais propostas serão disponibilizadas aqui</button></div>
+        <p class="data-limit">A Câmara publica páginas de sessões, atas e documentos. Nesta primeira versão, ainda não há totais individuais consolidados de presença, propostas e votos para todos os vereadores. Por isso, esses campos não recebem números estimados nem zero automático.</p>
       </div>
     </section>
 
-    <section class="section wrap classification" id="classificacao">
-      <div class="section-heading">
-        <div><p class="eyebrow">O TRABALHO DA CÂMARA</p><h2>Homenagem ou trabalho?</h2></div>
-        <p>Separar os tipos de matéria ajuda a entender a produção legislativa sem tratar atividades diferentes como se fossem iguais.</p>
+    <section class="container section sources-section" id="fontes">
+      <p class="eyebrow">ORIGEM DAS INFORMAÇÕES</p>
+      <h2>Fontes oficiais</h2>
+      <div class="source-list">
+        <a href="https://www.camarapf.rs.gov.br/vereador" target="_blank" rel="noopener noreferrer"><span><strong>Composição e perfis dos vereadores</strong><small>Lista de titulares e licenciados, com acesso ao perfil de cada pessoa.</small></span><b>↗</b></a>
+        <a href="https://www.camarapf.rs.gov.br/plenaria" target="_blank" rel="noopener noreferrer"><span><strong>Reuniões plenárias</strong><small>Datas das sessões, atas, pautas e documentos anexos.</small></span><b>↗</b></a>
+        <a href="https://cmpf.cittatec.com.br/portal-legislativo/" target="_blank" rel="noopener noreferrer"><span><strong>Portal Legislativo</strong><small>Consulta de matérias e registros legislativos.</small></span><b>↗</b></a>
+        <a href="https://www.camarapf.rs.gov.br/legislatura/view/79/legislatura-20252028-6" target="_blank" rel="noopener noreferrer"><span><strong>Legislatura 2025–2028</strong><small>Período oficial da atual legislatura.</small></span><b>↗</b></a>
       </div>
-      <div class="category-grid">
-        <article class="category-card category-blue"><span class="category-icon">⌖</span><strong>Pedidos de melhoria</strong><p>Indicações e solicitações relacionadas a serviços e infraestrutura nos bairros.</p><a href="#legislativo">Consultar registros →</a></article>
-        <article class="category-card category-orange"><span class="category-icon">?</span><strong>Perguntas e cobranças</strong><p>Requerimentos de informação, fiscalização e questionamentos a órgãos públicos.</p><a href="#legislativo">Consultar registros →</a></article>
-        <article class="category-card category-pink"><span class="category-icon">☆</span><strong>Homenagens</strong><p>Moções, títulos, congratulações e reconhecimentos públicos.</p><a href="#legislativo">Consultar registros →</a></article>
-        <article class="category-card category-green"><span class="category-icon">§</span><strong>Projetos de lei</strong><p>Propostas que podem criar, alterar ou revogar regras no município.</p><a href="#legislativo">Consultar registros →</a></article>
-      </div>
-      <p class="disclaimer">A classificação será feita a partir do tipo e do conteúdo oficial de cada matéria. Casos duvidosos serão identificados, não classificados à força.</p>
-    </section>
-
-    <section class="section council-section" id="vereadores">
-      <div class="wrap">
-        <div class="section-heading">
-          <div><p class="eyebrow">UM POR UM</p><h2>Quem representa você?</h2></div>
-          <p>Consulte os perfis dos parlamentares e acompanhe dados de mandato, produção e votações conforme a documentação disponível.</p>
-        </div>
-        <div class="council-tools"><label>Buscar por nome <input id="council-search" type="search" placeholder="Ex.: nome do vereador"></label><label>Partido <select id="council-party"><option value="">Todos os partidos</option></select></label><label>Ordenar por <select id="council-sort"><option value="name">Nome (A–Z)</option></select></label></div>
-        <div id="council-members-list" class="council-grid"><p>Carregando vereadores...</p></div>
-      </div>
-    </section>
-
-    <section class="section wrap budget-section" id="despesas">
-      <div class="section-heading"><div><p class="eyebrow">TRANSPARÊNCIA FINANCEIRA</p><h2>Orçamento público</h2></div><p>Consulte valores previstos e executados, com período, órgão responsável e link para a fonte oficial.</p></div>
-      <div id="budget-summary" class="budget-panel"><p>Carregando dados orçamentários...</p></div>
-    </section>
-
-    <section class="section wrap transparency" id="transparencia">
-      <div class="section-heading"><div><p class="eyebrow">TRANSPARÊNCIA</p><h2>De onde vêm os números?</h2></div><p>O Radar é um projeto independente. Cada informação deve permitir que o cidadão chegue ao registro original e confira o contexto.</p></div>
-      <div class="principles-grid">
-        <article><h3>Fonte identificada</h3><p>Prioridade para documentos, sistemas e páginas oficiais da Câmara e da Prefeitura. A data da consulta será informada.</p></article>
-        <article><h3>Pedido não é obra feita</h3><p>Uma indicação ou solicitação não comprova que a Prefeitura executou o serviço.</p></article>
-        <article><h3>Voto só com registro</h3><p>Não atribuiremos posicionamento individual sem votação nominal ou documento que o comprove.</p></article>
-        <article><h3>Critério igual para todos</h3><p>Os mesmos critérios de classificação e contagem serão aplicados a todos os mandatos.</p></article>
-        <article><h3>Dados ausentes ficam ausentes</h3><p>Não estimamos presença, salário, votos ou produção quando a fonte não oferece informação suficiente.</p></article>
-        <article><h3>Encontrou um erro?</h3><p>Consulte a ficha oficial e compare os registros. Correções serão documentadas e refletidas após verificação.</p></article>
-      </div>
-      <div id="sources-list" class="sources-list"><p>Carregando fontes oficiais...</p></div>
-      <p class="disclaimer">Projeto independente, sem vínculo institucional com a Câmara Municipal, a Prefeitura ou partidos políticos. O Radar não substitui os portais oficiais.</p>
+      <p class="disclaimer">O Radar Passo Fundo é um projeto independente. A Câmara Municipal é a fonte dos registros. A ausência de um dado nesta página não significa que a atividade não ocorreu; significa que o Radar ainda não dispõe de um registro oficial consolidado para exibi-lo.</p>
     </section>
   </main>
+
   <footer class="footer">
-    <div class="wrap footer-inner">
-      <a class="brand brand-footer" href="#inicio"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">RADAR <b>PASSO FUNDO</b><small>INFORMAÇÃO PÚBLICA, CIDADANIA</small></span></a>
-      <p>Informação pública para fortalecer a cidadania.</p>
-      <div class="footer-source"><span>Fontes: sistemas e documentos públicos oficiais</span><span>Coleta e atualização: informadas conforme disponibilidade</span><span>© <span id="year"></span> Radar Passo Fundo</span></div>
+    <div class="container footer-inner">
+      <strong>Radar Passo Fundo</strong>
+      <span>Informações públicas, com links para os documentos oficiais.</span>
+      <a href="#inicio">Voltar ao início ↑</a>
     </div>
   </footer>
-  <script src="app.js"></script>
+
+  <script src="vereadores.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>
