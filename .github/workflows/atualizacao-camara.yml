@@ -131,6 +131,58 @@ jobs:
                   print("JS_ERROR", url, str(exc))
           PY
 
+      - name: Identificar parâmetros da API e tenant no JavaScript do portal
+        run: |
+          python - <<'PY'
+          import re, requests, json
+          from bs4 import BeautifulSoup
+          base = "https://cmpf.cittatec.com.br"
+          h = {"User-Agent":"Mozilla/5.0","Accept":"application/json,text/html,*/*"}
+          spec = requests.get(base + "/v3/api-docs/open-data-leg", headers=h, timeout=20).json()
+          print("SECURITY", json.dumps(spec.get("security"), ensure_ascii=False))
+          print("SECURITY_SCHEMES", json.dumps(spec.get("components",{}).get("securitySchemes",{}), ensure_ascii=False))
+          targets = [
+            "/public/sessoes",
+            "/public/sessoes/{id}/presencas",
+            "/public/sessoes/{id}/quorum",
+            "/public/mandatos/{idPessoa}/frequencia/{ano}",
+            "/public/parlamentares/legislaturas/atual",
+            "/public/parlamentares/legislaturas/{idLegislatura}",
+            "/public/mandatos/{idPessoa}/sessao-parlamentar/{dataSessao}",
+            "/public/relatorios/votacoes",
+          ]
+          for p in targets:
+            op = spec.get("paths",{}).get(p,{})
+            for method, detail in op.items():
+              if method.lower() in {"get","post"}:
+                print("TARGET_ROUTE",method.upper(),p,json.dumps(detail,ensure_ascii=False)[:5000])
+          page = requests.get(base + "/portal-legislativo/", headers=h, timeout=20)
+          soup = BeautifulSoup(page.text,"html.parser")
+          bundle_paths = []
+          base_tag = soup.find("base")
+          base_href = base_tag.get("href","/citta/") if base_tag else "/citta/"
+          for tag in soup.find_all("script",src=True):
+            src = tag["src"]
+            if src.startswith("http"): url = src
+            elif src.startswith("/"): url = base + src
+            else: url = base + base_href.rstrip("/") + "/" + src
+            bundle_paths.append(url)
+          print("BUNDLES",bundle_paths)
+          terms = [r"tenant",r"idTenant",r"tenantId",r"X-Tenant",r"ID-Tenant",r"open-data-leg",r"cmpf"]
+          for url in bundle_paths:
+            try:
+              r=requests.get(url,headers=h,timeout=25)
+              print("BUNDLE_STATUS",r.status_code,"SIZE",len(r.content),"URL",url)
+              if r.status_code != 200 or len(r.content)>15000000: continue
+              s=r.text
+              for pat in terms:
+                matches=list(re.finditer(pat,s,re.I))
+                for m in matches[:10]:
+                  print("MATCH",pat,s[max(0,m.start()-180):m.end()+300])
+            except Exception as e:
+              print("BUNDLE_ERROR",url,str(e))
+          PY
+
       - name: Coletar e validar antes de tocar nos arquivos
         run: python scripts/atualizar_camara.py
 
