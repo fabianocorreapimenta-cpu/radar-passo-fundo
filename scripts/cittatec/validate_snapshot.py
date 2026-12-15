@@ -134,7 +134,7 @@ def validate_snapshot(payload: Any) -> tuple[list[str], dict[str, int]]:
         if item.get("protocol_date") is not None and not _valid_date(item["protocol_date"]):
             errors.append(f"items[{i}].protocol_date: data inválida.")
         status = item.get("status")
-        if status is not None and status not in ITEM_STATUSES:
+        if status is not None and (not isinstance(status, str) or status not in ITEM_STATUSES):
             errors.append(f"items[{i}].status: classificação canônica desconhecida ({status}).")
         if not _valid_official_url(item.get("official_url")):
             errors.append(f"items[{i}].official_url: URL HTTPS oficial inválida.")
@@ -164,7 +164,7 @@ def validate_snapshot(payload: Any) -> tuple[list[str], dict[str, int]]:
         if not member_exists:
             errors.append(f"attendances[{i}]: parlamentar inexistente ou ID inválido ({member_id}).")
         status = attendance.get("status")
-        if status not in ATTENDANCE_STATUSES:
+        if not isinstance(status, str) or status not in ATTENDANCE_STATUSES:
             errors.append(f"attendances[{i}].status: estado não reconhecido ({status}).")
         pair = (str(session_id), str(member_id))
         if pair in attendance_pairs:
@@ -181,8 +181,9 @@ def validate_snapshot(payload: Any) -> tuple[list[str], dict[str, int]]:
             errors.append(f"votes[{i}]: matéria inexistente ou ID inválido ({item_id}).")
         if not (_is_nonempty_string(member_id) and member_id in member_index):
             errors.append(f"votes[{i}]: parlamentar inexistente ou ID inválido ({member_id}).")
-        if vote.get("choice") not in VOTE_CHOICES:
-            errors.append(f"votes[{i}].choice: voto não reconhecido ({vote.get('choice')}).")
+        choice = vote.get("choice")
+        if not isinstance(choice, str) or choice not in VOTE_CHOICES:
+            errors.append(f"votes[{i}].choice: voto não reconhecido ({choice}).")
         if vote.get("voted_at") is not None and not _valid_date(vote["voted_at"]):
             errors.append(f"votes[{i}].voted_at: data inválida.")
 
