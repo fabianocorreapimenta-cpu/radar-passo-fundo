@@ -40,3 +40,12 @@ O projeto é independente e não substitui os portais oficiais.
 - O painel não soma os valores dos órgãos em um total geral.
 - Fonte indicada ao público: Portal da Transparência da Prefeitura de Passo Fundo (https://www.pmpf.rs.gov.br/transparencia/).
 - A consulta pública usa somente linhas com is_published = true; RLS e privilégio SELECT para anon foram verificados. Nenhuma linha ou valor financeiro foi alterado nesta implementação.
+
+
+## Teste offline da futura integração Cittatec
+- O contrato intermediário e validador estão em `scripts/cittatec/`.
+- Fixture exclusivamente sintética; nenhum registro fictício é enviado ao banco.
+- Execução local: `python -m unittest discover -s scripts/cittatec/tests -v`.
+- Workflow de CI: `.github/workflows/teste-cittatec.yml`.
+- Os testes validam IDs, referências, datas, URLs, situações, presença e votos. Ainda não testam a API real, pois falta a resposta de autorização e o mapeamento final do OpenAPI.
+- A execução GitHub Actions #2 passou em 15/12/2026; isso comprova apenas a validação do contrato offline.
