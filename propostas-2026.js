@@ -370,8 +370,8 @@ window.RADAR_PROPOSALS_2026 = {
       sourceUrl: "https://camarapf.rs.gov.br/noticia/view/10348/quatro-propostas-sao-discutidas-em-plenario"
     },
     {
-      number: "7/2026", type: "Projeto de Resolução", date: "2026-06-17",
-      title: "Moção em apoio à PEC estadual sobre aposentadoria de mulheres policiais",
+      number: "9/2026", type: "Moção", date: "2026-04-29",
+      title: "Apoio à PEC estadual sobre aposentadoria de mulheres policiais",
       description: "Apoia proposta estadual que busca manter diferença mínima nos requisitos de aposentadoria de mulheres integrantes das carreiras policiais.",
       author: "Eva Valéria Lorenzato", party: "PT", status: "Aprovada por unanimidade", statusGroup: "approved",
       sourceUrl: "https://camarapf.rs.gov.br/noticia/view/10213/camara-aprova-documento-em-apoio-a-pec-estadual"
