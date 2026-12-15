@@ -109,6 +109,32 @@
         <div id="locality-quick-filters" class="locality-chips" aria-label="Atalhos de bairros"></div>
       </div>
 
+      <section class="radar-insights" aria-labelledby="radar-insights-title">
+        <div class="radar-insights-total">
+          <strong id="insights-total">—</strong>
+          <div>
+            <h3 id="radar-insights-title">matérias catalogadas nas agendas consultadas</h3>
+            <p>Registros organizados pelo Radar, com autoria e documento oficial para conferência.</p>
+          </div>
+        </div>
+        <div class="radar-insights-grid">
+          <section class="radar-insights-column" aria-labelledby="insights-authors-title">
+            <h4 id="insights-authors-title">QUEM TEM MAIS MATÉRIAS REGISTRADAS</h4>
+            <div id="insights-authors" class="radar-insights-list"><p class="insights-loading">Carregando autores…</p></div>
+          </section>
+          <section class="radar-insights-column" aria-labelledby="insights-topics-title">
+            <h4 id="insights-topics-title">O QUE MAIS PEDEM</h4>
+            <div id="insights-topics" class="radar-insights-list"><p class="insights-loading">Carregando assuntos…</p></div>
+          </section>
+          <section class="radar-insights-column" aria-labelledby="insights-neighborhoods-title">
+            <h4 id="insights-neighborhoods-title">BAIRROS MAIS CITADOS</h4>
+            <div id="insights-neighborhoods" class="radar-insights-list"><p class="insights-loading">Carregando bairros…</p></div>
+          </section>
+        </div>
+        <p id="insights-scope" class="radar-insights-scope">As quantidades representam somente os dados catalogados no Radar.</p>
+      </section>
+
+
       <div class="locality-filter-bar">
         <label class="locality-select-label">
           <span>Bairro</span>
@@ -378,5 +404,6 @@
   <script src="propostas-ui.js"></script>
   <script src="orcamento-ui.js"></script>
   <script src="layout-ui.js"></script>
+  <script src="radar-insights.js"></script>
 </body>
 </html>
