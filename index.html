@@ -135,6 +135,41 @@
       </section>
 
 
+      <section class="recent-proposals" id="propostas-2026" aria-labelledby="recent-proposals-title">
+        <div class="recent-proposals-heading">
+          <div>
+            <p class="eyebrow">ATIVIDADE LEGISLATIVA · 2026</p>
+            <h3 id="recent-proposals-title">As propostas mais recentes da cidade</h3>
+            <p>Projetos, resoluções e moções mencionados nas notícias oficiais da Câmara. Abra cada registro para consultar a notícia de origem.</p>
+          </div>
+          <span class="recent-proposals-year">2026</span>
+        </div>
+
+        <div class="recent-proposals-tools">
+          <label for="proposal-2026-search">
+            <span>Buscar por número, assunto ou autoria</span>
+            <input id="proposal-2026-search" type="search" placeholder="Ex.: 93/2026, educação, Iriel…" autocomplete="off">
+          </label>
+          <label for="proposal-2026-status">
+            <span>Situação informada</span>
+            <select id="proposal-2026-status">
+              <option value="">Todas as situações</option>
+              <option value="approved">Aprovadas</option>
+              <option value="discussion">Em discussão</option>
+              <option value="rejected">Rejeitadas</option>
+              <option value="other">Outras movimentações</option>
+            </select>
+          </label>
+        </div>
+
+        <p id="proposal-2026-count" class="recent-proposals-count" aria-live="polite">Carregando propostas de 2026…</p>
+        <div id="proposal-2026-list" class="recent-proposals-list" aria-live="polite">
+          <p class="loading">Carregando registros da Câmara…</p>
+        </div>
+        <button id="proposal-2026-more" class="recent-proposals-more" type="button" hidden>Ver mais propostas</button>
+        <p id="proposal-2026-scope" class="recent-proposals-scope">A seleção reúne registros localizados em notícias oficiais da Câmara. A data exibida é a da notícia, não necessariamente a data de protocolo. Não representa o histórico completo de 2026.</p>
+      </section>
+
       <div class="locality-filter-bar">
         <label class="locality-select-label">
           <span>Bairro</span>
@@ -405,5 +440,7 @@
   <script src="orcamento-ui.js"></script>
   <script src="layout-ui.js"></script>
   <script src="radar-insights.js"></script>
+  <script src="propostas-2026.js"></script>
+  <script src="propostas-2026-ui.js"></script>
 </body>
 </html>
