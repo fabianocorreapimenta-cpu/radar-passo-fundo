@@ -42,6 +42,15 @@
     members.map(member => [normalize(member.name), member])
   );
 
+  // URLs das fotos ligadas diretamente aos perfis oficiais da Câmara.
+  const officialPortraits = new Map([
+    ["iriel dallacort sachet", "https://camarapf.rs.gov.br/uploads/vereador/93931/media_Q0lL_Onrye43T1eaggLLQZiuDb1eG8pl.jpeg"],
+    ["nharam vieira de carvalho", "https://www.camarapf.rs.gov.br/uploads/vereador/64180/media_SYcp8dXUvmvHYjCW43-xHft5sMV_csX0.jpg"],
+    ["cicero martins", "https://www.camarapf.rs.gov.br/uploads/vereador/64110/media_LY_-ehCa8cwNNlPbls7n2egYHuy8PESZ.jpg"],
+    ["ada cristina munaretto", "https://www.camarapf.rs.gov.br/uploads/vereador/64109/media_B-lIZA_4CEysW65IM_WzwbqzYOFbmsXq.jpg"],
+    ["diego milani", "https://www.camarapf.rs.gov.br/uploads/vereador/85361/media_lkiCiVpdbrZzvR_94xGu2G219Q6rYudX.jpg"]
+  ]);
+
   const initials = name => String(name || "")
     .split(/\s+/)
     .filter(Boolean)
@@ -49,6 +58,28 @@
     .map(part => part[0])
     .join("")
     .toLocaleUpperCase("pt-BR");
+
+  function makeAvatar(name) {
+    const avatar = make("span", "insights-avatar", initials(name));
+    avatar.setAttribute("aria-hidden", "true");
+    return avatar;
+  }
+
+  function makePortrait(name) {
+    const src = officialPortraits.get(normalize(name));
+    if (!src) return makeAvatar(name);
+
+    const image = make("img", "insights-avatar insights-photo");
+    image.src = src;
+    image.alt = "Foto oficial de " + name;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.referrerPolicy = "no-referrer";
+    image.addEventListener("error", () => {
+      image.replaceWith(makeAvatar(name));
+    }, { once: true });
+    return image;
+  }
 
   function renderAuthors() {
     authorsNode.replaceChildren();
@@ -65,8 +96,7 @@
       const member = profileByName.get(normalize(name));
       const row = make("div", "insights-author-row");
       const identity = make("div", "insights-author-identity");
-      const avatar = make("span", "insights-avatar", initials(name));
-      avatar.setAttribute("aria-hidden", "true");
+      const avatar = makePortrait(name);
 
       const copy = make("span", "insights-author-copy");
       const nameNode = member?.profile
