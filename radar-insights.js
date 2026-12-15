@@ -173,16 +173,19 @@
   function renderScope() {
     const proposalItems = proposals?.items || [];
     const localityItems = localities?.items || [];
-    const agendaLabels = [...new Set(proposalItems.map(item => item.sourceLabel).filter(Boolean))];
+    const sourceCounts = proposals?.sourceCounts || {};
+    const sourceSummary = Object.entries(sourceCounts)
+      .map(([label, total]) => total + " matérias da " + label)
+      .join("; ");
     const identified = localityItems.filter(item => item.neighborhood && item.neighborhood.trim()).length;
 
     totalNode.textContent = proposalItems.length.toLocaleString("pt-BR");
 
     if (scopeNode) {
       scopeNode.textContent =
-        proposalItems.length + " matérias em " + agendaLabels.length +
-        " agendas consultadas; " + localityItems.length + " pedidos territoriais na base atual, " +
-        identified + " com bairro identificado. O catálogo não representa todo o histórico da Câmara. " +
+        sourceSummary + ". A análise territorial usa " + localityItems.length +
+        " pedidos da agenda de " + (localities?.sourceDate || "data não informada") +
+        "; " + identified + " têm bairro identificado. O catálogo não representa todo o histórico da Câmara. " +
         "As contagens são registros encontrados, não avaliação de desempenho.";
     }
   }
