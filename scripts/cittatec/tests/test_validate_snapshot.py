@@ -71,6 +71,16 @@ class ValidateSnapshotTests(unittest.TestCase):
         errors, _ = validate_snapshot(data)
         self.assertTrue(any("ID inválido" in error for error in errors))
 
+    def test_unhashable_status_values_do_not_crash(self):
+        data = copy.deepcopy(self.valid)
+        data["items"][0]["status"] = {"unknown": "status"}
+        data["attendances"][0]["status"] = ["present"]
+        data["votes"][0]["choice"] = {"yes": True}
+        errors, _ = validate_snapshot(data)
+        self.assertTrue(any("classificação canônica desconhecida" in error for error in errors))
+        self.assertTrue(any("estado não reconhecido" in error for error in errors))
+        self.assertTrue(any("voto não reconhecido" in error for error in errors))
+
 
 if __name__ == "__main__":
     unittest.main()
