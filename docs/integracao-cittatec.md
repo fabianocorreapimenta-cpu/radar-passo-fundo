@@ -124,7 +124,7 @@ O validador verifica:
 - não contabilização de frequência para sessões que não contam presença;
 - duplicação de registro de presença para a mesma sessão e parlamentar.
 
-A fixture em `scripts/cittatec/fixtures/valid_snapshot.json` é sintética, com prefixo `fixture-`, e não representa dados reais. A suíte de sete testes é executada pelo workflow `.github/workflows/teste-cittatec.yml`.
+A fixture em `scripts/cittatec/fixtures/valid_snapshot.json` é sintética, com prefixo `fixture-`, e não representa dados reais. A suíte de dez testes é executada pelo workflow `.github/workflows/teste-cittatec.yml`.
 
 **Verificação em 15/12/2026:** execução GitHub Actions #2 concluída com sucesso. Os passos de testes automatizados e validação da fixture passaram. Isso comprova somente o contrato offline, não a integração com a API nem a precisão de qualquer dado real.
 
