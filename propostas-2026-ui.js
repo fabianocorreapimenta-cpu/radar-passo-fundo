@@ -87,7 +87,7 @@
     const meta = make("div", "recent-proposal-meta");
     meta.append(
       make("span", "recent-proposal-number", item.type + " " + item.number),
-      make("span", "recent-proposal-date", "Notícia oficial · " + formatDate(item.date))
+      make("span", "recent-proposal-date", (item.sourceKind || "Câmara Municipal") + " · " + formatDate(item.date))
     );
 
     const description = make("p", "recent-proposal-description", item.description);
@@ -95,7 +95,7 @@
     const author = makeAuthor(item.author);
     const actionArea = make("div", "recent-proposal-actions");
     const badge = make("span", "recent-proposal-status status-" + item.statusGroup, item.status);
-    const link = make("a", "recent-proposal-link", "Abrir na Câmara ↗");
+    const link = make("a", "recent-proposal-link", item.sourceKind === "Imprensa local" ? "Abrir notícia de origem ↗" : "Abrir na Câmara ↗");
     link.href = item.sourceUrl;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -132,7 +132,7 @@
     more.hidden = filtered.length <= pageSize;
     more.textContent = expanded ? "Mostrar menos" : "Ver mais propostas";
     if (scope) {
-      scope.textContent = "Seleção montada a partir de notícias oficiais da Câmara publicadas entre " +
+      scope.textContent = "Seleção montada a partir de notícias da Câmara e cobertura local publicadas entre " +
         formatDate(catalog.items.reduce((min, item) => item.date < min ? item.date : min, catalog.items[0].date)) +
         " e " + formatDate(catalog.items.reduce((max, item) => item.date > max ? item.date : max, catalog.items[0].date)) +
         ". A data do card é a publicação da notícia, não necessariamente o protocolo da matéria. A seleção não representa o histórico integral de proposições de 2026.";
