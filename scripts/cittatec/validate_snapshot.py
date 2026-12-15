@@ -142,9 +142,12 @@ def validate_snapshot(payload: Any) -> tuple[list[str], dict[str, int]]:
         if not isinstance(authors, list):
             errors.append(f"items[{i}].author_ids: deve ser uma lista.")
         else:
-            if len(authors) != len(set(authors)):
+            valid_authors = [value.strip() for value in authors if _is_nonempty_string(value)]
+            if len(valid_authors) != len(authors):
+                errors.append(f"items[{i}].author_ids: todos os IDs devem ser textos não vazios.")
+            if len(valid_authors) != len(set(valid_authors)):
                 errors.append(f"items[{i}].author_ids: autores repetidos.")
-            for author_id in authors:
+            for author_id in valid_authors:
                 if author_id not in member_index:
                     errors.append(f"items[{i}].author_ids: parlamentar inexistente ({author_id}).")
 
@@ -152,12 +155,14 @@ def validate_snapshot(payload: Any) -> tuple[list[str], dict[str, int]]:
     for i, attendance in enumerate(attendances):
         session_id = attendance.get("session_external_id")
         member_id = attendance.get("member_external_id")
-        if session_id not in session_index:
-            errors.append(f"attendances[{i}]: sessão inexistente ({session_id}).")
+        session_exists = _is_nonempty_string(session_id) and session_id in session_index
+        member_exists = _is_nonempty_string(member_id) and member_id in member_index
+        if not session_exists:
+            errors.append(f"attendances[{i}]: sessão inexistente ou ID inválido ({session_id}).")
         elif session_index[session_id].get("counts_attendance") is not True:
             errors.append(f"attendances[{i}]: sessão não contabiliza frequência.")
-        if member_id not in member_index:
-            errors.append(f"attendances[{i}]: parlamentar inexistente ({member_id}).")
+        if not member_exists:
+            errors.append(f"attendances[{i}]: parlamentar inexistente ou ID inválido ({member_id}).")
         status = attendance.get("status")
         if status not in ATTENDANCE_STATUSES:
             errors.append(f"attendances[{i}].status: estado não reconhecido ({status}).")
@@ -170,12 +175,12 @@ def validate_snapshot(payload: Any) -> tuple[list[str], dict[str, int]]:
         session_id = vote.get("session_external_id")
         item_id = vote.get("item_external_id")
         member_id = vote.get("member_external_id")
-        if session_id not in session_index:
-            errors.append(f"votes[{i}]: sessão inexistente ({session_id}).")
-        if item_id not in item_index:
-            errors.append(f"votes[{i}]: matéria inexistente ({item_id}).")
-        if member_id not in member_index:
-            errors.append(f"votes[{i}]: parlamentar inexistente ({member_id}).")
+        if not (_is_nonempty_string(session_id) and session_id in session_index):
+            errors.append(f"votes[{i}]: sessão inexistente ou ID inválido ({session_id}).")
+        if not (_is_nonempty_string(item_id) and item_id in item_index):
+            errors.append(f"votes[{i}]: matéria inexistente ou ID inválido ({item_id}).")
+        if not (_is_nonempty_string(member_id) and member_id in member_index):
+            errors.append(f"votes[{i}]: parlamentar inexistente ou ID inválido ({member_id}).")
         if vote.get("choice") not in VOTE_CHOICES:
             errors.append(f"votes[{i}].choice: voto não reconhecido ({vote.get('choice')}).")
         if vote.get("voted_at") is not None and not _valid_date(vote["voted_at"]):
