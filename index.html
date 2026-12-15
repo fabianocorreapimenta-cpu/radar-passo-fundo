@@ -3,112 +3,444 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Radar Passo Fundo: informação pública, política local e fiscalização cidadã.">
-  <meta name="theme-color" content="#10243b">
-  <title>Radar Passo Fundo | Informação que ilumina</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Fiscalização cidadã de Passo Fundo: pedidos nos bairros, matérias legislativas, vereadores e execução orçamentária com fontes oficiais.">
+  <title>Radar Passo Fundo | Fiscalização cidadã e dados oficiais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="topline"><div class="wrap top-inner"><span>PASSO FUNDO • RIO GRANDE DO SUL</span><span>INFORMAÇÃO PÚBLICA, CLARA E ACESSÍVEL</span></div></div>
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#" aria-label="Radar Passo Fundo - início">
-        <span class="brand-mark"><span></span><span></span><span></span></span>
-        <span class="brand-name">RADAR <b>PASSO FUNDO</b><small>TRANSPARÊNCIA E CIDADANIA</small></span>
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Radar Passo Fundo, início">
+        <span class="brand-symbol" aria-hidden="true"><span></span></span>
+        <span class="brand-copy"><strong>Radar Passo Fundo</strong><small>Transparência cidadã, com fonte oficial</small></span>
       </a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ <span>Menu</span></button>
-      <nav id="main-nav" class="main-nav">
-        <a href="#inicio">Início</a><a href="#transparencia">Transparência</a><a href="#legislativo">Legislativo</a><a href="#fontes">Fontes oficiais</a>
+      <nav class="top-nav" aria-label="Navegação principal">
+        <a href="#pedidos-bairros">Seu bairro</a>
+        <a href="#propostas">O trabalho da Câmara</a>
+        <a href="#orcamento">Orçamento</a>
+        <a href="#vereadores">Vereadores</a>
+        <a href="#fontes">De onde vêm os dados</a>
       </nav>
     </div>
   </header>
-  <main>
-    <section class="hero" id="inicio">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="live-dot"></span> UM OLHAR SOBRE A CIDADE</p>
-          <h1>Informação pública.<br><em>Olhar cidadão.</em></h1>
-          <p class="hero-lead">Acompanhe dados, decisões e informações sobre a gestão pública de Passo Fundo em um só lugar.</p>
-          <div class="hero-actions"><a class="btn btn-red" href="#transparencia">Explorar transparência <span>→</span></a><a class="text-link" href="#fontes">Conheça nossas fontes</a></div>
+<main id="inicio">
+  <section class="intro intro-first-screen" aria-labelledby="radar-first-title">
+    <div class="intro-shell">
+      <div class="intro-content">
+        <div class="intro-brand-lockup" aria-label="Radar Passo Fundo">
+          <span class="intro-brand-emblem" aria-hidden="true"><span></span></span>
+          <span class="intro-brand-wordmark">
+            <strong id="radar-first-title">RADAR</strong>
+            <span><b>PASSO</b> FUNDO</span>
+            <small>TRANSPARÊNCIA E CIDADANIA</small>
+          </span>
         </div>
-        <aside class="hero-panel">
-          <div class="panel-kicker">RADAR CIDADÃO <span>01 / PF</span></div>
-          <div class="radar-graphic"><div class="radar-ring ring-one"></div><div class="radar-ring ring-two"></div><div class="radar-ring ring-three"></div><div class="radar-sweep"></div><div class="radar-center">PF</div><i class="point p1"></i><i class="point p2"></i><i class="point p3"></i></div>
-          <p class="panel-caption">Acompanhar. Entender. Participar.</p>
-        </aside>
+
+        <p class="intro-tagline"><strong>Raio-X de Passo Fundo.</strong> Acompanhe os pedidos nos bairros, a atividade da Câmara e a execução dos recursos públicos.</p>
+
+        <article class="hero-feature-card" aria-label="Estimativa de subsídios dos vereadores desde a posse">
+          <p class="hero-feature-kicker">SUBSÍDIOS BRUTOS ESTIMADOS DOS VEREADORES DESDE A POSSE</p>
+          <div class="hero-feature-main">
+            <strong id="stat-subsidy-total">—</strong>
+            <p>Estimativa acumulada para as 21 cadeiras da Câmara, de janeiro de 2025 a novembro de 2026. Não é a soma da folha individual efetivamente paga.</p>
+          </div>
+          <div class="hero-feature-links">
+            <a href="https://www.camarapf.rs.gov.br/transparencia/index" target="_blank" rel="noopener noreferrer">Consultar remunerações e relatórios oficiais ↗</a>
+            <a href="https://www.camarapf.rs.gov.br/noticia/view/9901/camara-aprova-reajuste-do-funcionalismo-municipal" target="_blank" rel="noopener noreferrer">Ver aprovação do reajuste de 3,81% ↗</a>
+          </div>
+        </article>
+
+        <div class="intro-metrics" aria-label="Composição da estimativa de subsídios">
+          <article class="intro-metric intro-metric-blue">
+            <strong id="stat-seat-count">—</strong>
+            <span>cadeiras consideradas</span>
+          </article>
+          <article class="intro-metric intro-metric-pink">
+            <strong id="stat-subsidy-per-seat">—</strong>
+            <span>subsídio mensal por cadeira após reajuste</span>
+          </article>
+          <article class="intro-metric intro-metric-green">
+            <strong id="stat-subsidy-monthly-total">—</strong>
+            <span>subsídios mensais das 21 cadeiras</span>
+          </article>
+          <article class="intro-metric intro-metric-teal">
+            <strong id="stat-subsidy-months">—</strong>
+            <span>meses considerados no cálculo</span>
+          </article>
+        </div>
+
+        <p class="intro-update-note"><span class="intro-update-dot" aria-hidden="true"></span> Estimativa atualizada até novembro de 2026. O reajuste parlamentar de 3,81% foi aprovado em 30 de março de 2026.</p>
+        <details class="hero-method">
+          <summary>Como calculamos este valor?</summary>
+          <p>O cálculo usa 21 cadeiras e o subsídio mensal de R$ 13.812,44 fixado para a legislatura 2025–2028. Para a estimativa, aplica o reajuste de 3,81% aprovado em 30 de março de 2026 a partir de março, como hipótese de cálculo, resultando em R$ 14.338,69 por cadeira/mês. A notícia oficial confirma a aprovação, mas não informa a data exata de início dos efeitos do ato específico; por isso o total é arredondado e apresentado como estimativa.</p>
+          <p>O cálculo considera apenas subsídios mensais brutos regulares. Não inclui 13º, férias e adicional de férias, encargos patronais, diárias, reembolsos, descontos ou outras parcelas. Não equivale à folha de pagamento efetivamente liquidada nem ao custo total da Câmara.</p>
+          <a href="https://www.camarapf.rs.gov.br/uploads/transparencia/82625/VK61vJCoItRMHyDVt0Yu3YGZONUtsp6M.pdf" target="_blank" rel="noopener noreferrer">Abrir relatório do TCE-RS com o subsídio fixado em 2025 ↗</a>
+        </details>
+      </div>
+    </div>
+  </section>
+<section class="section locality-section" id="pedidos-bairros">
+  <div class="container locality-container">
+    <div class="locality-intro">
+      <div>
+        <p class="eyebrow">COMECE POR AQUI</p>
+        <h2>O que pediram pelo seu bairro?</h2>
+        <p class="section-description">Digite o nome do bairro ou da rua. Sem nada digitado, você já vê os registros catalogados da cidade.</p>
+      </div>
+      <div class="locality-live-note"><span class="live-dot"></span><span>Consulta territorial do Radar</span></div>
+    </div>
+
+    <div class="locality-explorer">
+      <label class="locality-search" for="locality-search">
+        <span>Digite o bairro, a rua ou o assunto</span>
+        <span class="locality-input-wrap">
+          <span class="locality-search-icon" aria-hidden="true">⌕</span>
+          <input id="locality-search" type="search" placeholder="Ex.: Vera Cruz, Rua Morom, iluminação…" autocomplete="off">
+          <button id="locality-clear-search" class="locality-clear-search" type="button" aria-label="Limpar busca" hidden>×</button>
+        </span>
+      </label>
+
+      <div class="locality-quick-row">
+        <span class="locality-filter-label">Bairros com registros</span>
+        <div id="locality-quick-filters" class="locality-chips" aria-label="Atalhos de bairros"></div>
+      </div>
+
+      <section class="radar-insights" aria-labelledby="radar-insights-title">
+        <div class="radar-insights-total">
+          <strong id="insights-total">—</strong>
+          <div>
+            <h3 id="radar-insights-title">matérias catalogadas nas agendas consultadas</h3>
+            <p>Registros organizados pelo Radar, com autoria e documento oficial para conferência.</p>
+          </div>
+        </div>
+        <div class="radar-insights-grid">
+          <section class="radar-insights-column" aria-labelledby="insights-authors-title">
+            <h4 id="insights-authors-title">QUEM TEM MAIS MATÉRIAS REGISTRADAS</h4>
+            <div id="insights-authors" class="radar-insights-list"><p class="insights-loading">Carregando autores…</p></div>
+          </section>
+          <section class="radar-insights-column" aria-labelledby="insights-topics-title">
+            <h4 id="insights-topics-title">O QUE MAIS PEDEM</h4>
+            <div id="insights-topics" class="radar-insights-list"><p class="insights-loading">Carregando assuntos…</p></div>
+          </section>
+          <section class="radar-insights-column" aria-labelledby="insights-neighborhoods-title">
+            <h4 id="insights-neighborhoods-title">BAIRROS MAIS CITADOS</h4>
+            <div id="insights-neighborhoods" class="radar-insights-list"><p class="insights-loading">Carregando bairros…</p></div>
+          </section>
+        </div>
+        <p id="insights-scope" class="radar-insights-scope">As quantidades representam somente os dados catalogados no Radar.</p>
+      </section>
+
+
+      <section class="recent-proposals" id="propostas-2026" aria-labelledby="recent-proposals-title">
+        <div class="recent-proposals-heading">
+          <div>
+            <p class="eyebrow">ATIVIDADE LEGISLATIVA · 2026</p>
+            <h3 id="recent-proposals-title">As propostas mais recentes da cidade</h3>
+            <p>Projetos, resoluções e moções mencionados nas notícias oficiais da Câmara. Abra cada registro para consultar a notícia de origem.</p>
+          </div>
+          <span class="recent-proposals-year">2026</span>
+        </div>
+
+        <div class="recent-proposals-tools">
+          <label for="proposal-2026-search">
+            <span>Buscar por número, assunto ou autoria</span>
+            <input id="proposal-2026-search" type="search" placeholder="Ex.: 93/2026, educação, Iriel…" autocomplete="off">
+          </label>
+          <label for="proposal-2026-status">
+            <span>Situação informada</span>
+            <select id="proposal-2026-status">
+              <option value="">Todas as situações</option>
+              <option value="approved">Aprovadas</option>
+              <option value="discussion">Em discussão</option>
+              <option value="rejected">Rejeitadas</option>
+              <option value="other">Outras movimentações</option>
+            </select>
+          </label>
+        </div>
+
+        <p id="proposal-2026-count" class="recent-proposals-count" aria-live="polite">Carregando propostas de 2026…</p>
+        <div id="proposal-2026-list" class="recent-proposals-list" aria-live="polite">
+          <p class="loading">Carregando registros da Câmara…</p>
+        </div>
+        <button id="proposal-2026-more" class="recent-proposals-more" type="button" hidden>Ver mais propostas</button>
+        <p id="proposal-2026-scope" class="recent-proposals-scope">A seleção reúne registros localizados em notícias da Câmara e cobertura jornalística local, incluindo matérias em pauta até 15/12/2026. A origem está identificada em cada card. A data exibida é a da publicação da notícia, não necessariamente a data de protocolo ou da sessão. Não representa o histórico completo de 2026.</p>
+      </section>
+
+      <div class="locality-filter-bar">
+        <label class="locality-select-label">
+          <span>Bairro</span>
+          <select id="locality-neighborhood-filter">
+            <option value="">Todos os bairros</option>
+          </select>
+        </label>
+        <label class="locality-select-label">
+          <span>Assunto</span>
+          <select id="locality-category-filter">
+            <option value="">Todos os assuntos</option>
+          </select>
+        </label>
+        <button id="locality-reset-filters" class="locality-reset" type="button" hidden>Limpar filtros</button>
+      </div>
+
+      <div class="locality-metrics" aria-label="Resumo do catálogo territorial">
+        <div><strong id="locality-total">—</strong><span>pedidos catalogados</span></div>
+        <div><strong id="locality-neighborhood-count">—</strong><span>bairros identificados</span></div>
+        <div><strong id="locality-source-date">—</strong><span>data da agenda consultada</span></div>
+      </div>
+    </div>
+
+    <div class="locality-results-heading">
+      <div>
+        <p class="eyebrow">REGISTROS ENCONTRADOS</p>
+        <h3 id="locality-results-title">A cidade inteira</h3>
+      </div>
+      <p id="locality-hint" class="locality-hint">Mostrando uma seleção inicial. Você pode abrir todos os registros ou refinar a busca.</p>
+    </div>
+    <div id="locality-results" class="locality-results-grid" aria-live="polite" aria-busy="false"></div>
+
+    <div class="repeat-section">
+      <div class="repeat-heading">
+        <div>
+          <p class="eyebrow">LEITURA DOS REGISTROS</p>
+          <h3>Pedidos semelhantes na mesma rua</h3>
+        </div>
+        <p class="repeat-heading-copy">Um jeito de perceber assuntos parecidos nos documentos, sem presumir que a solicitação foi ignorada ou que se repetiu em datas diferentes.</p>
+      </div>
+      <div class="repeat-warning">
+        <strong>Como interpretar</strong>
+        <p>Pedidos semelhantes podem tratar de números, trechos ou serviços diferentes. Os grupos abaixo vêm da mesma agenda de 01/12/2025; portanto, não comprovam repetição em sessões distintas nem informam se a Prefeitura atendeu ou executou os pedidos.</p>
+      </div>
+      <div id="repeat-results" class="repeat-list"></div>
+    </div>
+    <p class="locality-scope">Base atual: 30 pedidos identificados na agenda da 78ª Reunião Plenária Ordinária, de 01/12/2025. A data individual de apresentação de cada protocolo não está disponível neste conjunto; a data indicada é a da agenda consultada. O catálogo ainda não representa todo o histórico da Câmara.</p>
+  </div>
+</section>
+<section class="proposal-catalog section" id="propostas">
+      <div class="container">
+        <p class="eyebrow">O TRABALHO DA CÂMARA</p>
+        <h2>Homenagem ou trabalho?</h2>
+        <p class="catalog-lead">Pedidos, projetos, homenagens e cobranças aparecem organizados por assunto. Abra cada grupo, leia os registros e confira a autoria no documento original.</p>
+
+        <div class="catalog-rule">
+          <strong>Como ler esta seção</strong>
+          <p>Aplicamos a mesma regra a todos: primeiro consideramos o tipo oficial da matéria; quando o objetivo deixa isso mais claro, consideramos também seu conteúdo. O nome original do documento é mantido e a categoria simples serve apenas para facilitar a consulta.</p>
+          <ul>
+            <li><b>Pedidos de melhorias e serviços:</b> indicações e pedidos de providências.</li>
+            <li><b>Perguntas e cobranças:</b> pedidos de informação.</li>
+            <li><b>Homenagens:</b> pesar, reconhecimento, medalhas e honrarias.</li>
+            <li><b>Propostas de lei:</b> projetos de lei, de lei complementar e de resolução.</li>
+            <li><b>Outros assuntos:</b> moções de apoio e justificativas administrativas.</li>
+          </ul>
+        </div>
+
+        <label class="catalog-search">
+          <span>Buscar por assunto, número ou autoria</span>
+          <input id="proposal-search" type="search" placeholder="Ex.: iluminação, Rua Morom, Ada, 2449/2025" autocomplete="off">
+        </label>
+        <p id="proposal-result-count" class="result-count" aria-live="polite">Carregando matérias…</p>
+        <div id="proposal-groups" class="proposal-groups">
+          <p class="loading">Carregando matérias…</p>
+        </div>
+        <p class="catalog-scope">Este catálogo reúne 60 registros que já constam na base atual do Radar: matérias listadas na agenda da 78ª Reunião Plenária Ordinária, de 01/12/2025, e um projeto listado na agenda da 48ª Reunião Plenária Ordinária, de 17/08/2026. Não representa, por enquanto, todo o histórico de matérias da Câmara.</p>
       </div>
     </section>
-    <section class="ticker"><div class="wrap ticker-inner"><strong>RADAR EM FOCO</strong><span>Dados públicos organizados para facilitar o acompanhamento da cidade.</span><span class="ticker-tag">PORTAL EM CONSTRUÇÃO</span></div></section>
-    <section class="section wrap" id="transparencia">
-      <div class="section-heading"><div><p class="eyebrow red">TRANSPARÊNCIA</p><h2>O que você quer acompanhar?</h2></div><p>Consulte informações públicas com contexto, organização e indicação das fontes originais.</p></div>
-      <div class="feature-grid">
-        <a class="feature-card" href="#legislativo"><span class="card-icon">§</span><h3>Atividade legislativa</h3><p>Projetos, proposições, tramitações e votações do Legislativo municipal.</p><span class="card-arrow">Explorar seção ↗</span></a>
-        <a class="feature-card" href="#despesas"><span class="card-icon">R$</span><h3>Despesas públicas</h3><p>Informações sobre gastos, diárias, contratos e execução orçamentária.</p><span class="card-arrow">Explorar seção ↗</span></a>
-        <a class="feature-card" href="#fontes"><span class="card-icon">◎</span><h3>Fontes oficiais</h3><p>Acesse os portais e documentos de origem usados na consulta dos dados.</p><span class="card-arrow">Consultar fontes ↗</span></a>
+
+<section class="section budget-section" id="orcamento">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">TRANSPARÊNCIA FINANCEIRA</p>
+        <h2>Como o orçamento está sendo executado?</h2>
+      </div>
+      <p class="section-description">Compare a dotação atualizada, os valores empenhados, liquidados e pagos por órgão municipal, com seleção do exercício e do mês de referência.</p>
+    </div>
+
+    <p class="budget-intro">Os dados abaixo vêm de arquivos exportados do Portal da Transparência da Prefeitura. O painel organiza os registros para facilitar a consulta; a fonte oficial continua sendo a referência para conferência e atualização.</p>
+
+    <div class="budget-source-note">
+      <div class="budget-source-copy">
+        <strong>Fonte oficial: Prefeitura de Passo Fundo</strong>
+        <p>O Portal da Transparência disponibiliza consultas de despesas por órgão, despesas por grupo, contratos, pagamentos e outras informações financeiras.</p>
+      </div>
+      <a class="budget-source-link" href="https://www.pmpf.rs.gov.br/transparencia/" target="_blank" rel="noopener noreferrer">Abrir Portal da Transparência ↗</a>
+    </div>
+
+    <div class="budget-dashboard" id="budget-dashboard">
+      <div class="budget-controls">
+        <label for="budget-year">
+          Exercício
+          <select id="budget-year"><option value="">Carregando…</option></select>
+        </label>
+        <label for="budget-month">
+          Dados acumulados até
+          <select id="budget-month"><option value="">Carregando…</option></select>
+        </label>
+        <label for="budget-search">
+          Buscar órgão
+          <input id="budget-search" type="search" placeholder="Ex.: Saúde, Educação, Obras" autocomplete="off">
+        </label>
+        <label for="budget-sort">
+          Ordenar por
+          <select id="budget-sort">
+            <option value="paid">Maior valor pago</option>
+            <option value="updated_budget">Maior dotação atualizada</option>
+            <option value="committed">Maior valor empenhado</option>
+            <option value="executed_percent">Maior percentual executado</option>
+            <option value="organ">Nome do órgão</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="budget-summary" aria-label="Referência dos dados">
+        <div class="budget-metric"><strong id="budget-period-label">—</strong><span>Período consultado</span></div>
+        <div class="budget-metric"><strong id="budget-organ-count">—</strong><span>Órgãos com registro</span></div>
+        <div class="budget-metric"><strong id="budget-portal-date">—</strong><span>Atualização informada pelo portal</span></div>
+        <div class="budget-metric"><strong id="budget-imported-date">—</strong><span>Importação no Radar</span></div>
+      </div>
+
+      <p id="budget-status" class="budget-status" role="status" aria-live="polite">Preparando consulta…</p>
+      <button id="budget-retry" class="budget-retry" type="button" hidden>Tentar novamente</button>
+
+      <p id="budget-results-count" class="budget-results-count" aria-live="polite">Carregando órgãos…</p>
+      <div class="budget-table-wrap">
+        <table class="budget-table">
+          <caption>Valores em reais (R$). A coluna “% executado” reproduz o percentual informado no arquivo de origem.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Órgão</th>
+              <th scope="col">Dotação atualizada</th>
+              <th scope="col">Empenhado</th>
+              <th scope="col">Liquidado</th>
+              <th scope="col">Pago</th>
+              <th scope="col">% executado</th>
+            </tr>
+          </thead>
+          <tbody id="budget-rows">
+            <tr><td class="budget-empty-cell" colspan="6">Carregando dados orçamentários…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="budget-caveat">Os valores são acumulados no exercício até o mês selecionado, não despesas isoladas daquele mês. O Radar não calcula um total geral somando os órgãos; cada linha deve ser conferida em seu contexto e na fonte oficial.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section council-section" id="vereadores">
+      <div class="container">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">UM POR UM</p>
+          <h2>Os vereadores</h2>
+        </div>
+        <p class="section-description">Busque por nome ou partido, veja a situação parlamentar e abra os registros oficiais.</p>
+        <p class="composition-note">Cadastro local em revisão: há diferenças entre os nomes e situações armazenados no Radar e a composição exibida pela Câmara. Confira o perfil oficial para confirmar a situação atual de cada parlamentar.</p>
+      </div>
+
+      <div class="filters">
+        <label class="search-field">
+          <span>Buscar por nome</span>
+          <input id="search" type="search" placeholder="Ex.: nome ou partido" autocomplete="off">
+        </label>
+        <label class="status-field">
+          <span>Situação</span>
+          <select id="status-filter">
+            <option value="todos">Todos</option>
+            <option value="titular">Titulares</option>
+            <option value="licenciado">Licenciado</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="result-count" class="result-count" aria-live="polite">Carregando lista oficial…</p>
+      <div id="council-list" class="council-list">
+        <p class="loading">Carregando vereadores…</p>
+      </div>
+      <div id="empty-state" class="empty-state" hidden>Nenhum vereador encontrado com esse filtro.</div>
+          </div>
+    </section>
+<section class="section attendance-section" id="presencas">
+      <div class="container">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PRESENÇA NAS SESSÕES</p>
+          <h2>O que está confirmado até agora?</h2>
+        </div>
+        <p class="section-description">Exibimos somente uma lista nominal publicada na página oficial de uma reunião específica. Não calculamos percentuais nem transformamos dados ausentes em faltas.</p>
+      </div>
+      <div id="attendance-latest" class="attendance-panel" aria-live="polite">
+        <div class="attendance-empty"><strong>Carregando o último registro validado…</strong></div>
+      </div>
+          </div>
+    </section>
+<section class="how-section" id="como-consultar">
+      <div class="container section">
+        <p class="eyebrow">TRANSPARÊNCIA</p>
+        <h2>De onde vêm os números</h2>
+        <div class="explain-grid">
+          <article>
+            
+            <h3>Presença</h3>
+            <p>Mostra quem participou de cada reunião da Câmara. Consulte as páginas das sessões e suas atas.</p>
+            <a href="https://www.camarapf.rs.gov.br/plenaria" target="_blank" rel="noopener noreferrer">Ver reuniões e atas oficiais ↗</a>
+          </article>
+          <article>
+            
+            <h3>Propostas</h3>
+            <p>São pedidos, projetos e outras matérias registrados pelo vereador. Consulte o sistema legislativo oficial.</p>
+            <a href="https://cmpf.cittatec.com.br/portal-legislativo/" target="_blank" rel="noopener noreferrer">Abrir Portal Legislativo ↗</a>
+          </article>
+          <article>
+            
+            <h3>Votos</h3>
+            <p>Quando a votação é nominal, o documento pode mostrar o voto de cada parlamentar. Consulte a ata da sessão.</p>
+            <a href="https://www.camarapf.rs.gov.br/plenaria" target="_blank" rel="noopener noreferrer">Consultar atas oficiais ↗</a>
+          </article>
+        </div>
+        <p class="data-limit">O Radar não inventa totais. Quando não há uma base oficial consolidada ou uma confirmação suficiente, mostramos a limitação e encaminhamos você ao documento original.</p>
       </div>
     </section>
-   
-<section class="section wrap" id="despesas">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow red">TRANSPARÊNCIA FINANCEIRA</p>
-      <h2>Para onde vai o dinheiro público?</h2>
-    </div>
-    <p>
-      Acompanhe a execução do orçamento municipal,
-      os valores previstos e os pagamentos realizados.
-    </p>
-  </div>
+<section class="section sources-section" id="fontes">
+      <div class="container">
 
-  <div class="source-note">
-    <span class="source-symbol">R$</span>
-    <div>
-      <h3>Execução orçamentária por órgão</h3>
-      <p>Dados provenientes do Portal da Transparência de Passo Fundo.</p>
-    </div>
-  </div>
-
-  <div id="budget-summary">
-    <p>Carregando dados orçamentários...</p>
-  </div>
-
-  <p class="disclaimer">
-    Consulte sempre a fonte oficial para conferir os dados e
-    sua atualização.
-  </p>
-</section>
- 
-<section class="section wrap" id="vereadores">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow red">REPRESENTANTES MUNICIPAIS</p>
-      <h2>Quem representa Passo Fundo?</h2>
-    </div>
-    <p>
-      Conheça os vereadores e acompanhe suas informações públicas.
-    </p>
-  </div>
-
-  <div id="council-members-list" class="feature-grid">
-    
-
-  <div id="council-members-list" class="feature-grid">
-    <p>Carregando vereadores...</p>
-  </div>
-</section>
-
-    <section class="legislative-band" id="legislativo"><div class="wrap band-grid"><div><p class="eyebrow">ACOMPANHAMENTO DO LEGISLATIVO</p><h2>Decisões que impactam<br>a vida na cidade.</h2><p>O Radar vai reunir informações sobre representantes, mandatos, comissões, matérias e votações, sempre com referência às fontes oficiais.</p><a class="btn btn-light" href="#fontes">Ver fontes de consulta <span>→</span></a></div><div class="band-stamp"><span>PF</span><small>PASSO FUNDO<br>RS • BRASIL</small></div></div></section>
-    <section class="section wrap sources" id="fontes">
-      <div class="section-heading"><div><p class="eyebrow red">CONFIANÇA E RASTREABILIDADE</p><h2>Informação com origem.</h2></div><p>O compromisso do Radar é indicar de onde cada informação foi obtida e quando foi consultada.</p></div>
-      <div class="source-note"><span class="source-symbol">↗</span><div><h3>Fontes oficiais em primeiro lugar</h3><p>Os dados publicados deverão ser acompanhados de links para os portais, documentos ou bases oficiais correspondentes.</p></div><span class="source-status">PRINCÍPIO EDITORIAL</span></div>
-      
-<div id="sources-list" class="sources-list">
-  <p>Carregando fontes oficiais...</p>
-</div>
-<p class="disclaimer">Esta é a versão inicial de apresentação. Os painéis e registros serão ativados após a integração e validação dos dados. Nenhum número demonstrativo é apresentado como dado oficial.</p>
+      <p class="eyebrow">ORIGEM DAS INFORMAÇÕES</p>
+      <h2>Fontes oficiais</h2>
+      <div class="source-list">
+        <a href="https://www.camarapf.rs.gov.br/vereador" target="_blank" rel="noopener noreferrer"><span><strong>Composição e perfis dos vereadores</strong><small>Lista de titulares e licenciados, com acesso ao perfil de cada pessoa.</small></span><b>↗</b></a>
+        <a href="https://www.camarapf.rs.gov.br/plenaria" target="_blank" rel="noopener noreferrer"><span><strong>Reuniões plenárias</strong><small>Datas das sessões, atas, pautas e documentos anexos.</small></span><b>↗</b></a>
+        <a href="https://cmpf.cittatec.com.br/portal-legislativo/" target="_blank" rel="noopener noreferrer"><span><strong>Portal Legislativo</strong><small>Consulta de matérias e registros legislativos.</small></span><b>↗</b></a>
+        <a href="https://www.pmpf.rs.gov.br/transparencia/" target="_blank" rel="noopener noreferrer"><span><strong>Portal da Transparência da Prefeitura</strong><small>Despesas por órgão, despesas por grupo, contratos, pagamentos e dados financeiros.</small></span><b>↗</b></a>
+        <a href="https://www.camarapf.rs.gov.br/legislatura/view/79/legislatura-20252028-6" target="_blank" rel="noopener noreferrer"><span><strong>Legislatura 2025–2028</strong><small>Período oficial da atual legislatura.</small></span><b>↗</b></a>
+      </div>
+      <p class="disclaimer">O Radar Passo Fundo é um projeto independente. Os registros legislativos são referenciados nas fontes da Câmara Municipal; os dados orçamentários são referenciados no Portal da Transparência da Prefeitura. A ausência de um dado nesta página não significa que a atividade não ocorreu; significa que o Radar ainda não dispõe de um registro oficial consolidado para exibi-lo.</p>
+          </div>
     </section>
-  </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand brand-footer" href="#"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">RADAR <b>PASSO FUNDO</b><small>TRANSPARÊNCIA E CIDADANIA</small></span></a><p>Informação pública para fortalecer a cidadania.</p><span>© <span id="year"></span> Radar Passo Fundo</span></div></footer>
-  <script src="app.js"></script>
+</main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <strong>Radar Passo Fundo</strong>
+      <span>Informações públicas, com links para os documentos oficiais.</span>
+      <a href="#inicio">Voltar ao início ↑</a>
+    </div>
+  </footer>
+
+  <script src="vereadores.js"></script>
+  <script src="presencas.js"></script>
+  <script src="presencas-ui.js"></script>
+  <script src="site.js"></script>
+  <script src="localidades.js"></script>
+  <script src="localidades-ui.js"></script>
+  <script src="propostas.js"></script>
+  <script src="propostas-ui.js"></script>
+  <script src="orcamento-ui.js"></script>
+  <script src="layout-ui.js"></script>
+  <script src="radar-insights.js"></script>
+  <script src="propostas-2026.js"></script>
+  <script src="propostas-2026-ui.js"></script>
 </body>
 </html>
