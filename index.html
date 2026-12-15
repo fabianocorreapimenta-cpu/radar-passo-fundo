@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Consulte os registros oficiais dos vereadores de Passo Fundo: presença nas sessões, propostas apresentadas e votações.">
-  <title>Radar Passo Fundo | Vereadores e registros oficiais</title>
+  <meta name="description" content="Fiscalização cidadã de Passo Fundo: pedidos nos bairros, matérias legislativas, vereadores e execução orçamentária com fontes oficiais.">
+  <title>Radar Passo Fundo | Fiscalização cidadã e dados oficiais</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -21,6 +21,7 @@
       <nav class="top-nav" aria-label="Navegação principal">
         <a href="#pedidos-bairros">Seu bairro</a>
         <a href="#propostas">O trabalho da Câmara</a>
+        <a href="#orcamento">Orçamento</a>
         <a href="#vereadores">Vereadores</a>
         <a href="#fontes">De onde vêm os dados</a>
       </nav>
@@ -157,6 +158,87 @@
         <p class="catalog-scope">Este catálogo reúne 60 registros que já constam na base atual do Radar: matérias listadas na agenda da 78ª Reunião Plenária Ordinária, de 01/12/2025, e um projeto listado na agenda da 48ª Reunião Plenária Ordinária, de 17/08/2026. Não representa, por enquanto, todo o histórico de matérias da Câmara.</p>
       </div>
     </section>
+
+<section class="section budget-section" id="orcamento">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">TRANSPARÊNCIA FINANCEIRA</p>
+        <h2>Como o orçamento está sendo executado?</h2>
+      </div>
+      <p class="section-description">Compare a dotação atualizada, os valores empenhados, liquidados e pagos por órgão municipal, com seleção do exercício e do mês de referência.</p>
+    </div>
+
+    <p class="budget-intro">Os dados abaixo vêm de arquivos exportados do Portal da Transparência da Prefeitura. O painel organiza os registros para facilitar a consulta; a fonte oficial continua sendo a referência para conferência e atualização.</p>
+
+    <div class="budget-source-note">
+      <div class="budget-source-copy">
+        <strong>Fonte oficial: Prefeitura de Passo Fundo</strong>
+        <p>O Portal da Transparência disponibiliza consultas de despesas por órgão, despesas por grupo, contratos, pagamentos e outras informações financeiras.</p>
+      </div>
+      <a class="budget-source-link" href="https://www.pmpf.rs.gov.br/transparencia/" target="_blank" rel="noopener noreferrer">Abrir Portal da Transparência ↗</a>
+    </div>
+
+    <div class="budget-dashboard" id="budget-dashboard">
+      <div class="budget-controls">
+        <label for="budget-year">
+          Exercício
+          <select id="budget-year"><option value="">Carregando…</option></select>
+        </label>
+        <label for="budget-month">
+          Dados acumulados até
+          <select id="budget-month"><option value="">Carregando…</option></select>
+        </label>
+        <label for="budget-search">
+          Buscar órgão
+          <input id="budget-search" type="search" placeholder="Ex.: Saúde, Educação, Obras" autocomplete="off">
+        </label>
+        <label for="budget-sort">
+          Ordenar por
+          <select id="budget-sort">
+            <option value="paid">Maior valor pago</option>
+            <option value="updated_budget">Maior dotação atualizada</option>
+            <option value="committed">Maior valor empenhado</option>
+            <option value="executed_percent">Maior percentual executado</option>
+            <option value="organ">Nome do órgão</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="budget-summary" aria-label="Referência dos dados">
+        <div class="budget-metric"><strong id="budget-period-label">—</strong><span>Período consultado</span></div>
+        <div class="budget-metric"><strong id="budget-organ-count">—</strong><span>Órgãos com registro</span></div>
+        <div class="budget-metric"><strong id="budget-portal-date">—</strong><span>Atualização informada pelo portal</span></div>
+        <div class="budget-metric"><strong id="budget-imported-date">—</strong><span>Importação no Radar</span></div>
+      </div>
+
+      <p id="budget-status" class="budget-status" role="status" aria-live="polite">Preparando consulta…</p>
+      <button id="budget-retry" class="budget-retry" type="button" hidden>Tentar novamente</button>
+
+      <p id="budget-results-count" class="budget-results-count" aria-live="polite">Carregando órgãos…</p>
+      <div class="budget-table-wrap">
+        <table class="budget-table">
+          <caption>Valores em reais (R$). A coluna “% executado” reproduz o percentual informado no arquivo de origem.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Órgão</th>
+              <th scope="col">Dotação atualizada</th>
+              <th scope="col">Empenhado</th>
+              <th scope="col">Liquidado</th>
+              <th scope="col">Pago</th>
+              <th scope="col">% executado</th>
+            </tr>
+          </thead>
+          <tbody id="budget-rows">
+            <tr><td class="budget-empty-cell" colspan="6">Carregando dados orçamentários…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="budget-caveat">Os valores são acumulados no exercício até o mês selecionado, não despesas isoladas daquele mês. O Radar não calcula um total geral somando os órgãos; cada linha deve ser conferida em seu contexto e na fonte oficial.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section council-section" id="vereadores">
       <div class="container">
 
@@ -242,9 +324,10 @@
         <a href="https://www.camarapf.rs.gov.br/vereador" target="_blank" rel="noopener noreferrer"><span><strong>Composição e perfis dos vereadores</strong><small>Lista de titulares e licenciados, com acesso ao perfil de cada pessoa.</small></span><b>↗</b></a>
         <a href="https://www.camarapf.rs.gov.br/plenaria" target="_blank" rel="noopener noreferrer"><span><strong>Reuniões plenárias</strong><small>Datas das sessões, atas, pautas e documentos anexos.</small></span><b>↗</b></a>
         <a href="https://cmpf.cittatec.com.br/portal-legislativo/" target="_blank" rel="noopener noreferrer"><span><strong>Portal Legislativo</strong><small>Consulta de matérias e registros legislativos.</small></span><b>↗</b></a>
+        <a href="https://www.pmpf.rs.gov.br/transparencia/" target="_blank" rel="noopener noreferrer"><span><strong>Portal da Transparência da Prefeitura</strong><small>Despesas por órgão, despesas por grupo, contratos, pagamentos e dados financeiros.</small></span><b>↗</b></a>
         <a href="https://www.camarapf.rs.gov.br/legislatura/view/79/legislatura-20252028-6" target="_blank" rel="noopener noreferrer"><span><strong>Legislatura 2025–2028</strong><small>Período oficial da atual legislatura.</small></span><b>↗</b></a>
       </div>
-      <p class="disclaimer">O Radar Passo Fundo é um projeto independente. A Câmara Municipal é a fonte dos registros. A ausência de um dado nesta página não significa que a atividade não ocorreu; significa que o Radar ainda não dispõe de um registro oficial consolidado para exibi-lo.</p>
+      <p class="disclaimer">O Radar Passo Fundo é um projeto independente. Os registros legislativos são referenciados nas fontes da Câmara Municipal; os dados orçamentários são referenciados no Portal da Transparência da Prefeitura. A ausência de um dado nesta página não significa que a atividade não ocorreu; significa que o Radar ainda não dispõe de um registro oficial consolidado para exibi-lo.</p>
           </div>
     </section>
 </main>
@@ -264,6 +347,7 @@
   <script src="localidades-ui.js"></script>
   <script src="propostas.js"></script>
   <script src="propostas-ui.js"></script>
+  <script src="orcamento-ui.js"></script>
   <script src="layout-ui.js"></script>
 </body>
 </html>
