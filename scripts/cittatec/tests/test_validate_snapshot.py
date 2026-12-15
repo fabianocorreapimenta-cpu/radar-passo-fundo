@@ -57,6 +57,18 @@ class ValidateSnapshotTests(unittest.TestCase):
         errors, _ = validate_snapshot(data)
         self.assertTrue(any("parlamentar duplicado" in error for error in errors))
 
+    def test_malformed_author_reference_does_not_crash(self):
+        data = copy.deepcopy(self.valid)
+        data["items"][0]["author_ids"] = [{"unexpected": "object"}]
+        errors, _ = validate_snapshot(data)
+        self.assertTrue(any("IDs devem ser textos" in error for error in errors))
+
+    def test_malformed_attendance_reference_does_not_crash(self):
+        data = copy.deepcopy(self.valid)
+        data["attendances"][0]["session_external_id"] = {"unexpected": "object"}
+        errors, _ = validate_snapshot(data)
+        self.assertTrue(any("ID inválido" in error for error in errors))
+
 
 if __name__ == "__main__":
     unittest.main()
