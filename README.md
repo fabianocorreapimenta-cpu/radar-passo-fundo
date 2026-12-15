@@ -48,4 +48,4 @@ O projeto é independente e não substitui os portais oficiais.
 - Execução local: `python -m unittest discover -s scripts/cittatec/tests -v`.
 - Workflow de CI: `.github/workflows/teste-cittatec.yml`.
 - Os testes validam IDs, referências, datas, URLs, situações, presença e votos. Ainda não testam a API real, pois falta a resposta de autorização e o mapeamento final do OpenAPI.
-- A execução GitHub Actions #2 passou em 15/12/2026; isso comprova apenas a validação do contrato offline.
+- A execução GitHub Actions #8 passou em 15/12/2026 com os dez testes automatizados; isso comprova apenas a validação do contrato offline.
