@@ -2,7 +2,7 @@
 // A data representa a publicação da notícia oficial, não necessariamente o protocolo da matéria.
 window.RADAR_PROPOSALS_2026 = {
   consultedAt: "14/12/2026",
-  coverage: "Notícias oficiais localizadas entre 21/01/2026 e 16/10/2026",
+  coverage: "Notícias oficiais e cobertura local localizadas entre 21/01/2026 e 08/12/2026",
   completeHistory: false,
   items: [
     {
@@ -494,6 +494,71 @@ window.RADAR_PROPOSALS_2026 = {
       description: "Propõe padronizar a identificação visual dos veículos integrantes do sistema de transporte coletivo urbano e suburbano.",
       author: "Ronaldo Rosa", party: "PSD", status: "Em pauta na Comissão Representativa", statusGroup: "other",
       sourceUrl: "https://camarapf.rs.gov.br/noticia/view/9758/comissao-representativa-realiza-ultima-reuniao-do-primeiro-periodo"
+    }
+,
+    {
+      number: "134/2026", type: "Projeto de Lei", date: "2026-09-30",
+      title: "Denominação da Rua 18 no Loteamento Parque da Cidade",
+      description: "Denomina a via pública municipal conhecida como Rua 18, no Loteamento Parque da Cidade, como Rua Américo de Oliveira Lima, em reconhecimento à sua atuação na música e no tradicionalismo.",
+      author: "Diego Milani", party: "PL", status: "Segunda discussão prévia", statusGroup: "discussion",
+      sourceName: "Câmara Municipal de Passo Fundo", sourceKind: "Câmara Municipal",
+      sourceUrl: "https://www.camarapf.rs.gov.br/noticia/view/10682/camara-acata-vetos-do-executivo-a-ldo-do-proximo-ano"
+    },
+    {
+      number: "135/2026", type: "Projeto de Lei", date: "2026-09-30",
+      title: "Atendimento domiciliar de vacinação e coleta de exames",
+      description: "Estabelece diretrizes para atendimento domiciliar de vacinação e coleta de exames laboratoriais para pessoas com deficiência, mobilidade reduzida e condições específicas de saúde.",
+      author: "Edson Nascimento", party: "Progressistas", status: "Segunda discussão prévia", statusGroup: "discussion",
+      sourceName: "Câmara Municipal de Passo Fundo", sourceKind: "Câmara Municipal",
+      sourceUrl: "https://www.camarapf.rs.gov.br/noticia/view/10682/camara-acata-vetos-do-executivo-a-ldo-do-proximo-ano"
+    },
+    {
+      number: "156/2026", type: "Projeto de Lei", date: "2026-11-12",
+      title: "Novas regras para a destinação da antiga área da Manitowoc",
+      description: "Altera as regras para alienação onerosa, com encargos, do imóvel público municipal da antiga Manitowoc, destinado a atividades industriais e logísticas. A proposta prevê subsídio municipal de até 80% do valor de avaliação, lance mínimo de 20% e possibilidade de locação a terceiros, sob condições.",
+      author: "Poder Executivo Municipal", status: "Encaminhado em regime de urgência; em tramitação", statusGroup: "discussion",
+      sourceName: "GZH Passo Fundo", sourceKind: "Imprensa local",
+      sourceUrl: "https://gauchazh.clicrbs.com.br/passo-fundo/geral/noticia/2026/11/prefeitura-envia-projeto-a-camara-para-flexibilizar-venda-da-antiga-manitowoc-apos-leilao-sem-interessados-cmwdokxr001cv014sx3kbdpoo.html"
+    },
+    {
+      number: "136/2026", type: "Projeto de Lei", date: "2026-11-26",
+      title: "Lei Orçamentária Anual de Passo Fundo para 2027",
+      description: "Estima a receita e autoriza as despesas municipais para 2027, fixando o orçamento em R$ 1.663.510.000,00. A proposta recebeu 16 votos favoráveis e nenhum contrário.",
+      author: "Poder Executivo Municipal", status: "Aprovado por 16 votos favoráveis, nenhum contrário", statusGroup: "approved",
+      sourceName: "Câmara Municipal de Passo Fundo", sourceKind: "Câmara Municipal",
+      sourceUrl: "https://camarapf.rs.gov.br/noticia/view/10823/vereadores-aprovam-lei-orcamentaria-anual-para-2027"
+    },
+    {
+      number: "168/2026", type: "Projeto de Lei", date: "2026-12-02",
+      title: "Regulamentação de auxílio-alimentação aos vereadores",
+      description: "Proposta da Mesa Diretora previa auxílio-alimentação de R$ 92,26 por dia de atividade parlamentar. Em 2 de dezembro, a Mesa Diretora comunicou que solicitou a retirada do projeto, diante de divergências de posicionamento.",
+      author: "Mesa Diretora", status: "Retirada solicitada pela Mesa Diretora", statusGroup: "other",
+      sourceName: "Câmara Municipal de Passo Fundo", sourceKind: "Câmara Municipal",
+      sourceUrl: "https://www.camarapf.rs.gov.br/noticia/view/10847/nota-a-imprensa"
+    },
+    {
+      number: "141/2026", type: "Projeto de Lei", date: "2026-12-08",
+      title: "Programa Prepara",
+      description: "Cria programa de formação e inserção profissional de jovens de 16 a 18 anos nas áreas de Tecnologia da Informação e Tecnologias Portadoras de Futuro. Prevê ciclo de até dez meses, incentivo mensal de R$ 250 e vale-transporte, condicionado à frequência mínima.",
+      author: "Poder Executivo Municipal", status: "Aprovado por unanimidade em 30/11/2026", statusGroup: "approved",
+      sourceName: "Câmara Municipal de Passo Fundo", sourceKind: "Câmara Municipal",
+      sourceUrl: "https://www.camarapf.rs.gov.br/noticia/view/10840/camara-aprova-criacao-de-programas-de-qualificacao-profissional-para-jovens-e-maes-trabalhadoras"
+    },
+    {
+      number: "142/2026", type: "Projeto de Lei", date: "2026-12-08",
+      title: "Programa Mãe Trabalhadora",
+      description: "Cria programa de qualificação e permanência no emprego para mães e responsáveis familiares em situação de vulnerabilidade social que já estejam no mercado formal. Prevê bolsa por até dez meses, limitada a meio salário mínimo, conforme regulamentação.",
+      author: "Poder Executivo Municipal", status: "Aprovado por unanimidade em 30/11/2026", statusGroup: "approved",
+      sourceName: "Câmara Municipal de Passo Fundo", sourceKind: "Câmara Municipal",
+      sourceUrl: "https://www.camarapf.rs.gov.br/noticia/view/10840/camara-aprova-criacao-de-programas-de-qualificacao-profissional-para-jovens-e-maes-trabalhadoras"
+    },
+    {
+      number: "144/2026", type: "Projeto de Lei", date: "2026-12-01",
+      title: "Aquisição de área da FECA para desenvolvimento industrial, logístico e habitacional",
+      description: "Autoriza o Município a adquirir área e pagar indenização decorrente de desapropriação amigável de fração de terreno pertencente à Fundação Educacional da Criança e do Adolescente (FECA), para instalação de indústrias e empresas de logística, habitação de interesse social e equipamentos urbanos.",
+      author: "Poder Executivo Municipal", status: "Aprovado por unanimidade em 30/11/2026", statusGroup: "approved",
+      sourceName: "Rádio Planalto", sourceKind: "Imprensa local",
+      sourceUrl: "https://rdplanalto.com/projeto-mae-trabalhadora-e-aprovado-pelos-vereadores-de-passo-fundo/"
     }
   ]
 };
