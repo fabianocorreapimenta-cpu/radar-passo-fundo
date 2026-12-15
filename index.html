@@ -28,46 +28,65 @@
     </div>
   </header>
 <main id="inicio">
-  <section class="intro">
-    <div class="container hero-layout">
-      <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow">PASSO FUNDO · RIO GRANDE DO SUL</p>
-        <p class="hero-label"><span class="hero-dot"></span> RADAR INDEPENDENTE</p>
-        <h1>O que a Câmara faz pela nossa cidade?</h1>
-        <p class="lead">Encontre pedidos feitos nos bairros, conheça as propostas e consulte os registros de cada vereador.</p>
-        <p class="plain-note">Informação pública, organizada para você conferir. Cada registro aponta para a fonte oficial.</p>
-        <div class="hero-actions">
-          <a class="hero-primary" href="#pedidos-bairros">Buscar meu bairro <span aria-hidden="true">↓</span></a>
-          <a class="hero-secondary" href="#vereadores">Conhecer os vereadores <span aria-hidden="true">↗</span></a>
+  <section class="intro intro-first-screen" aria-labelledby="radar-first-title">
+    <div class="intro-shell">
+      <div class="intro-content">
+        <div class="intro-brand-lockup" aria-label="Radar Passo Fundo">
+          <span class="intro-brand-emblem" aria-hidden="true"><span></span></span>
+          <span class="intro-brand-wordmark">
+            <strong id="radar-first-title">RADAR</strong>
+            <span><b>PASSO</b> FUNDO</span>
+            <small>TRANSPARÊNCIA E CIDADANIA</small>
+          </span>
         </div>
+
+        <p class="intro-tagline"><strong>Raio-X de Passo Fundo.</strong> Acompanhe os pedidos nos bairros, a atividade da Câmara e a execução dos recursos públicos.</p>
+
+        <article class="hero-feature-card" aria-label="Pedidos catalogados nos bairros">
+          <p class="hero-feature-kicker">PEDIDOS REGISTRADOS NOS BAIRROS</p>
+          <div class="hero-feature-main">
+            <strong id="stat-demands-feature">—</strong>
+            <p>pedidos catalogados na agenda da Câmara consultada em 1º de dezembro de 2025.</p>
+          </div>
+        </article>
+
+        <div class="intro-metrics" aria-label="Indicadores do Radar">
+          <article class="intro-metric intro-metric-blue">
+            <strong id="stat-proposals">—</strong>
+            <span>matérias organizadas</span>
+          </article>
+          <article class="intro-metric intro-metric-pink">
+            <strong id="stat-neighborhoods">—</strong>
+            <span>bairros identificados</span>
+          </article>
+          <article class="intro-metric intro-metric-green">
+            <strong>24</strong>
+            <span>órgãos com execução publicada em 2026</span>
+          </article>
+          <article class="intro-metric intro-metric-teal">
+            <strong id="stat-sources">—</strong>
+            <span>fontes para consulta</span>
+          </article>
+        </div>
+
+        <p class="intro-update-note"><span class="intro-update-dot" aria-hidden="true"></span> Última importação orçamentária no Radar: 11 de dezembro de 2026. Agenda territorial consultada: 1º de dezembro de 2025.</p>
       </div>
-      <aside class="hero-aside" aria-label="O que há no Radar">
-        <p class="aside-kicker">COMECE POR AQUI</p>
-        <h2>Um raio-X dos registros públicos.</h2>
-        <p>Consulte o que já está catalogado e abra os documentos originais para conferir.</p>
-        <div class="hero-stats">
-          <div><strong id="stat-demands">—</strong><span>pedidos nos bairros</span><small>no catálogo atual</small></div>
-          <div><strong id="stat-proposals">—</strong><span>matérias organizadas</span><small>nas agendas consultadas</small></div>
-          <div><strong id="stat-sources">—</strong><span>fontes oficiais</span><small>para consulta direta</small></div>
-        </div>
-        <p class="aside-note">A base está em construção. Os números representam apenas os registros já conferidos pelo Radar.</p>
-      </aside>
     </div>
   </section>
 <section class="section locality-section" id="pedidos-bairros">
   <div class="container locality-container">
     <div class="locality-intro">
       <div>
-        <p class="eyebrow">FISCALIZAÇÃO PERTO DE VOCÊ</p>
-        <h2>O que acontece no seu bairro?</h2>
-        <p class="section-description">Consulte pedidos registrados na Câmara por bairro, rua, assunto ou autoria. Sem digitar nada, você já pode explorar os registros catalogados.</p>
+        <p class="eyebrow">COMECE POR AQUI</p>
+        <h2>O que pediram pelo seu bairro?</h2>
+        <p class="section-description">Digite o nome do bairro ou da rua. Sem nada digitado, você já vê os registros catalogados da cidade.</p>
       </div>
       <div class="locality-live-note"><span class="live-dot"></span><span>Consulta territorial do Radar</span></div>
     </div>
 
     <div class="locality-explorer">
       <label class="locality-search" for="locality-search">
-        <span>Busque sua rua, bairro ou assunto</span>
+        <span>Digite o bairro, a rua ou o assunto</span>
         <span class="locality-input-wrap">
           <span class="locality-search-icon" aria-hidden="true">⌕</span>
           <input id="locality-search" type="search" placeholder="Ex.: Vera Cruz, Rua Morom, iluminação…" autocomplete="off">
