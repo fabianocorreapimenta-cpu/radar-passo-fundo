@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "provider": "Cittatec",
+    "collected_at": "2026-12-15T12:00:00-03:00",
+    "fixture_only": true,
+    "note": "Fixture sintética; não representa registros reais da Câmara de Passo Fundo."
+  },
+  "members": [
+    {
+      "external_id": "fixture-member-001",
+      "name": "Parlamentar de teste",
+      "party": "TESTE"
+    }
+  ],
+  "sessions": [
+    {
+      "external_id": "fixture-session-001",
+      "session_type": "Sessão simulada",
+      "held_at": "2026-12-14",
+      "counts_attendance": true,
+      "official_url": "https://cmpf.cittatec.com.br/portal-legislativo/"
+    }
+  ],
+  "items": [
+    {
+      "external_id": "fixture-item-001",
+      "official_number": "PL TESTE 001/2026",
+      "item_type": "Projeto simulado",
+      "title": "Registro de demonstração",
+      "protocol_date": "2026-12-10",
+      "status": "on_agenda",
+      "official_url": "https://cmpf.cittatec.com.br/portal-legislativo/",
+      "author_ids": [
+        "fixture-member-001"
+      ]
+    }
+  ],
+  "attendances": [
+    {
+      "session_external_id": "fixture-session-001",
+      "member_external_id": "fixture-member-001",
+      "status": "present"
+    }
+  ],
+  "votes": [
+    {
+      "external_id": "fixture-vote-001",
+      "session_external_id": "fixture-session-001",
+      "item_external_id": "fixture-item-001",
+      "member_external_id": "fixture-member-001",
+      "choice": "yes",
+      "voted_at": "2026-12-14T19:30:00-03:00"
+    }
+  ]
+}
