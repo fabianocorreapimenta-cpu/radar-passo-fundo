@@ -33,3 +33,10 @@ O projeto é independente e não substitui os portais oficiais.
 - A API exige tenant e token Bearer. O fluxo de token anônimo do portal passa por reCAPTCHA; não foi identificado mecanismo autorizado de autenticação servidor-a-servidor.
 - Até a Câmara/Cittatec fornecer acesso automatizado oficial e a coleta passar pelos testes de qualidade, nenhuma atualização é publicada.
 - Detalhes técnicos e pedido de acesso estão em `docs/integracao-cittatec.md`.
+
+## Painel de execução orçamentária
+- A prévia apresenta dados publicados de execução orçamentária por órgão, com seleção de exercício e mês, busca e ordenação.
+- Os valores são tratados como acumulados no exercício até o mês selecionado (period_type year_to_date); o percentual exibido é o valor informado no CSV de origem.
+- O painel não soma os valores dos órgãos em um total geral.
+- Fonte indicada ao público: Portal da Transparência da Prefeitura de Passo Fundo (https://www.pmpf.rs.gov.br/transparencia/).
+- A consulta pública usa somente linhas com is_published = true; RLS e privilégio SELECT para anon foram verificados. Nenhuma linha ou valor financeiro foi alterado nesta implementação.
