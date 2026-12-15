@@ -45,7 +45,7 @@
     .sort((a, b) => a[0].localeCompare(b[0], "pt-BR"));
   const popularNeighborhoods = [...knownNeighborhoods.entries()]
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR"))
-    .slice(0, 5)
+    .slice(0, 7)
     .map(([name]) => name);
 
   orderedNeighborhoods.forEach(([name, total]) => {
