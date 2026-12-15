@@ -70,7 +70,7 @@
     all.setAttribute("aria-pressed", String(!neighborhoodFilter.value));
     all.addEventListener("click", () => {
       neighborhoodFilter.value = "";
-      render();
+      neighborhoodFilter.dispatchEvent(new Event("change", { bubbles: true }));
     });
     quickFilters.appendChild(all);
 
@@ -80,7 +80,7 @@
       chip.setAttribute("aria-pressed", String(neighborhoodFilter.value === name));
       chip.addEventListener("click", () => {
         neighborhoodFilter.value = name;
-        render();
+        neighborhoodFilter.dispatchEvent(new Event("change", { bubbles: true }));
       });
       quickFilters.appendChild(chip);
     });
@@ -252,7 +252,7 @@
     input.value = "";
     neighborhoodFilter.value = "";
     categoryFilter.value = "";
-    render();
+    neighborhoodFilter.dispatchEvent(new Event("change", { bubbles: true }));
     input.focus();
   });
 
