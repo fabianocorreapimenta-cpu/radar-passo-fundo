@@ -175,7 +175,7 @@
     const localityItems = localities?.items || [];
     const sourceCounts = proposals?.sourceCounts || {};
     const sourceSummary = Object.entries(sourceCounts)
-      .map(([label, total]) => total + " matérias da " + label)
+      .map(([label, total]) => total + (total === 1 ? " matéria da " : " matérias da ") + label)
       .join("; ");
     const identified = localityItems.filter(item => item.neighborhood && item.neighborhood.trim()).length;
 
