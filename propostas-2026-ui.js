@@ -87,7 +87,7 @@
     const meta = make("div", "recent-proposal-meta");
     meta.append(
       make("span", "recent-proposal-number", item.type + " " + item.number),
-      make("span", "recent-proposal-date", (item.sourceKind || "Câmara Municipal") + " · " + formatDate(item.date))
+      make("span", "recent-proposal-date", (item.sourceName || item.sourceKind || "Câmara Municipal") + " · " + formatDate(item.date))
     );
 
     const description = make("p", "recent-proposal-description", item.description);
@@ -127,7 +127,7 @@
     }
 
     count.textContent = "Exibindo " + visible.length + " de " + filtered.length +
-      " registros localizados em notícias oficiais de 2026 (" + items.length + " no catálogo desta seleção).";
+      " registros localizados em notícias da Câmara e cobertura jornalística de 2026 (" + items.length + " no catálogo desta seleção).";
 
     more.hidden = filtered.length <= pageSize;
     more.textContent = expanded ? "Mostrar menos" : "Ver mais propostas";
