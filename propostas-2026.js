@@ -2,7 +2,7 @@
 // A data representa a publicação da notícia oficial, não necessariamente o protocolo da matéria.
 window.RADAR_PROPOSALS_2026 = {
   consultedAt: "14/12/2026",
-  coverage: "Notícias oficiais e cobertura local localizadas entre 21/01/2026 e 08/12/2026",
+  coverage: "Notícias oficiais e cobertura local localizadas entre 21/01/2026 e 14/12/2026",
   completeHistory: false,
   items: [
     {
@@ -552,6 +552,31 @@ window.RADAR_PROPOSALS_2026 = {
       author: "Poder Executivo Municipal", status: "Aprovado por unanimidade em 30/11/2026", statusGroup: "approved",
       sourceName: "Rádio Planalto", sourceKind: "Imprensa local",
       sourceUrl: "https://rdplanalto.com/projeto-mae-trabalhadora-e-aprovado-pelos-vereadores-de-passo-fundo/"
+    }
+,
+    {
+      number: "4/2026", type: "Proposta de Emenda à Lei Orgânica", date: "2026-12-14",
+      title: "Mudanças nas emendas parlamentares individuais e de bancada",
+      description: "Propõe reduzir o limite das emendas parlamentares individuais de 2% para 1,55%, alterar a base de cálculo para a receita corrente líquida do exercício anterior e extinguir as emendas impositivas de bancada, mantendo a destinação obrigatória de metade das emendas individuais para a saúde.",
+      author: "Poder Executivo Municipal", status: "Incluída na pauta para apreciação em 15/12/2026", statusGroup: "discussion",
+      sourceName: "Minuto Notícia", sourceKind: "Imprensa local",
+      sourceUrl: "https://minutonoticia.com.br/2026/12/14/prefeitura-pede-a-camara-autorizacao-de-credito-suplementar-para-custear-folha/"
+    },
+    {
+      number: "165/2026", type: "Projeto de Lei", date: "2026-12-14",
+      title: "Criação do Fundo Municipal de Apoio ao Conselho Comunitário de Segurança",
+      description: "Institui o Fundo Municipal de Apoio ao Conselho Comunitário de Segurança (Fundo CONSEG), definindo finalidades, administração e composição do Conselho Gestor, com participação do Conselho Comunitário de Segurança de Jacarezinho.",
+      author: "Poder Executivo Municipal", status: "Incluído na pauta para apreciação em 15/12/2026", statusGroup: "discussion",
+      sourceName: "Minuto Notícia", sourceKind: "Imprensa local",
+      sourceUrl: "https://minutonoticia.com.br/2026/12/14/prefeitura-pede-a-camara-autorizacao-de-credito-suplementar-para-custear-folha/"
+    },
+    {
+      number: "166/2026", type: "Projeto de Lei", date: "2026-12-14",
+      title: "Crédito suplementar de R$ 1,48 milhão para despesas do Município",
+      description: "Autoriza crédito adicional suplementar de R$ 1.480.000,00 para despesas de pessoal e encargos sociais de servidores efetivos e comissionados em dezembro, PASEP, energia elétrica, água, esgoto e vale-transporte dos servidores municipais.",
+      author: "Poder Executivo Municipal", status: "Incluído na pauta para apreciação em 15/12/2026", statusGroup: "discussion",
+      sourceName: "Minuto Notícia", sourceKind: "Imprensa local",
+      sourceUrl: "https://minutonoticia.com.br/2026/12/14/prefeitura-pede-a-camara-autorizacao-de-credito-suplementar-para-custear-folha/"
     }
   ]
 };
