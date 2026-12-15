@@ -1,8 +1,10 @@
 import copy
 import json
+import sys
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parents[1]))
 from validate_snapshot import validate_snapshot
 
 FIXTURE = Path(__file__).parents[1] / "fixtures" / "valid_snapshot.json"
