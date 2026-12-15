@@ -1,0 +1,40 @@
+name: Teste do painel territorial por bairro
+
+on:
+  push:
+    branches:
+      - redesign-radar-ptlandia
+  pull_request:
+    paths:
+      - "localidades.js"
+      - "localidades-ui.js"
+      - "radar-insights.js"
+      - "index.html"
+      - "scripts/tests/**"
+      - ".github/workflows/teste-painel-bairro.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar-painel:
+    name: Validar seleção e indicadores territoriais
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verificar sintaxe JavaScript
+        run: |
+          node --check localidades-ui.js
+          node --check radar-insights.js
+
+      - name: Testar recortes por bairro
+        run: node scripts/tests/test-locality-insights.mjs
