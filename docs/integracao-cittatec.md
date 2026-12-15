@@ -109,6 +109,34 @@ Essas extensões são uma proposta de projeto, não uma migração já aplicada.
 - RLS, privilégios e fluxo de revisão/publicação testados;
 - histórico de sincronizações e links de evidência disponível para auditoria.
 
-## 6. Próxima ação pendente
+
+## 6. Preparação offline já implementada
+
+A branch contém um validador de contrato intermediário em `scripts/cittatec/validate_snapshot.py`. Ele não presume os nomes de propriedades da API. O adapter que converte os nomes reais do OpenAPI para o contrato do Radar será feito após receber a confirmação de rotas e permissões.
+
+O validador verifica:
+
+- IDs externos obrigatórios e sem duplicação;
+- referências entre autoria, parlamentar, sessão, matéria, presença e voto;
+- datas ISO 8601, preservando fuso quando houver horário;
+- domínios HTTPS institucionais nas URLs oficiais;
+- situação legislativa e estado de presença em classificações explícitas;
+- não contabilização de frequência para sessões que não contam presença;
+- duplicação de registro de presença para a mesma sessão e parlamentar.
+
+A fixture em `scripts/cittatec/fixtures/valid_snapshot.json` é sintética, com prefixo `fixture-`, e não representa dados reais. A suíte de sete testes é executada pelo workflow `.github/workflows/teste-cittatec.yml`.
+
+**Verificação em 15/12/2026:** execução GitHub Actions #2 concluída com sucesso. Os passos de testes automatizados e validação da fixture passaram. Isso comprova somente o contrato offline, não a integração com a API nem a precisão de qualquer dado real.
+
+Comandos locais:
+```bash
+python -m unittest discover -s scripts/cittatec/tests -v
+python scripts/cittatec/validate_snapshot.py scripts/cittatec/fixtures/valid_snapshot.json
+```
+
+O validador não faz chamadas de rede, não lê credenciais, não escreve no Supabase e não publica registros.
+
+## 7. Próxima ação pendente
+
 
 Assim que a Câmara/Cittatec responder, validar o tenant, a autenticação, os escopos e a documentação das rotas. Só então implementar o cliente API específico, preparar a migration necessária e fazer uma primeira coleta em modo somente leitura.
