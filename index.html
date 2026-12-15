@@ -113,24 +113,35 @@
         <div class="radar-insights-total">
           <strong id="insights-total">—</strong>
           <div>
-            <h3 id="radar-insights-title">matérias catalogadas nas agendas consultadas</h3>
-            <p>Registros organizados pelo Radar, com autoria e documento oficial para conferência.</p>
+            <h3 id="radar-insights-title">pedidos territoriais identificados na cidade</h3>
+            <p id="radar-insights-description">Selecione um bairro para ver quem apresentou pedidos e quais assuntos aparecem nos registros.</p>
           </div>
         </div>
         <div class="radar-insights-grid">
           <section class="radar-insights-column" aria-labelledby="insights-authors-title">
-            <h4 id="insights-authors-title">QUEM TEM MAIS MATÉRIAS REGISTRADAS</h4>
+            <h4 id="insights-authors-title">QUEM MAIS APRESENTOU PEDIDOS</h4>
             <div id="insights-authors" class="radar-insights-list"><p class="insights-loading">Carregando autores…</p></div>
           </section>
           <section class="radar-insights-column" aria-labelledby="insights-topics-title">
-            <h4 id="insights-topics-title">O QUE MAIS PEDEM</h4>
+            <h4 id="insights-topics-title">O QUE MAIS PEDEM NO BAIRRO</h4>
             <div id="insights-topics" class="radar-insights-list"><p class="insights-loading">Carregando assuntos…</p></div>
           </section>
-          <section class="radar-insights-column" aria-labelledby="insights-neighborhoods-title">
-            <h4 id="insights-neighborhoods-title">BAIRROS MAIS CITADOS</h4>
-            <div id="insights-neighborhoods" class="radar-insights-list"><p class="insights-loading">Carregando bairros…</p></div>
-          </section>
+
         </div>
+    <div class="repeat-section">
+      <div class="repeat-heading">
+        <div>
+          <p class="eyebrow">LEITURA DOS REGISTROS</p>
+          <h3>Pedidos semelhantes encontrados na mesma rua</h3>
+        </div>
+        <p class="repeat-heading-copy">Registros próximos no mesmo bairro e na mesma rua, com ligação direta para os documentos oficiais.</p>
+      </div>
+      <div class="repeat-warning">
+        <strong>Como interpretar</strong>
+        <p>Pedidos semelhantes podem tratar de números, trechos ou serviços diferentes. Os grupos abaixo vêm da mesma agenda de 01/12/2025. Eles não comprovam repetição em sessões distintas, nem informam se a Prefeitura atendeu ou executou os pedidos.</p>
+      </div>
+      <div id="repeat-results" class="repeat-list"></div>
+    </div>
         <p id="insights-scope" class="radar-insights-scope">As quantidades representam somente os dados catalogados no Radar.</p>
       </section>
 
@@ -202,20 +213,6 @@
     </div>
     <div id="locality-results" class="locality-results-grid" aria-live="polite" aria-busy="false"></div>
 
-    <div class="repeat-section">
-      <div class="repeat-heading">
-        <div>
-          <p class="eyebrow">LEITURA DOS REGISTROS</p>
-          <h3>Pedidos semelhantes na mesma rua</h3>
-        </div>
-        <p class="repeat-heading-copy">Um jeito de perceber assuntos parecidos nos documentos, sem presumir que a solicitação foi ignorada ou que se repetiu em datas diferentes.</p>
-      </div>
-      <div class="repeat-warning">
-        <strong>Como interpretar</strong>
-        <p>Pedidos semelhantes podem tratar de números, trechos ou serviços diferentes. Os grupos abaixo vêm da mesma agenda de 01/12/2025; portanto, não comprovam repetição em sessões distintas nem informam se a Prefeitura atendeu ou executou os pedidos.</p>
-      </div>
-      <div id="repeat-results" class="repeat-list"></div>
-    </div>
     <p class="locality-scope">Base atual: 30 pedidos identificados na agenda da 78ª Reunião Plenária Ordinária, de 01/12/2025. A data individual de apresentação de cada protocolo não está disponível neste conjunto; a data indicada é a da agenda consultada. O catálogo ainda não representa todo o histórico da Câmara.</p>
   </div>
 </section>
