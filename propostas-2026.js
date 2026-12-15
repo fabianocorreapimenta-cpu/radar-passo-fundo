@@ -6,13 +6,6 @@ window.RADAR_PROPOSALS_2026 = {
   completeHistory: false,
   items: [
     {
-      number: "136/2026", type: "Projeto de Lei", date: "2026-10-16",
-      title: "Lei Orçamentária Anual de Passo Fundo para 2027",
-      description: "Proposta do Executivo estima a receita e autoriza as despesas do Município para 2027, em valor aproximado de R$ 1,66 bilhão.",
-      author: "Poder Executivo Municipal", status: "Em análise e relatoria", statusGroup: "other",
-      sourceUrl: "https://www.camarapf.rs.gov.br/noticia/view/10709/vereador-iriel-sachet-e-relator-do-orcamento-de-passo-fundo-para-2027"
-    },
-    {
       number: "93/2026", type: "Projeto de Lei", date: "2026-10-14",
       title: "Programa Municipal Passo Fundo em Movimento",
       description: "Institui como política permanente o programa de atividades físicas orientadas em academias ao ar livre, praças, parques e demais espaços públicos.",
