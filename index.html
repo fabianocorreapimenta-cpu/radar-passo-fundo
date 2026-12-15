@@ -54,41 +54,80 @@
     </div>
   </section>
 <section class="section locality-section" id="pedidos-bairros">
-      <div class="container">
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">COMECE PELO SEU BAIRRO</p>
-          <h2>O que pediram perto de você?</h2>
-        </div>
-        <p class="section-description">Pesquise uma rua ou bairro e veja os pedidos que aparecem nos documentos oficiais da Câmara.</p>
+  <div class="container locality-container">
+    <div class="locality-intro">
+      <div>
+        <p class="eyebrow">FISCALIZAÇÃO PERTO DE VOCÊ</p>
+        <h2>O que acontece no seu bairro?</h2>
+        <p class="section-description">Consulte pedidos registrados na Câmara por bairro, rua, assunto ou autoria. Sem digitar nada, você já pode explorar os registros catalogados.</p>
       </div>
+      <div class="locality-live-note"><span class="live-dot"></span><span>Consulta territorial do Radar</span></div>
+    </div>
 
-      <label class="locality-search">
-        <span>Qual é o seu bairro ou sua rua?</span>
-        <input id="locality-search" type="search" placeholder="Ex.: Vera Cruz, São José, Rua Morom…" autocomplete="off">
+    <div class="locality-explorer">
+      <label class="locality-search" for="locality-search">
+        <span>Busque sua rua, bairro ou assunto</span>
+        <span class="locality-input-wrap">
+          <span class="locality-search-icon" aria-hidden="true">⌕</span>
+          <input id="locality-search" type="search" placeholder="Ex.: Vera Cruz, Rua Morom, iluminação…" autocomplete="off">
+          <button id="locality-clear-search" class="locality-clear-search" type="button" aria-label="Limpar busca" hidden>×</button>
+        </span>
       </label>
-      <p class="locality-hint">A busca consulta os 30 pedidos já catalogados e seus documentos oficiais.</p>
-      <div id="locality-results" aria-live="polite">
-        <div class="locality-empty"><strong>Comece digitando um bairro ou uma rua.</strong><span>Os pedidos encontrados aparecerão aqui com autoria, local, data da agenda e link para o documento original.</span></div>
+
+      <div class="locality-quick-row">
+        <span class="locality-filter-label">Bairros com registros</span>
+        <div id="locality-quick-filters" class="locality-chips" aria-label="Atalhos de bairros"></div>
       </div>
 
-      <div class="repeat-section">
-        <div class="section-heading compact-heading">
-          <div>
-            <p class="eyebrow">O PROBLEMA QUE VOLTA</p>
-            <h2>Pedidos parecidos, lado a lado</h2>
-          </div>
-        </div>
-        <div class="repeat-warning">
-          <strong>Importante</strong>
-          <p>Um pedido repetido não prova que a Prefeitura ignorou a solicitação. Os registros podem tratar de números diferentes da mesma rua, trechos, períodos ou serviços distintos. Esta consulta mostra pedidos apresentados, não comprova se foram atendidos ou executados.</p>
-        </div>
-        <div id="repeat-results" class="repeat-list"></div>
+      <div class="locality-filter-bar">
+        <label class="locality-select-label">
+          <span>Bairro</span>
+          <select id="locality-neighborhood-filter">
+            <option value="">Todos os bairros</option>
+          </select>
+        </label>
+        <label class="locality-select-label">
+          <span>Assunto</span>
+          <select id="locality-category-filter">
+            <option value="">Todos os assuntos</option>
+          </select>
+        </label>
+        <button id="locality-reset-filters" class="locality-reset" type="button" hidden>Limpar filtros</button>
       </div>
-      <p class="locality-scope">Os pedidos desta primeira consulta foram identificados na agenda da 78ª Reunião Plenária Ordinária, realizada em 01/12/2025. A base atual não informa a data individual de apresentação de cada protocolo; por isso, a data exibida é a data da agenda consultada. Este catálogo ainda não representa todo o histórico da Câmara.</p>
-          </div>
-    </section>
+
+      <div class="locality-metrics" aria-label="Resumo do catálogo territorial">
+        <div><strong id="locality-total">—</strong><span>pedidos catalogados</span></div>
+        <div><strong id="locality-neighborhood-count">—</strong><span>bairros identificados</span></div>
+        <div><strong id="locality-source-date">—</strong><span>data da agenda consultada</span></div>
+      </div>
+    </div>
+
+    <div class="locality-results-heading">
+      <div>
+        <p class="eyebrow">REGISTROS ENCONTRADOS</p>
+        <h3 id="locality-results-title">A cidade inteira</h3>
+      </div>
+      <p id="locality-hint" class="locality-hint">Mostrando uma seleção inicial. Você pode abrir todos os registros ou refinar a busca.</p>
+    </div>
+    <div id="locality-results" class="locality-results-grid" aria-live="polite" aria-busy="false"></div>
+
+    <div class="repeat-section">
+      <div class="repeat-heading">
+        <div>
+          <p class="eyebrow">LEITURA DOS REGISTROS</p>
+          <h3>Pedidos semelhantes na mesma rua</h3>
+        </div>
+        <p class="repeat-heading-copy">Um jeito de perceber assuntos parecidos nos documentos, sem presumir que a solicitação foi ignorada ou que se repetiu em datas diferentes.</p>
+      </div>
+      <div class="repeat-warning">
+        <strong>Como interpretar</strong>
+        <p>Pedidos semelhantes podem tratar de números, trechos ou serviços diferentes. Os grupos abaixo vêm da mesma agenda de 01/12/2025; portanto, não comprovam repetição em sessões distintas nem informam se a Prefeitura atendeu ou executou os pedidos.</p>
+      </div>
+      <div id="repeat-results" class="repeat-list"></div>
+    </div>
+    <p class="locality-scope">Base atual: 30 pedidos identificados na agenda da 78ª Reunião Plenária Ordinária, de 01/12/2025. A data individual de apresentação de cada protocolo não está disponível neste conjunto; a data indicada é a da agenda consultada. O catálogo ainda não representa todo o histórico da Câmara.</p>
+  </div>
+</section>
 <section class="proposal-catalog section" id="propostas">
       <div class="container">
         <p class="eyebrow">O TRABALHO DA CÂMARA</p>
