@@ -126,7 +126,7 @@ O validador verifica:
 
 A fixture em `scripts/cittatec/fixtures/valid_snapshot.json` é sintética, com prefixo `fixture-`, e não representa dados reais. A suíte de dez testes é executada pelo workflow `.github/workflows/teste-cittatec.yml`.
 
-**Verificação em 15/12/2026:** execução GitHub Actions #2 concluída com sucesso. Os passos de testes automatizados e validação da fixture passaram. Isso comprova somente o contrato offline, não a integração com a API nem a precisão de qualquer dado real.
+**Verificação em 15/12/2026:** execução GitHub Actions #8 concluída com sucesso, com os dez testes automatizados e a validação da fixture aprovados. Isso comprova somente o contrato offline, não a integração com a API nem a precisão de qualquer dado real. A prévia da branch foi publicada em https://cd224d4b.radar-passo-fundo.pages.dev/.
 
 Comandos locais:
 ```bash
